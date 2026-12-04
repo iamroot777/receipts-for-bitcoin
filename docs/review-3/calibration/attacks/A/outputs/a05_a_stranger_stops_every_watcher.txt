@@ -1,0 +1,14 @@
+--- 1. a self-signed note with window_blocks = -1, published next to a demand ---
+  Watcher.scan() still running after 6 seconds: True   (last line it printed: ['child: scanning ...'])
+  verify_default_proof() on a file with that note still running after 6 seconds: True   (['child: checking the proof file ...'])
+--- 2. a self-signed note whose `user` field is 70,000 bytes ---
+  Watcher.scan() raised OverflowError: int too big to convert
+  without the stranger's note the same scan gives 2 rows; the honest demand reads PAID
+--- 3. numbers of the wrong kind in a default proof file ---
+  {'demand_index': '0', 'demand_branch': ['00000000000000000 raised TypeError
+  {'spend_index': None, 'spend_branch': ['000000000000000000 raised TypeError
+  {'demand_height': '7'}                                     raised TypeError
+  {'spend_height': 1000000000}                               raised IndexError
+  {'demand_height': 1.5}                                     raised TypeError
+
+a05: a stranger's note hangs or crashes the watcher's whole scan; a proof file does the same to the checker.

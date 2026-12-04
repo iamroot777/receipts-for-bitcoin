@@ -1,0 +1,3 @@
+before: old reissued, new dormant (my_secret=None)
+after deposit_collected(new note): new live; old release secret known: False
+books approved: old note paid on the chain AND new note withdrawn over Lightning = 200000 out, 100000 in

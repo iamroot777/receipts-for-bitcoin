@@ -1,0 +1,1 @@
+base: 6000 runs, seed 33: 0 failed; 30888 demands judged; 9883 reorgs, 1439 invoices paid inside

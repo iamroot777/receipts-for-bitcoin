@@ -1,0 +1,1 @@
+  ok  lnd_node.py reads LND's replies as LND's API files describe them (no node was used)

@@ -1,0 +1,5 @@
+late=0 small marker=False: start 27, demand 25, payment 29, answer 33, take-back valid 38; buried R deep before: True; verdict PAID EARLIER
+late=0 small marker=True: start 27, demand 25, payment 29, answer 34, take-back valid 38; buried R deep before: True; verdict PAID EARLIER
+late=1 small marker=False: start 27, demand 25, payment 30, answer 34, take-back valid 38; buried R deep before: True; verdict PAID EARLIER
+late=1 small marker=True: start 27, demand 25, payment 30, answer 35, take-back valid 38; buried R deep before: False; verdict PAID EARLIER
+late=1 small marker=True: start 27, demand 25, payment 30, answer 35, take-back valid 38; buried R deep before: False; after a second reorg: DEFAULT

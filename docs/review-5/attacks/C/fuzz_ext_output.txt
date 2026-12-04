@@ -1,0 +1,6 @@
+{'again': 4117, 'blocks': 4251, 'decide': 4234, 'demand': 6363, 'deposit': 4281, 'inside': 4285, 'on chain': 2154, 'pay': 4213, 'pay a user': 4372, 'pay deposit': 2093, 'paypar': 2099, 'pocket': 2118, 'reissue': 4159, 'reorg': 4210, 'replay': 4214, 'selfpay': 2182, 'stranger': 2016, 'take back': 210
+1500 runs, seed 22: took in 101517462, paid out 77465969, demands judged 8547, no assertion fired
+{'again': 4180, 'blocks': 4081, 'decide': 4175, 'demand': 6293, 'deposit': 4181, 'inside': 4245, 'on chain': 2131, 'pay': 4257, 'pay a user': 4224, 'pay deposit': 2085, 'paypar': 2156, 'pocket': 2129, 'reissue': 4241, 'reorg': 4142, 'replay': 4079, 'selfpay': 2047, 'stranger': 2102, 'take back': 214
+1500 runs, seed 33: took in 98004124, paid out 75970435, demands judged 8249, no assertion fired
+{'again': 4175, 'blocks': 4204, 'decide': 4127, 'demand': 6194, 'deposit': 4168, 'inside': 4191, 'on chain': 2113, 'pay': 4150, 'pay a user': 4109, 'pay deposit': 2086, 'paypar': 2091, 'pocket': 2043, 'reissue': 4120, 'reorg': 4099, 'replay': 4223, 'selfpay': 2086, 'stranger': 2086, 'take back': 207
+1500 runs, seed 44: took in 98127400, paid out 76121406, demands judged 8512, no assertion fired

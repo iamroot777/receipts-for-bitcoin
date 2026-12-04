@@ -1,0 +1,14 @@
+--- 1. a malformed request in the middle of reissue() ---
+  first request: KeyError 'user'. The old note is 'live', 1 new note already filed
+  second request accepted. The old 100000-sat note now has new notes worth [99000, 100000]
+  after the old secret is opened the books plan 'pay' for both: 199000 out for 100000 in
+--- 2. pay_guard() for the other hash, and twice ---
+  pay_guard passes for the user's invoice (release hash)
+  pay_guard passes for Bob's invoice (payout hash)
+  pay_guard passes for the user's invoice again
+  3 payments were cleared for one 100000-sat note: 300000 out for 100000 in
+--- 3. deposit_collected() for a note that is not a deposit ---
+  the new note is 'live' and the old one is 'reissued'; the old release secret was never opened
+  the new note is paid over Lightning, then a demand on the old note gets the plan 'pay': 200000 out for 100000 in
+
+a08: in each case the books let the keeper pay twice for one deposit.

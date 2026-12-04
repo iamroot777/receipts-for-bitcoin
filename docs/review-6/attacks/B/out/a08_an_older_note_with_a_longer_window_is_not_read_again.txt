@@ -1,0 +1,6 @@
+Rule D7 reads the last blocks again "as many as the window". The code takes the keeper's window of today, not the note's.
+  the note's window is 40, the keeper's window of today 40: the money arrived with 15 blocks left; the demand reads PAID EARLIER; paid 50000; waiting in the software: 0; the keeper can spend 949,400
+  the note's window is 40, the keeper's window of today 20: the money arrived with 15 blocks left; the demand reads DEFAULT; paid 0; waiting in the software: 0; the keeper can spend 1,000,000
+  the note's window is 40, the keeper's window of today 40, 64 requests: demanded in 45, paid in 72, answered in 76; one reorg of two blocks with 8 blocks of the window left; then the marker is spent in 79 and reads PAID EARLIER; paid 50000; audit []
+  the note's window is 40, the keeper's window of today 20, 10 requests: demanded in 45, paid in 72, answered in 76; one reorg of two blocks with 8 blocks of the window left; then the marker is spent in 78 and reads PAID EARLIER; paid 50000; audit []
+  the note's window is 40, the keeper's window of today 20, 64 requests: demanded in 45, paid in 72, answered in 76; one reorg of two blocks with 8 blocks of the window left; then the marker is spent in 85 and reads DEFAULT; paid 50000; audit []

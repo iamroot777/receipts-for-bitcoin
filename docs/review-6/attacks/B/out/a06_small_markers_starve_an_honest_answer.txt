@@ -1,0 +1,4 @@
+A crowd of demands with small markers, in one block, and an honest user's paid note ends in a default.
+     0 demands with markers of 500 sats first; the honest user's marker holds 500: demanded in block 27, paid in [28], verdict PAID EARLIER; the keeper could still spend 7,946,620 of 7,998,250 sats; audit []
+   420 demands with markers of 500 sats first; the honest user's marker holds 500: demanded in block 33, paid in [34], verdict DEFAULT; the keeper could still spend 7,547,330 of 7,998,250 sats; audit []
+   420 demands with markers of 500 sats first; the honest user's marker holds 1500: demanded in block 33, paid in [34], verdict PAID EARLIER; the keeper could still spend 7,757,570 of 7,998,250 sats; audit []

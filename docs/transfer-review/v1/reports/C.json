@@ -1,0 +1,60 @@
+{
+ "reviewer": "xfer-C",
+ "model": "sonnet",
+ "reply": {
+  "findings": [
+   {
+    "title": "Someone always goes first; Bob can pay and get nothing from an honest keeper",
+    "breaks": 1,
+    "steps": "1 Alice (holding deposit note0) gets note1 for Bob signed, asleep. 2 Alice posts a valid demand D0 on note0. 3 Bob, seeing no marker spend yet, pays Alice by a Lightning payment locked to H(r0). 4 D0 confirms; the keeper does not know r0 and pays note0 on the chain; books void note1 (K8). 5 Alice claims Bob's payment, so r0 reaches Bob only; the keeper refuses the wake receipt. 6 Bob demands note1; the keeper answers with a pointer to its own payment, verdict VOID.",
+    "why_it_works": "The receipt can only exist after r0 is opened, so a payment to Alice that reveals r0 happens before Bob is protected. If Bob waits for the receipt instead, Alice has already gone first. Must-be-true 2 is not met.",
+    "fix": "State that the off-chain leg is trust, or design a real atomic leg; the receipt cannot be it.",
+    "sure": "medium"
+   },
+   {
+    "title": "Wake receipt is an unanchored signature that flips the verdict",
+    "breaks": 3,
+    "steps": "1 Keeper gives Bob a receipt for note1. 2 Keeper pays the old note by an answer E. 3 Keeper answers Bob's demand with a VOID pointer at E. 4 A watcher holding the receipt says DEFAULT; one that never saw it says VOID.",
+    "why_it_works": "Nothing on the chain says whether a receipt exists, where it is published (SPEC 12.2 is undecided) or when it was signed. A headers-only checker cannot read the witness branch either. This is the SPEC 11 objection, not answered by it taking a defence away.",
+    "fix": "Commit the receipt's hash in the demand (a second data output of 40 bytes or less) with the receipt filed under the demand txid, or replace the signed receipt with a secret whose hash is in the note.",
+    "sure": "high"
+   },
+   {
+    "title": "Void evidence needs only the keeper's signature, not the keeper's money",
+    "breaks": 4,
+    "steps": "1 Alice makes a coin M0* on the old marker script. 2 She builds T spending [M0*, her own coin] with an output to the old address at or above the old amount. 3 A colluding keeper signs input 0 with its branch. 4 T confirms as valid void evidence; the keeper paid nothing.",
+    "why_it_works": "The judge checks the branch and the output, not who funded the output. The proposal's claim that it can be made only by paying the old note in full is wrong. Bob's protection rests wholly on the receipt.",
+    "fix": "Reword the claim; there is no cheap chain rule for whose coin funded an output. Rely on the receipt.",
+    "sure": "high"
+   },
+   {
+    "title": "Judge reads no sighash flag, so 'a signature covers the whole transaction' is not guaranteed",
+    "breaks": 6,
+    "steps": "1 Keeper signs an answer spending a marker of the old note with SIGHASH_SINGLE|ANYONECANPAY (for example for fee bumping). 2 Before it confirms, Alice adds her own input and an output to the old address and outbids it. 3 The result spends the marker through the keeper's branch and pays the old address with none of the keeper's money.",
+    "why_it_works": "CHECKSIG accepts any sighash flag and the judge reads only the chooser. The attack needs the keeper's software to sign a non-ALL flag, so it depends on that software.",
+    "fix": "Count keeper-branch evidence only if the signature carries SIGHASH_ALL, and forbid other flags on markers in the keeper's software.",
+    "sure": "low"
+   }
+  ],
+  "held": [
+   "Alice pays her old address with her own coin and takes it back: no marker is spent through the keeper's branch, so nothing is void.",
+   "Alice makes her own take-back that pays the old address: the judge reads the chooser from the real witness and calls it the user's branch, not evidence. A header-only checker cannot see this, but it already gives no verdict on pointers.",
+   "Alice puts a payment to the old address in her demand transaction's change output: evidence must be in the same transaction as the marker spend, so it fails.",
+   "Alice demands the old note after the hand-over: K7 answers with the secret, no payment, nothing voids.",
+   "A keeper alone voiding Bob's note: it must pay the full old amount to a script only Alice can spend, so it loses real money for no gain.",
+   "A miner-keeper voiding with a coinbase output (SPEC 12.17): a coinbase cannot spend a marker, so the new rule closes that void route (coinbase payment as PAID EARLIER stays open).",
+   "A receipt passed off as a note signature, or the reverse: different digests, and a collision with a Bitcoin sighash would need a preimage.",
+   "Hole 12 variant (a 31-byte old release secret): K12 means the honest keeper signs no receipt. Bob cannot lock a Lightning payment to such a hash, since Lightning secrets are 32 bytes.",
+   "A stranger's demand during the hand-over: it forces an on-chain payment to Alice and Bob's note never wakes, so it is only griefing, and Bob loses nothing if he has not yet paid.",
+   "Alice requests two replacements of the same note: K2 and K5 refuse for an honest keeper; a dishonest one is in default on one note, like any double sale.",
+   "Pointer answer at a stranger's payment of the old address (PAID EARLIER): it does not void the children under the new rule; it only means K8 must be reworded.",
+   "A replay or copy of the keeper's signature into another transaction: SIGHASH_ALL covers every input and output, and the marker outpoint differs.",
+   "Witness switch from the keeper's branch to the user's: the user branch needs nSequence at or above the window and the keeper does not set one on answers.",
+   "Bob to Carol chaining: the same steps one link at a time; no new hole beyond finding 1.",
+   "Reorg removing the keeper's payment of the old note: an honest keeper cannot hold both a receipt and a void, since it signs the receipt only after the old note ended by its secret."
+  ],
+  "read_or_wrote_outside_the_folder": false,
+  "notes": "Paper review only; I ran no code. All four findings come from my reading of the documents. The two I would put to the owner first are 1 and 2, because the proposal's requirements 1 and 2 cannot both hold as written."
+ },
+ "said_outside_the_json": "REVIEW OF TRANSFER.md (paper review only; nothing was run; I read SPEC 1 to 15, THREATS and TRANSFER in full)\n\nResult: the proposal survives most of what I tried. The chain-side change (void only by a marker spent through the keeper's branch, in the same transaction that pays the old address) holds against Alice acting alone. I found no sequence where Bob holds all four things and is still unpaid with no default on record. I did find four real gaps.\n\n1. The hand-over cannot be atomic, so \"nobody goes first\" (must-be-true 2) is not delivered. Bob loses to an honest keeper and an honest-looking Alice.\n Steps, with Bob paying by the only trustless tool he has, a Lightning payment locked to the old release hash:\n 1. Alice holds note0, a live deposit note. She asks for note1 for Bob. It is signed and asleep.\n 2. Alice posts a valid demand D0 on note0. She holds the activation secret.\n 3. Bob checks note1, sees no marker for note0 yet, and sends a payment locked to H(r0). The same payment reaches Alice only if she opens r0.\n 4. D0 confirms. The keeper does not know r0, so it follows K7 and pays note0 on the chain. The books void note1 (K8).\n 5. Alice claims Bob's payment. r0 is now known to Bob only. Bob asks for the wake receipt and the keeper refuses.\n 6. Bob demands note1. The keeper answers with a pointer to its own payment at the old address. Every field of that pointer is valid, so the verdict is VOID.\n Result: Alice was paid twice, Bob once for nothing, and nothing is on record against the keeper. If instead Bob pays only after the receipt, then Alice has already opened r0 and gone first. Either way somebody goes first, because the receipt can only exist after r0 is opened.\n Fix: say plainly that one side trusts the other for the off-chain leg, or build a real atomic leg. The receipt cannot be that leg.\n\n2. The wake receipt is an unanchored signature that changes the verdict (breaks 3).\n Steps:\n 1. The keeper gives Bob a receipt, then pays Alice's old note by its own answer E.\n 2. The keeper answers Bob's demand with a VOID pointer to E.\n 3. Watcher W1 has the receipt and says DEFAULT. Watcher W2 never saw it and says VOID, which is a valid answer.\n Nothing on the chain says which is right. SPEC 12.2 (where things are published) is still undecided and receipts inherit that. Time does not enter either: the signature carries no height. This is the SPEC 11 objection, and it is not answered by the argument that the receipt only takes a defence away. A headers-only checker cannot decide VOID at all, because the branch is read from the witness.\n Fix: make the receipt part of what the demand commits to, for example its hash in the demand's tag data, with the full receipt filed under the demand's txid like the note. Or replace it with a secret whose hash is in the note, which is what SPEC 11 prefers.\n\n3. The proposal says the evidence \"can only be made by the keeper, and only by paying the old note in full\". That is false. It needs only the keeper's signature (breaks 4). Medium to high confidence; low impact once the receipt is held.\n Steps:\n 1. Alice makes a coin on the old marker script, M0*.\n 2. She builds T with inputs [M0*, her own coin] and outputs [old address at or above the amount, change].\n 3. A colluding keeper signs input 0 with its branch.\n T spends a marker through the keeper's branch and pays the old address, so it is valid void evidence. The keeper paid nothing. Alice paid herself and takes the coin back.\n Fix: reword the claim so it says only the keeper's signature is needed. Bob's protection then rests wholly on the receipt (see finding 1 for when the receipt arrives). No cheap chain rule can tell whose coin funded the output.\n\n4. SPEC-level gap: the judge reads no sighash flag, so \"a signature covers every input and output\" holds only for SIGHASH_ALL (breaks 6). Low confidence; it depends on the keeper's software.\n Steps:\n 1. The keeper signs an answer to a demand on the old note with SIGHASH_SINGLE|ANYONECANPAY, for example to allow fee bumping.\n 2. While it is unconfirmed, Alice adds her own input and an output to the old address, and outbids it.\n 3. The result spends the marker through the keeper's branch and pays the old address, with none of the keeper's money.\n Fix: the judge counts evidence only when the keeper-branch signature carries SIGHASH_ALL (0x01), and the keeper's software must never sign other flags on a marker.\n\nSmaller notes, not counted as findings.\n- The wallet needs an explicit check that r0 is exactly 32 bytes (hole 12). K12 only protects the keeper's books.\n- K8 must say that answering a demand with a pointer to a stranger's payment of the old address does not void the children. Otherwise the books and the judge disagree, and an honest keeper that follows its books would default on note1 (it does owe note1).\n- Change 1 alone only stops Alice acting alone. Change 2 (the receipt) already blocks hole 8 for a note that has one.\n- SPEC 6.4's last sentence (\"the payment to the old address voids every new note\") and SPEC section 5's \"Void\" bullet become false and need rewriting.\n- Void evidence now depends on the witness (which branch ran). That is not in the txid, so a headers-only checker cannot check it."
+}

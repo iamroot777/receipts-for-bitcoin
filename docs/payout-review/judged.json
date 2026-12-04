@@ -1,0 +1,185 @@
+{
+ "judged_by": "the agent that wrote the proposal, after checking each finding itself: against the text, and by running the reader's own script where there is one",
+ "words": {
+  "real": "a fault in the design or in its text, as the reader says",
+  "real in part": "the steps work only with something the reader had to give itself, or the fault is smaller than said; what is left was still worth closing",
+  "real, and in the code as it stood": "the same, and it does not need the proposal: it was in the project already",
+  "not a fault": "the steps do not do what the reader says, or what they do is named in the proposal already"
+ },
+ "readers": {
+  "A": [
+   {
+    "title": "The order of work in one look",
+    "is": "real",
+    "why": "Ran the reader's script, attacks/A/04_one_answer_waits_behind_another.py, as it is: on the reader's version with the work done in the order found, DEFAULT on note X after the reorgs of holes 22 and 29, with X paid; with payments first, buried in time. The proposal did not say in which order the work of one look is done, and on the chain model each transaction of the keeper's is a block.",
+    "done": "Built, after reader C's finding on several notes had asked for the same: in one look the keeper pays first, with one transaction, and answers after, the demand whose window ends first before the others (rule D7). Test: payments_go_before_answers_in_one_look, with a broken version in mutants.py that the test notices. The reader's script on the built code: X is paid in block 49, before the two answers on Y, and its answer is buried in time. Later the same day the chain model was changed so that one block takes what the keeper hands over in one look (docs/BLOCKS.md). The order then decides something only where more transactions hang together than a node takes, and the test for it is at_the_limit_of_a_row_the_payment_goes_first. Answering the demand whose window ends first before the others had no reason left, and is taken out."
+   },
+   {
+    "title": "A row of payments to put back",
+    "is": "real",
+    "why": "Ran attacks/A/03_a_row_dropped.py as it is and against the built code: at a window of 13 the answer is in block 38 and the take-back is valid in block 41, and a last reorg makes it a DEFAULT; at a window of 14 it is buried in time. Both on the reader's version and on the built code. The count had said 'paid in the next block'. A payment that stands third in a row that a reorg took out is back two blocks later than that, on the chain model.",
+    "done": "Not built. Named as a limit of the count, and pinned: payments_a_reorg_took_out_go_back_a_block_at_a_time shows a note whose payment stands second in such a row answered in time at the smallest window, and one whose payment stands third not. Then asked of a node: on Bitcoin Core on regtest three payments in a row, a small coin and the answer that spends it went into one block, and went back into one block after a reorg (proto/node_tests.py, section 10). So the extra blocks are the chain model's, which takes a block for each transaction. Raising the smallest window to 4R + 2 would have built that into the software. What a real chain adds instead, a wait for a block when fees or space are short, is not modelled. Later the same day the chain model was changed (docs/BLOCKS.md): one block takes the row, as the node did. The pinned limit is gone, and the test is now payments_a_reorg_took_out_go_back_in_one_block: a note paid third in the row is answered in time at the smallest window. A row longer than the 64 a node takes goes back in two blocks (a_row_longer_than_a_node_takes_waits_for_a_block)."
+   },
+   {
+    "title": "Several notes fall due in one look",
+    "is": "real",
+    "why": "Ran attacks/A/02_many_notes_at_once.py and attacks/A/09_as_far_as_the_value_goes.py as they are: the defaults the reader reports, with nine notes at a window of 24, with six after the reorg of hole 22, and with thirteen and no reorg. Reader C found the same with six notes. The reader's fourth case, demands posted for more blocks than a reorg can hide before the keeper looks, is a keeper that was not awake, which the design does not claim to cover.",
+    "done": "Built after reader C's finding: one transaction pays every note that is due at one look (rule D7). The reader's scripts against the built code: nine notes at a window of 24 and six at a window of 15 are buried in time, and of thirteen at a window of 25 none is late. 'As far as the coin's value goes' is taken out of the text. An answer is still a block of its own on the chain model: demands that fall due together on notes with different windows are named in SPEC section 15 under what the software does not cover. One transaction that answers several demands is not built. Later the same day the chain model was changed (docs/BLOCKS.md): one block takes the answers of one look together."
+   },
+   {
+    "title": "The spare block is used twice",
+    "is": "real in part",
+    "why": "Ran attacks/A/10_the_spare_block.py as it is and against the built code: a keeper that hears of the failed payment a block late, or an answer that needs a small coin, is in time with nothing to spare; both together end in a DEFAULT. Reader B found the same. As there, one of the two is outside what the proposal claims: a keeper whose Lightning node is a block behind its own look has to set the margin that exists for that, and here it is zero. What is left is true: the count names nothing that uses its one block to spare, and the small coin does.",
+    "done": "Named and pinned: the_count_has_one_block_to_spare runs the four cases. Cutting the small coin when the demand is first seen was built and taken out again the same day: it needed a list of small coins kept for later, and a rule for when one of them is spent or gone, for the sake of a block that only the chain model charges. On Bitcoin Core on regtest the small coin and the answer that spends it went into one block (proto/node_tests.py, section 10). Later the same day the chain model was changed (docs/BLOCKS.md): one block takes the small coin and its answer, so the small coin costs no block and the four cases are all in time. The test keeps its name and says so."
+   },
+   {
+    "title": "Rule 4 does not hold the keeper's own cuts to the line",
+    "is": "real",
+    "why": "Ran attacks/A/12_cuts_below_the_line.py as it is: on the reader's version note X is never paid, a DEFAULT with nothing at its address, after three demands with markers of 500 sats on a note that had ended. The rule held requests, and payments for demands, to what notes with a payment under way need. A small coin cut for an answer is neither. The agent's prototype had the same gap. The reader's numbers no longer line up on the built code, which keeps a little more back for an answer than the reader's version did, so the agent wrote the case again with the built code's own numbers.",
+    "done": "Built: a small coin is cut only if that leaves what the notes with a payment over Lightning under way may need (rule D12). Until then the answer waits. Test: a_small_coin_leaves_what_payments_under_way_need, with a broken version in mutants.py that the test notices. Not built: a purse for answers, and an answer that leaves the keeper nothing when its marker covers the fee."
+   },
+   {
+    "title": "A note signed before",
+    "is": "real",
+    "why": "Ran attacks/A/05_a_note_signed_before.py as it is: notes with windows of 9, 10 and 11 blocks end in a DEFAULT on the reader's version and are in time on the code as it stood; a window of 12 is in time on both. Readers B and C found the same. The script does not start on the built code, which refuses a window of 9 for the notes it signs. The built code's own test signs a note with a shorter window than the keeper's setting.",
+    "done": "Named as a cost, and pinned: a_window_too_short_for_the_reorg_depth_costs_a_default. Added now: when the software starts it says, for every note it still owes whose window is under 3R + 3, that a demand on it may not be answered in time. Not built: paying inside the answer for such notes, which would keep everything this change takes out. The part the reader argued and did not run is right by reading the code: the software hands over again only what it sent itself, so a payment the software before it made, and that is not buried at the change, is not in its care. The prototype has no keeper that stops and starts. Named under what it does not do."
+   },
+   {
+    "title": "The other side of rule 4",
+    "is": "real",
+    "why": "Ran attacks/A/06_requests_kept_out.py as it is, and against the built code with the rule's name changed in the script: for 90 blocks every request of the honest user is refused, 180 tries, and its demand is then answered in time. Eight notes of 1,000 sats held the same way keep nobody out on the built code, where on the code as it stood they were enough. Readers B and C found the same cost.",
+    "done": "Named under what it costs, and pinned: a_payment_held_over_lightning_keeps_requests_waiting_and_a_demand_gets_through. Nothing built against it: see docs/PAYOUT.md for why."
+   },
+   {
+    "title": "The one limit named is understated",
+    "is": "real",
+    "why": "Ran attacks/A/07_reorgs_that_keep_the_payment_out.py as it is and against the built code. Against the built code a miner that leaves the keeper's payment out, and then its answer, needs three reorgs at windows of 13, 14 and 16 blocks and four at a window of 20. On the code as it stood it needed one more each time. Readers B and C had found that the payment can be left out. This reader counted it against the code as it stood.",
+    "done": "Named under what it costs, with the reader's output as the source of the count (attacks/A/out/07_reorgs_that_keep_the_payment_out.txt). The limit itself was named for the payment as for the answer after readers B and C."
+   },
+   {
+    "title": "Beyond R the keeper is no longer late but false",
+    "is": "real",
+    "why": "Ran attacks/A/14_a_reorg_two_blocks_deeper.py as it is and against the built code: after a reorg two blocks deeper than the software is built for, the keeper's answer is in the chain below its payment, and the watcher reads DEFAULT (BAD ANSWER) with the note's amount at its address. On the code as it stood the same reorg ends in PAID EARLIER. Not a break: the design claims nothing beyond R. A cost the proposal did not name.",
+    "done": "Named under what it costs and in SPEC 12.11, and pinned: a_reorg_deeper_than_the_keeper_is_built_for_can_make_an_answer_false."
+   },
+   {
+    "title": "A forced answer no longer proves itself",
+    "is": "real",
+    "why": "Ran attacks/A/11_what_a_file_can_show.py as it is and against the built code: a payment of 165 vbytes and an answer of 191 where one answer of 253 did, and a checker with block headers only reads NEEDS THE CHAIN where it read PAID. The proposal had named the second transaction and the pointer, without the sum and without saying that an honest keeper's usual answer becomes the one kind that headers cannot settle.",
+    "done": "Said under what it costs. The demo now prints the size of a plain payment next to the others, so the sum in the text is checked by proto/figures.py."
+   },
+   {
+    "title": "On a real node the row is one cluster",
+    "is": "real in part",
+    "why": "The reader argued it and did not run it: it had no node. Its pointers into proto/node_tests_output.txt are right. The agent ran it on Bitcoin Core on regtest: the node took 64 transactions in a row, each spending the output of the one before and none in a block, and refused the next as too-large-cluster; one block then took them all (proto/node_tests.py, section 10). The reader's worst case rests on 'signed is sent', which was changed after readers B and C: a transaction the node refuses outright has never left the keeper, and its note is owed as before. What is left: requests between two blocks can fill a row, and a payment that a demand needs then waits a block. And a row cannot be bumped by a child once it is full.",
+    "done": "Measured, and named under what is not known. Not built: a limit on the row that requests may build, or a choice of coins that keeps a demand's payment off the row. The chain model has no mempool to test either against. Later the same day the chain model was given the node's limit (docs/BLOCKS.md), and the software was run at it: what does not fit waits a block, and a payment that is due goes in before the answers."
+   },
+   {
+    "title": "Four statements in the text",
+    "is": "real",
+    "why": "Checked each against the text and the code. 'Loses R more blocks' is R + 1, as reader B also said. 'As far as the coin's value goes' is not what the chain model shows. 'That demand's window has only begun' is not always so. The fourth is a file name in a comment of found/world.py, and files the reader was not given.",
+    "done": "The first was corrected after reader B. The second and third are taken out of docs/PAYOUT.md and of the spec. The fourth: found/world.py names the archive by its name, and the archive is the copy the readers were given, so it cannot hold the checker that was written after it was packed."
+   },
+   {
+    "title": "Is it simpler",
+    "is": "real in part",
+    "why": "Three proposals, read against the code. One transaction for several notes is built. One transaction that answers several demands would take the rest of finding 3 away on the chain model, and a node passes such a transaction on (proto/node_tests.py, section 7); it is not built, and a node takes many answers into one block as it is. The books told of a payment only once it is signed: not as proposed, because the books' state 'paying on chain' is what keeps a second demand on the same note, read in the same look, from being planned for payment as well (rule K9). An answer that leaves the keeper nothing when its marker covers the fee would remove most small coins: right, and not built yet.",
+    "done": "One built, three not. The last was noted as the next thing to make simpler, and was then looked at again: the small coins are what answers a demand when fees have risen since its note was signed, so they would stay, and an answer that leaves nothing would be one rule more (docs/PAYOUT.md, docs/ROADMAP.md)."
+   }
+  ],
+  "B": [
+   {
+    "title": "A demand mined with, or reorged below, a payment made on request",
+    "is": "real",
+    "why": "Ran the reader's script, attacks/B/demand_below_request.py, on the reader's own version of the proposal: DEFAULT on the demand, with the other note paid; with the demand in a block before the request came (--seen), the request is refused and the demand is paid. The agent's prototype reckons the same way: it can count only demands that are in the chain when a request comes. The proposal said 'a request never costs a demand its answer', which says too much: a request that has been paid is paid, and a demand that turns up after it, or that a reorg puts below it, finds what is left.",
+    "done": "The claim is restated: a request never takes what a demand the keeper has seen may need (rule D12). The limit is named in SPEC 12.20 for a keeper that holds less on the chain than its live notes add up to, and a test pins the reader's steps: a_demand_that_turns_up_after_a_request_was_paid_finds_what_is_left. No software can take back a payment on the chain."
+   },
+   {
+    "title": "Reorgs that keep the keeper's payment out, not its answer",
+    "is": "real",
+    "why": "Ran attacks/B/payment_kept_out.py on the reader's version: DEFAULT at windows of 13, 14, 17 and 18 blocks, after four or five reorgs that each leave the payment out, and the watcher says the note was paid later. Reader C found the same. The proposal named only reorgs that keep the answer out, and its sentence about the payment said too much. The reader's run of the project's own random attacker found it first, at a window of 13: so that attacker, which may leave any transaction out of a new fork, cannot go on saying 'none a default' for the keeper's software as proposed.",
+    "done": "The limit is named for the keeper's payment as for its answer (SPEC 12.11 and section 15), with what each such reorg costs in blocks. The random attacker now has two kinds of miner. One puts back what the blocks it replaces held, and a user's take-back in place of the keeper's answer wherever that is valid: in those runs no demand may end in a default. The other leaves out what it likes: those runs may end in a default, and nothing else may go wrong."
+   },
+   {
+    "title": "Small marker plus a keeper that hears late overrun the spare block on the model",
+    "is": "real in part",
+    "why": "Ran attacks/B/late_and_cut.py on the reader's version: only the run with both conditions ends in a default, as the reader says. One of the two is outside what the proposal claims: the payment is over a block later than the keeper's own margin for that allows (the stand-in's `late` is 1, the settle margin 0). What is left is true: the proposal counted a payment and then its answer, and an answer whose marker is small is two transactions, the small coin and the answer. The block to spare absorbs the third.",
+    "done": "The text of the timing rule now says what the spare block goes to when a marker is small. Nothing is built for it: no run inside the margins is late. The reader's other way, the small coin as a further output of the payment, would save a transaction and was not built."
+   },
+   {
+    "title": "One user keeps every other user's requests refused",
+    "is": "real",
+    "why": "Ran attacks/B/lockout.py: 60 refusals in 60 blocks, over Lightning and on the chain, and the honest user's demand is still paid. Reader C found the same. A cost of the rule that the proposal did not name, and the code as it stood had it too.",
+    "done": "Named in the proposal, in SPEC 12.20 and as a row of docs/THREATS.md, and pinned by a test that also shows the way out (a_payment_held_over_lightning_keeps_requests_waiting_and_a_demand_gets_through). Not built: a wait before a note whose payment ran out may start another, which the reader offers. It would slow the attacker and every honest user alike."
+   },
+   {
+    "title": "The Today column understates the small-marker row",
+    "is": "real, and in the code as it stood",
+    "why": "Ran attacks/B/today_small_marker_freeze.py on the code as it stood: three demands with a marker of 100 sats on a note that had ended, each answered with a whole coin of 1,000,000, and each followed by a reorg that left the demand out. After three rounds the keeper could spend nothing: a coin that a transaction of the keeper's has spent is never spent again (rule D7), and that transaction could no longer be in the chain. The proposal's table said such a coin was of no use until buried. It was of no use for good. A hole in the code that no review had listed.",
+    "done": "Hole 38 in docs/THREATS.md. As built, an answer takes only a small coin cut off for it (rule D9), so each round costs the keeper that coin and a fee. Test: a_small_marker_is_helped_by_a_small_coin, with the reader's reorg."
+   },
+   {
+    "title": "'Loses R more blocks of its longest wait' is wrong by one",
+    "is": "real",
+    "why": "Checked against both versions of the rule: the proposal keeps back three blocks where the code as it stood kept two, and one more reorg depth. That is R + 1 blocks.",
+    "done": "The text says R + 1."
+   },
+   {
+    "title": "A real node limits a row of unconfirmed payments",
+    "is": "real in part",
+    "why": "Not run: there is no node in the reader's folder, and the reader says what it knows of Bitcoin Core's limit is from memory. The contradiction in the text is real: 'What goes' said a keeper with one coin pays any number of notes one after another, and 'What is not known' said a node limits such rows.",
+    "done": "The sentence in 'What goes' now speaks of the chain model. As built, the keeper pays every note that is due at one look with one transaction, as the reader proposes, which keeps such rows short. What a node does with a row is still not known, and is named as such."
+   },
+   {
+    "title": "Simpler: no separate cut, and batch payments",
+    "is": "real in part",
+    "why": "Two proposals. Paying several notes with one transaction is right, and reader C's finding on several notes at once needs it. Putting the small coin for an answer into the payment as a further output would save a transaction where the payment and the answer belong to one demand, and would not help an answer that shows a secret or points at an older payment.",
+    "done": "One transaction pays every note that is due at one look (rule D7). The small coin is still cut off by a transaction of its own."
+   }
+  ],
+  "C": [
+   {
+    "title": "Several notes at once: the Time formula fails on the chain model",
+    "is": "real",
+    "why": "Ran the reader's script, attacks/C/a1d_many_notes_default.py, on the reader's own version of the proposal and on the agent's prototype: with six notes, DEFAULT on both. On the chain model a transaction is a block. Six payments filled six blocks before the first answer could go out. The proposal had named this as not known, and its arithmetic was for one note.",
+    "done": "Changed the design. The keeper pays every note that is due at one look with one transaction, pays before it answers, and answers the demand whose window ends first before the others (rule D7). Test: notes_due_at_one_look_are_paid_with_one_transaction. The reader's script on the built code: PAID EARLIER for six and for eight notes."
+   },
+   {
+    "title": "Rule 4: a note whose payment is signed but not yet answered",
+    "is": "real",
+    "why": "Ran attacks/C/a2_rule4_two_readings.py on the agent's prototype, which had taken the reader's reading B: a note that is paid no longer counts. A request took what was left, the answer could not be helped with a small coin, and the demand read OVERDUE for a keeper that had paid.",
+    "done": "What a note may still need while a demand runs on it includes the help for its answer, and a note that is paid counts for that and nothing more (rule D12). Test: a_note_that_is_paid_still_needs_its_answer."
+   },
+   {
+    "title": "Honest requests refused for as long as an attacker likes, at the cost of Lightning fees",
+    "is": "real",
+    "why": "Ran attacks/C/a4_keep_a_request_refused.py and a4b_same_on_today.py: 72 refusals in 72 blocks on the reader's version, 88 on the code as it stood. The proposal said only who waits, and did not name what that costs the one who waits. It is not new with the proposal: rule D12 had it from the start.",
+    "done": "Named in the proposal, in SPEC section 15 and as a row of docs/THREATS.md. A test pins it and shows the way out: a_payment_held_over_lightning_keeps_requests_waiting_and_a_demand_gets_through. The user demands, is paid when the payment under way is over, and no new payment starts while the demand runs. Not built: a limit on what one user's payments may hold. That needs the keeper to know which notes are one user's."
+   },
+   {
+    "title": "The keeper's payment can be kept out by the same reorgs; the watcher line is not available",
+    "is": "real",
+    "why": "Ran attacks/C/a3_miner_keeps_the_payment_out.py on the reader's version: four reorgs that leave the payment out, then the take-back, DEFAULT, and the watcher says the note was paid later. The proposal's sentence, that the payment is not the miner's to keep out with the answer, said too much: until it is buried a miner can keep it out as well.",
+    "done": "The sentence is gone. What is said now: once the keeper's payment is buried, taking the answer out does not take the payment out, and a watcher with the chain says so. The test reorgs_that_keep_taking_an_answer_out_cost_a_default shows that case and no more."
+   },
+   {
+    "title": "Notes already signed with a short window stop being honoured",
+    "is": "real",
+    "why": "Ran attacks/C/a5_notes_already_signed.py on the agent's prototype: with a reorg depth of 3, a note with a window of 10 or 11 blocks ends in DEFAULT after two reorgs, and one of 12 is paid in time. The proposal named the larger smallest window for new notes, and not what it means for notes that exist, or for raising the reorg depth.",
+    "done": "Named as a cost in the proposal and in SPEC section 15. Test: a_window_too_short_for_the_reorg_depth_costs_a_default pins it at 10, 11 and 12 blocks. The software cannot lengthen a note's window. A keeper has to settle such notes before it changes to this software or raises the depth."
+   },
+   {
+    "title": "No slack for the keeper to re-send after the last reorg",
+    "is": "not a fault",
+    "why": "Ran attacks/C/s2_ln_two_reorgs_search.py: 1 of 566 runs ends in DEFAULT, as the reader says. That run needs two things the proposal does not claim to survive. The payment is over one block later than the keeper's margin for that allows (the stand-in's `late` is 1 and the keeper's settle margin is 0). And the take-back goes into the block after the new fork, which the reader itself counts as outside the reorgs defined.",
+    "done": "Nothing built. The limit of a payee that is silent past the margin is pinned already (a_payee_silent_past_the_margin_costs_a_default)."
+   },
+   {
+    "title": "Real node: unconfirmed chain limit and a fixed fee that cannot be corrected",
+    "is": "real in part",
+    "why": "Argued by the reader, not run: there is no node in its folder. The second half is right and changed the design: under 'signed is sent, and never taken back', a payment that a node refuses outright, for its fee or its form, would have been handed over for ever while its note waited. The first half, the limit on rows of transactions that are not yet in a block, is a fact about Bitcoin Core that the chain model cannot show.",
+    "done": "A plain no from the chain means the transaction never left the keeper, and nothing of it is kept, as in the code before (rule D8). Only what was handed over without a plain no counts as sent. Paying all notes due at one look with one transaction makes such rows shorter. What a node does with them was measured afterwards: Bitcoin Core on regtest took a row of 64 and refused the next (proto/node_tests.py, section 10)."
+   }
+  ]
+ }
+}

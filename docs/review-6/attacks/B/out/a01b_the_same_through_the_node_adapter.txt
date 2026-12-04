@@ -1,0 +1,8 @@
+a01 once more, as small as it gets, and through the project's own adapter for a node (node_chain.NodeChain, mock_rpc.MockRpc).
+  part 1: the look that pays asks the node 24 things. Failing one of them, one at a time, makes the keeper pay more than once for:
+     call number 24: `height`: the note of 50,000 was paid 2 times, verdict PAID EARLIER
+  part 2, on node_chain.NodeChain: the keeper's log of that look:
+      a transaction was handed to the chain, with no word back: TimeoutError: timed out: generatetoaddress
+      broke on paying what is due: TimeoutError: timed out: getblockcount
+     the books say the note is live; the chain holds 50000 sats at its address
+     some blocks later: 100000 sats paid on the chain for a note of 50000; verdict PAID EARLIER; audit []

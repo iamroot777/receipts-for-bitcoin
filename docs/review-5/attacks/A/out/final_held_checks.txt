@@ -1,0 +1,7 @@
+  held: open a pay note's release secret while its Lightning payment hangs, then have the payee take it: paid once (50000 sats), demand reads SETTLED
+  held: show the keeper the invoice's secret for a pay note already turned into new notes, then open its release secret: the old note reads SETTLED, the new one is paid once
+  held: a demand whose own transaction pays the note's address at output 2: the keeper pays the note itself, once; verdicts PAID, then PAID EARLIER
+  held: demand a pay note that names the keeper's own invoice, be paid on the chain, then ask for the payment inside (also after a reorg took the demand and the answer away): refused, the payee's note stays asleep, paid once
+  held: pay one's own pay note's address and the old note's address, then have the keeper's own invoice paid from that note: the payee is paid once, the pay note reads SETTLED
+  held: ask for a withdrawal to an invoice that names the keeper's own node, or one of its own deposit invoices: nothing is paid, no deposit wakes
+6 attacks tried, none worked

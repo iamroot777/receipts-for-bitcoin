@@ -1,0 +1,1 @@
+2000 random attacks, at most 0 reorg(s) each, order of work 'as found': 0 runs with an answer that was not buried R deep before its take-back was valid; 0 runs the attacker itself calls bad

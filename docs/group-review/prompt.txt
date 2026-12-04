@@ -1,0 +1,40 @@
+You are a fresh reviewer of a design. Nobody has told you anything about it beyond what is in the folder DIR. Here DIR is <the reader's own folder>
+
+DIR holds a copy of a prototype called "receipts for Bitcoin". A keeper (anyone who holds bitcoin for others) signs a hash-locked promise, a note, for every deposit. A user who is refused posts a demand on the Bitcoin chain, and the keeper then has three futures: show that it paid, pay, or be provably in default.
+
+- DIR/README.md and DIR/docs/SPEC.md: the protocol as it is built today.
+- DIR/docs/THREATS.md: what has been attacked so far, and the holes found.
+- DIR/docs/GROUP_DEMAND.md: a proposal, one demand for many people, so that small notes are worth demanding. Its transactions exist. Nothing judges or answers them. It is the thing you are here to break.
+- DIR/proto/group_demand.py: those transactions, shown to a chain model. node_tests.py section 12 showed them to a Bitcoin Core node; its output is in node_tests_output.txt.
+- DIR/proto/: the code as it is today, without the proposal. receipts.py holds the notes and the judge, watcher.py reads verdicts off the chain, proof.py makes and checks the default proof, keeper.py is the keeper's books, driver.py the keeper's software, wallet.py the user's checks, chain.py a chain model.
+
+Read SPEC.md sections 2 to 8, 10, 12 and 15, GROUP_DEMAND.md in full, and proto/receipts.py and proto/group_demand.py in full before you start. Use THREATS.md to see what is already known.
+
+Your job is to break the proposal. It lists seven things that must be true. Find a sequence of steps that makes one of them false. The players are the people in a group, whoever posts for them, strangers, the keeper, miners, and friends of any of them. Some of them lie. In some of your attacks the keeper is honest, looks at every block and holds enough on the chain. In others it is the keeper that cheats.
+
+Look hardest for these:
+
+1. A default that an honest keeper did not earn: on any note in a list, by any choice of what stands in the list, its order, its window, the poster's key, the marker's size, the other outputs, or by what else is demanded at the same time. Count the blocks: the keeper pays, its payment is buried 3 deep, it answers, and the answer is buried 3 deep before the take-back is valid, with reorgs of up to 3 blocks in between (SPEC sections 12.11 and 15).
+2. A cheating keeper that comes out of a group's demand without a default on a note it did not pay: by what it puts into its answer, by evidence that fits two notes, by a payment that is there for one judge and not for another, by a friend who posts, by spending the marker along another path.
+3. Somebody in the group, or the poster, who can harm the others: their money, their note, their verdict, their privacy, their time. Is anything lost that a single demand would not lose?
+4. The script. Its three paths, the two numbers, the order of what is on the stack, the hash of the list, malleability, what a miner can do with a path that needs no signature, what nodes pass on and what they do not.
+5. Whether "when it counts for a note" is enough, and whether a watcher, the keeper's software and a user's wallet would each decide it the same way from the chain alone. Which rule of SPEC 7 and 8 for a single demand is missing here?
+6. The default proof: one file, checked against block headers. Does it still hold for a list of 250, for an answer that shows nothing for one note, for a take-back by anybody?
+7. The money. Who pays what, at today's fees and at ten times that? Is there a cheap way to make an honest keeper lose sats with every group, or to make it pay thousands of small notes on the chain? Is the table right?
+8. The notes that exist today, and the two new terms: what goes wrong when some notes of a keeper allow groups and others do not, when the terms differ from note to note, when a note is replaced by others (SPEC 6) while a group's demand runs?
+9. A plainer or a cheaper design that does the same. For example the one in "Whether 36 bytes a person are needed".
+
+How to work:
+- Work only inside DIR. Do not read or write anything outside it. The one exception is the Python interpreter python3, which has the one library the code needs. Run things with it, for example: cd DIR/proto && python3 group_demand.py
+- No network. proto/chain.py is a chain model that checks every script with Bitcoin Core's own interpreter. Chain.rewind makes a reorg.
+- The proposal is not built. You may write your own short judge for a group's demand, straight from the text, in DIR/attacks/, and attack that. Where the text leaves open what the judge should do, that is a finding. Do not change the files in DIR/proto/. A finding you ran counts for more than one you argue. Say for each which it is.
+- Be concrete. Number the steps. Say who does what, in what order, at which block height, and what is on the chain. Say which of the seven it breaks.
+- For each hole, say in one or two sentences what you would change to close it.
+- If you think an attack fails, list it under what held, with the reason. That is a result.
+- Do not pad. A reviewer who invents a finding is worse than one who finds none. If the proposal survives everything you try, say so.
+- Take the time the job needs.
+
+Hand back a report that ends with one JSON object and nothing after it:
+{"findings": [{"title": "short name", "breaks": 1, "steps": "the numbered steps", "why_it_works": "one or two sentences", "fix": "one or two sentences", "script": "attacks/NAME.py, or null", "ran": true, "sure": "high, medium or low"}], "held": ["an attack that was tried and did not work, and why, one line each"], "read_or_wrote_outside_the_folder": false, "notes": "anything else, briefly"}
+
+"breaks" is the number of the thing that must be true, 1 to 7, or 0 for anything else: a wrong statement in the text, a cost that is not named, a plainer design.

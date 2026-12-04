@@ -1,0 +1,10 @@
+the proposal, work in the order found: S = 40. Y's demands in blocks 37, 39, answered in blocks 49, 50
+    X's demand in block 38, X paid in block 51, answered in block 55; take-back valid in block 58; buried in time: False
+    the last reorg: 3 blocks out, 4 in, X's answer left out, the take-back in
+    verdicts: X DEFAULT, Y PAID EARLIER and PAID EARLIER; at X's address: 50000 sats; the books' own check: []
+the proposal, payments first: S = 40. Y's demands in blocks 37, 39, answered in blocks 50, 51
+    X's demand in block 38, X paid in block 49, answered in block 53; take-back valid in block 58; buried in time: True
+    verdicts: X PAID EARLIER, Y PAID EARLIER and PAID EARLIER; at X's address: 50000 sats; the books' own check: []
+today's software, the same waits: S = 40. Y's demands in blocks 37, 39, answered in blocks 45, 46
+    X's demand in block 38, X paid in block 49, answered in block 49; take-back valid in block 58; buried in time: True
+    verdicts: X PAID, Y PAID and PAID EARLIER; at X's address: 50000 sats; the books' own check: []

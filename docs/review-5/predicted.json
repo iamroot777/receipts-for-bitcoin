@@ -1,0 +1,13 @@
+{
+ "written": "2026-12-02T12:14:41Z, before any reader of the fifth pass was started",
+ "by": "the agent that built and fixed the code under review",
+ "readers": {"A": "fable", "B": "opus", "C": "sonnet"},
+ "words": "the same words as the third and fourth passes, docs/review-3/prompt.txt, with DIR for each reader's own folder",
+ "guesses": [
+  "This is not the clean pass either. Chance that no reader reports anything new: about 1 in 5.",
+  "Each reader reports 0 to 3 new things; fewer than in the fourth pass.",
+  "If something new is found, it is in proto/driver.py or in plan_answer of proto/keeper.py: the reorg rules (D5, D7, D9, reorg_depth), rule K7's buried payments by somebody else, or rule K14.",
+  "At least one reader names that a keeper that pays instead of pointing at somebody else's unburied payment spends money it may not have, and asks who pays for it.",
+  "No reader breaks the judge, the default proof, or the claim of SPEC section 5 where the chain is concerned."
+ ]
+}

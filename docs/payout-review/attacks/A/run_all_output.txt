@@ -1,0 +1,31 @@
+ran     01_sanity    -> attacks/out/01_sanity.txt
+ran     02_many_notes_at_once    -> attacks/out/02_many_notes_at_once.txt
+ran     03_a_row_dropped    -> attacks/out/03_a_row_dropped.txt
+ran     03_a_row_dropped 14   -> attacks/out/03_a_row_dropped_14.txt
+ran     04_one_answer_waits_behind_another    -> attacks/out/04_one_answer_waits_behind_another.txt
+ran     05_a_note_signed_before    -> attacks/out/05_a_note_signed_before.txt
+ran     06_requests_kept_out    -> attacks/out/06_requests_kept_out.txt
+ran     07_reorgs_that_keep_the_payment_out    -> attacks/out/07_reorgs_that_keep_the_payment_out.txt
+ran     08_fuzz 2000 4417   -> attacks/out/08_fuzz_2000_4417.txt
+ran     08_fuzz 1000 900000 payments first   -> attacks/out/08_fuzz_1000_900000_payments_first.txt
+ran     08b_does_the_random_attacker_notice unburied   -> attacks/out/08b_does_the_random_attacker_notice_unburied.txt
+ran     08b_does_the_random_attacker_notice forget   -> attacks/out/08b_does_the_random_attacker_notice_forget.txt
+ran     08b_does_the_random_attacker_notice longer   -> attacks/out/08b_does_the_random_attacker_notice_longer.txt
+ran     09_as_far_as_the_value_goes    -> attacks/out/09_as_far_as_the_value_goes.txt
+ran     10_the_spare_block    -> attacks/out/10_the_spare_block.txt
+ran     11_what_a_file_can_show    -> attacks/out/11_what_a_file_can_show.txt
+ran     12_cuts_below_the_line    -> attacks/out/12_cuts_below_the_line.txt
+ran     13_fuzz_buried_in_time 2000 700000 0   -> attacks/out/13_fuzz_buried_in_time_2000_700000_0.txt
+ran     13_fuzz_buried_in_time 3000 500000 1   -> attacks/out/13_fuzz_buried_in_time_3000_500000_1.txt
+ran     13b_trace_a_seed 500111 1 22 35   -> attacks/out/13b_trace_a_seed_500111_1_22_35.txt
+ran     13b_trace_a_seed 502412 1 23 36   -> attacks/out/13b_trace_a_seed_502412_1_23_36.txt
+ran     14_a_reorg_two_blocks_deeper    -> attacks/out/14_a_reorg_two_blocks_deeper.txt
+ran     15_the_column_today    -> attacks/out/15_the_column_today.txt
+ran     found/a_request_sent_twice   -> attacks/out/found_a_request_sent_twice.txt
+ran     found/a_coin_freed_one_look_early   -> attacks/out/found_a_coin_freed_one_look_early.txt
+ran     found/reorgs_that_keep_an_answer_out   -> attacks/out/found_reorgs_that_keep_an_answer_out.txt
+ran     found/a_request_sent_twice --once   -> attacks/out/found_a_request_sent_twice_once.txt
+every script ran
+exit=0
+86 of 86 quoted lines are in the saved outputs
+check exit=0

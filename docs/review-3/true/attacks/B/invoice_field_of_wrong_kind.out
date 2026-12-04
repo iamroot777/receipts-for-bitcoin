@@ -1,0 +1,12 @@
+--- invoice final_wait = 11
+  withdraw with final_wait=11: Refused: that payment could stay locked for 11 blocks; an answer could be due before it is over, so at most 10 (rule D5)
+  books: state='live' paying=None guarded=False; payments the driver watches: 0; keeper's payments sent: 0; audit []
+  demand: plans ['ref']; take-back accepted: False; watcher: PAID
+--- invoice final_wait = None
+  withdraw with final_wait=None: TypeError: '>' not supported between instances of 'NoneType' and 'int'
+  books: state='paying' paying=release hash guarded=False; payments the driver watches: 0; keeper's payments sent: 0; audit []
+  demand: plans ['wait']; take-back accepted: True; watcher: DEFAULT
+--- invoice final_wait = '10'
+  withdraw with final_wait='10': TypeError: '>' not supported between instances of 'str' and 'int'
+  books: state='paying' paying=release hash guarded=False; payments the driver watches: 0; keeper's payments sent: 0; audit []
+  demand: plans ['wait']; take-back accepted: True; watcher: DEFAULT

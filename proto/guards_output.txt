@@ -1,0 +1,10 @@
+  ok  keeper.py: 71 guards
+  ok  wallet.py: 20 guards
+  ok  watcher.py: 5 guards
+  ok  receipts.py: 35 guards
+  ok  proof.py: 15 guards
+  ok  driver.py: 31 guards
+  ok  lightning.py: 11 guards
+  ok  group_demand.py: 31 guards
+
+219 guards: a test needs 219, and 0 stand behind another check for a stated reason

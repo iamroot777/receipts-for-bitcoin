@@ -1,0 +1,8 @@
+  held: turn a note into a new one between its demand and the look, then open the secret after the keeper has paid: the keeper paid 60,000, demands read ['SETTLED', 'VOID']
+  held: demand the old note and both new ones in one block, with the secret shown only in the demands: the keeper paid 60,000, demands read ['SETTLED', 'VOID', 'VOID']
+  held: demand the new note, and before the look have the old one paid on the chain: the keeper paid 60,000, demands read ['VOID']
+  held: open the secret while one's own node holds the payment, take the payment after the keeper has answered: the keeper paid 60,000, demands read ['SETTLED']
+  held: name an invoice of the keeper's own that was paid from outside a moment ago: the keeper paid 160,000, demands read ['PAID EARLIER', 'PAID EARLIER']
+  held: demand the pay note, and before the look have its invoice paid inside: the keeper paid 60,000, demands read ['SETTLED', 'PAID EARLIER']
+  held: have the invoice paid inside after the pay note was paid on the chain: the keeper paid 60,000, demands read ['PAID EARLIER']
+  held: have the keeper point at one's own payment, then withdraw: the keeper paid 60,000, demands read ['PAID EARLIER']

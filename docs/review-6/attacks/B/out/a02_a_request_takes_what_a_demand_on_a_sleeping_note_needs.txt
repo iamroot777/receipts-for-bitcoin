@@ -1,0 +1,7 @@
+Rule D12: a request leaves nothing for a demand, in a block, on a note that the books still have asleep.
+  live: the demand reads OPEN, the note is 'live' in the books; the request for 700,000 is refused:  (rule D12)
+     in the end: PAID EARLIER; paid on the chain: a 400000, b 0; audit []; []
+  made from another note: the demand reads OPEN, the note is 'dormant' in the books; the request for 700,000 is granted
+     in the end: DEFAULT; paid on the chain: a 0, b 700000; audit []; ["could not pay a demand on note '': the coins the keeper may spend now do not cover this (rule D9)"]
+  a deposit paid since the last look: the demand reads OPEN, the note is 'dormant' in the books; the request for 700,000 is granted
+     in the end: DEFAULT; paid on the chain: a 0, b 700000; audit []; ["could not pay a demand on note 'a': the coins the keeper may spend now do not cover this (rule D9)"]

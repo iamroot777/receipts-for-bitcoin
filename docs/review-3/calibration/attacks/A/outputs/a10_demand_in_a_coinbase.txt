@@ -1,0 +1,7 @@
+  a coinbase with a marker and a tag is in block 23
+  receipts.check_demand: valid demand
+  watcher: block  23  cb             OPEN                  keeper has 5 more block(s) to answer
+  watcher: block  23  cb             OVERDUE               the window has passed with no answer; the user can take the marker back
+  that is block 28. On Bitcoin the keeper may not spend this marker before block 123.
+
+a10: the judge counts the window on a marker that Bitcoin does not yet let the keeper spend (argued for the 100-block rule).

@@ -1,0 +1,13 @@
+control: the keeper was told the secret before the demand
+  the new note is 'live' in the books; the keeper could spend 100000 sats
+  demand on the new note is in block 19; watcher: OPEN
+  request to pay the other note on the chain: refused: paying this now would take what notes with a payment under w...
+  verdict on the demand: PAID EARLIER; paid to the demanded note: 60000; audit: []
+  the keeper's log said 'could not pay a demand' 0 times
+attack: the secret is first opened by the demand's tag
+  the new note is 'dormant' in the books; the keeper could spend 100000 sats
+  demand on the new note is in block 19; watcher: OPEN
+  request to pay the other note on the chain: GRANTED, 60000 sats paid; the software had read the demand: True
+  verdict on the demand: DEFAULT; paid to the demanded note: 0; audit: []
+  the keeper's log said 'could not pay a demand' 14 times
+RESULT: the request was refused in the control and granted in the attack; the demand the keeper had seen ended in DEFAULT

@@ -1,0 +1,38 @@
+window 13, the proposal: demand in block 28; 3 reorgs, verdict DEFAULT, 50000 sats at the note's address
+        payment in block 29 taken out by 3 blocks, 4 in
+        payment in block 33 taken out by 3 blocks, 4 in
+        answer in block 41 taken out by 1 blocks, 2 in, the take-back among them
+window 13, today's software: demand in block 28; 4 reorgs, verdict DEFAULT, 50000 sats at the note's address
+        answer in block 29 taken out by 3 blocks, 4 in
+        answer in block 33 taken out by 3 blocks, 4 in
+        answer in block 37 taken out by 3 blocks, 4 in
+        answer in block 41 taken out by 1 blocks, 2 in, the take-back among them
+window 14, the proposal: demand in block 29; 3 reorgs, verdict DEFAULT, 50000 sats at the note's address
+        payment in block 30 taken out by 3 blocks, 4 in
+        payment in block 34 taken out by 3 blocks, 4 in
+        answer in block 42 taken out by 1 blocks, 2 in, the take-back among them
+window 14, today's software: demand in block 29; 4 reorgs, verdict DEFAULT, 50000 sats at the note's address
+        answer in block 30 taken out by 3 blocks, 4 in
+        answer in block 34 taken out by 3 blocks, 4 in
+        answer in block 38 taken out by 3 blocks, 4 in
+        answer in block 42 taken out by 1 blocks, 2 in, the take-back among them
+window 16, the proposal: demand in block 31; 3 reorgs, verdict DEFAULT, 50000 sats at the note's address
+        payment in block 32 taken out by 3 blocks, 4 in
+        payment in block 36 taken out by 3 blocks, 4 in
+        answer in block 44 taken out by 3 blocks, 4 in, the take-back among them
+window 16, today's software: demand in block 31; 4 reorgs, verdict DEFAULT, 50000 sats at the note's address
+        answer in block 32 taken out by 3 blocks, 4 in
+        answer in block 36 taken out by 3 blocks, 4 in
+        answer in block 40 taken out by 3 blocks, 4 in
+        answer in block 44 taken out by 3 blocks, 4 in, the take-back among them
+window 20, the proposal: demand in block 35; 4 reorgs, verdict DEFAULT, 50000 sats at the note's address
+        payment in block 36 taken out by 3 blocks, 4 in
+        payment in block 40 taken out by 3 blocks, 4 in
+        payment in block 44 taken out by 3 blocks, 4 in
+        answer in block 52 taken out by 3 blocks, 4 in, the take-back among them
+window 20, today's software: demand in block 35; 5 reorgs, verdict DEFAULT, 50000 sats at the note's address
+        answer in block 36 taken out by 3 blocks, 4 in
+        answer in block 40 taken out by 3 blocks, 4 in
+        answer in block 44 taken out by 3 blocks, 4 in
+        answer in block 48 taken out by 3 blocks, 4 in
+        answer in block 52 taken out by 3 blocks, 4 in, the take-back among them

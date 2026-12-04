@@ -1,0 +1,88 @@
+  ok  a_block_held_open_takes_what_is_handed_over_together
+  ok  a_deposit_wakes_only_when_the_node_was_paid
+  ok  the_keeper_pays_only_the_invoice_the_note_names
+  ok  the_keeper_pays_exactly_the_note
+  ok  a_payment_is_over_only_when_the_node_says_so
+  ok  no_payment_can_outlast_the_window
+  ok  an_answer_is_buried_before_the_take_back_is_valid
+  ok  a_request_never_takes_what_a_demand_may_need
+  ok  a_demand_that_wakes_its_note_counts_from_the_block_it_is_in
+  ok  a_payment_under_way_does_not_hold_back_a_demand_that_is_due_first
+  ok  an_answer_on_one_note_leaves_what_payments_under_way_need
+  ok  a_payment_that_fails_in_the_look_that_first_reads_its_demand
+  ok  notes_due_at_one_look_are_paid_with_one_transaction
+  ok  requests_do_not_take_the_row_that_a_demand_needs
+  ok  at_the_limit_of_a_row_the_payment_goes_first
+  ok  the_count_has_one_block_to_spare
+  ok  payments_a_reorg_took_out_go_back_in_one_block
+  ok  a_row_longer_than_a_node_takes_waits_for_a_block
+  ok  a_small_coin_leaves_what_payments_under_way_need
+  ok  a_request_leaves_help_for_every_answer_that_waits
+  ok  a_reorg_deeper_than_the_keeper_is_built_for_can_make_an_answer_false
+  ok  a_payment_for_many_notes_pays_for_its_size
+  ok  one_payment_pays_at_most_256_notes
+  ok  many_small_notes_do_not_hold_up_an_honest_one
+  ok  many_demands_with_small_markers_do_not_hold_up_an_honest_one
+  ok  a_payment_spends_no_more_coins_than_a_node_passes_on
+  ok  a_keeper_that_is_short_pays_the_demand_whose_window_ends_first
+  ok  a_note_that_can_be_answered_is_not_held_up_by_a_payment_under_way
+  ok  a_look_costs_no_more_than_its_demands
+  ok  a_look_costs_no_more_than_its_demands_when_their_markers_are_small
+  ok  what_one_request_costs_does_not_grow_with_what_strangers_left
+  ok  a_request_reads_what_is_new_and_asks_about_itself
+  ok  a_request_sees_every_block_that_is_new
+  ok  a_look_asks_the_node_once_and_not_for_every_note
+  ok  a_small_coin_that_was_not_used_is_used_next_time
+  ok  a_note_that_is_paid_still_needs_its_answer
+  ok  no_payment_starts_that_the_keeper_could_not_pay_for_on_the_chain
+  ok  a_payee_silent_past_the_margin_costs_a_default
+  ok  a_note_keeps_the_window_it_was_signed_with
+  ok  only_the_holder_of_a_note_may_ask
+  ok  a_request_to_pay_on_the_chain_names_what_it_voids
+  ok  every_kind_of_demand_is_answered_in_time
+  ok  the_keeper_reads_a_chain_that_was_rewound
+  ok  a_payment_that_dropped_out_is_never_called_gone
+  ok  an_answer_points_only_at_a_payment_that_is_buried
+  ok  a_reorg_cannot_shorten_the_time_a_payment_was_given
+  ok  an_answer_needs_nothing_to_ride_on
+  ok  a_small_marker_is_helped_by_a_small_coin
+  ok  only_a_demand_the_watcher_counts_holds_a_payment_back
+  ok  no_pointer_at_a_payment_the_user_can_take_away
+  ok  a_coin_a_transaction_of_the_keeper_spent_is_never_spent_again
+  ok  an_answer_never_leaves_the_keeper_dust
+  ok  a_payment_by_somebody_else_counts_once_it_is_buried
+  ok  the_keeper_spends_only_coins_that_no_reorg_can_take_away
+  ok  one_coin_pays_note_after_note
+  ok  demands_for_more_than_the_keeper_holds_on_the_chain_cost_a_default
+  ok  reorgs_that_keep_taking_an_answer_out_cost_a_default
+  ok  a_demand_on_an_older_note_with_a_longer_window_is_read_again
+  ok  a_window_too_short_for_the_reorg_depth_costs_a_default
+  ok  a_keeper_that_has_closed_is_in_default_on_notes_it_paid
+  ok  a_payment_held_over_lightning_keeps_requests_waiting_and_a_demand_gets_through
+  ok  a_request_to_be_paid_on_the_chain_costs_the_keeper_its_fee
+  ok  a_demand_that_turns_up_after_a_request_was_paid_finds_what_is_left
+  ok  a_coin_is_listed_once
+  ok  a_transaction_handed_over_with_no_word_back_counts_as_sent
+  ok  one_demand_that_cannot_be_handled_does_not_stop_the_next
+  ok  nothing_is_paid_twice_whichever_question_gets_no_reply
+  ok  a_note_that_cannot_be_paid_now_does_not_keep_the_next_from_being_paid
+  ok  a_note_bigger_than_any_one_coin_is_still_paid
+  ok  no_payment_starts_while_a_demand_on_the_note_is_running
+  ok  a_request_that_cannot_be_read_changes_nothing
+  ok  a_keeper_with_no_coin_left_does_not_lose_its_books
+  ok  the_stand_in_for_lightning_keeps_to_the_specifications
+  ok  a_wallet_that_takes_less_than_its_invoice_gives_its_note_away
+  ok  one_user_pays_another_through_the_keepers_own_invoice
+  ok  an_invoice_the_keeper_has_paid_inside_stays_out_of_reach
+        1000 random attacks on the driver; 5204 demands judged, none a default; the keeper took in 60571962 sats and paid out 49975293
+        in 126 of them one user paid another through the keeper's own invoice, 150 times in all
+        in 693 of them the chain was reorged, 1767 times in all, never deeper than the keeper is built for
+        the clock was squeezed 160 times; every answer was buried before its take-back was valid, the tightest with 1 block to spare
+  ok  a_random_attacker_cannot_beat_the_keepers_software
+        500 random attacks with a miner that leaves out what it likes; 2573 demands judged, 0 of them a default, and none a false answer; the keeper took in 32131200 sats and paid out 26663268
+  ok  a_miner_that_leaves_the_keepers_transactions_out_makes_it_late_and_no_more
+        200 random attacks on a keeper that holds little; 161 requests granted, and each left what every note under way may need; 1444 demands judged, 0 of them a default, on demands that waited while it was short
+        3261 times a demand waited when the keeper held enough for it and for all that was due before, and each time it was paid for in that look
+  ok  a_keeper_that_holds_little_never_spends_what_a_demand_may_need
+
+79 test groups passed

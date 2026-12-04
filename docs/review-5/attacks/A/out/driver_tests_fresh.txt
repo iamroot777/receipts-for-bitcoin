@@ -1,0 +1,37 @@
+  ok  a_deposit_wakes_only_when_the_node_was_paid
+  ok  the_keeper_pays_only_the_invoice_the_note_names
+  ok  the_keeper_pays_exactly_the_note
+  ok  a_payment_is_over_only_when_the_node_says_so
+  ok  no_payment_can_outlast_the_window
+  ok  a_payee_silent_past_the_margin_costs_a_default
+  ok  only_the_holder_of_a_note_may_ask
+  ok  every_kind_of_demand_is_answered_in_time
+  ok  the_keeper_reads_a_chain_that_was_rewound
+  ok  a_payout_that_dropped_out_can_come_back
+  ok  a_pointer_goes_wherever_its_payment_goes
+  ok  a_reorg_cannot_shorten_the_time_a_payment_was_given
+  ok  a_pointer_rides_on_a_coin_that_is_there
+  ok  an_answer_that_rides_on_a_small_coin_still_goes_in
+  ok  only_a_demand_the_watcher_counts_holds_a_payment_back
+  ok  the_keeper_points_at_its_own_payment
+  ok  a_coin_a_transaction_of_the_keeper_spent_is_never_spent_again
+  ok  an_answer_never_leaves_the_keeper_dust
+  ok  a_payment_by_somebody_else_counts_once_it_is_buried
+  ok  the_keeper_points_at_its_own_payment_of_the_old_note
+  ok  the_keeper_pays_only_with_coins_that_are_buried
+  ok  a_transaction_handed_over_with_no_word_back_counts_as_sent
+  ok  one_demand_that_cannot_be_handled_does_not_stop_the_next
+  ok  a_note_bigger_than_any_one_coin_is_still_paid
+  ok  no_payment_starts_while_a_demand_on_the_note_is_running
+  ok  a_request_that_cannot_be_read_changes_nothing
+  ok  a_keeper_with_no_coin_left_does_not_lose_its_books
+  ok  the_stand_in_for_lightning_keeps_to_the_specifications
+  ok  a_wallet_that_takes_less_than_its_invoice_gives_its_note_away
+  ok  one_user_pays_another_through_the_keepers_own_invoice
+  ok  an_invoice_the_keeper_has_paid_inside_stays_out_of_reach
+        1000 random attacks on the driver; 5135 demands judged, none a default; the keeper took in 64316064 sats and paid out 51928709
+        in 189 of them one user paid another through the keeper's own invoice, 232 times in all
+        in 685 of them the chain was reorged, 1673 times in all, never deeper than the keeper is built for
+  ok  a_random_attacker_cannot_beat_the_keepers_software
+
+32 test groups passed

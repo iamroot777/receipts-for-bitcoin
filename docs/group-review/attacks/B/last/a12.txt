@@ -1,0 +1,9 @@
+| People | On the page: demand, take-back | each | Two paths: demand, take-back by anybody | each |
+| --: | --: | --: | --: | --: |
+| 1 | 251, 143 | 394 | 218, 115 | 333 |
+| 2 | 288, 143 | 216 | 255, 115 | 185 |
+| 10 | 579, 143 | 72 | 546, 115 | 66 |
+| 100 | 3,819, 143 | 40 | 3,786, 115 | 39 |
+| 250 | 9,219, 143 | 37 | 9,186, 115 | 37 |
+
+Taken by the chain model, and none before its time, with a window of 144 and with the longest there is, 65,535.

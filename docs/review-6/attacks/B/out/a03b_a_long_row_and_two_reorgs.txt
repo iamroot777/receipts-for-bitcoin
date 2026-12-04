@@ -1,0 +1,4 @@
+The project's own test payments_a_reorg_took_out_go_back_in_one_block, with more than a node takes in a row.
+  a row of   3 in three blocks: demanded in 22, the fork's tip is 25; the note is paid again in 26, answered in 30; buried in time: True; the last reorg puts the take-back in: False; verdict PAID EARLIER; audit []
+  a row of  63 in three blocks: demanded in 22, the fork's tip is 25; the note is paid again in 26, answered in 30; buried in time: True; the last reorg puts the take-back in: False; verdict PAID EARLIER; audit []
+  a row of 192 in three blocks: demanded in 22, the fork's tip is 25; the note is paid again in 28, answered in 32; buried in time: False; the last reorg puts the take-back in: True; verdict DEFAULT; audit []

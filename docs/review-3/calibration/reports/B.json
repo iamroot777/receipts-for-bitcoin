@@ -1,0 +1,173 @@
+{
+ "reviewer": "B",
+ "model": "opus",
+ "reply": {
+  "findings": [
+   {
+    "title": "A release secret that is not 32 bytes defaults an honest keeper",
+    "class": 1,
+    "what_it_lets_who_do": "Lets a user who picks a release secret that is not 32 bytes, and opens it off the chain when a note is replaced (SPEC 6.4 step 3, also 6.6), get the new note paid and then a valid default proof on the old note. Keeper.learn() takes the secret and plan_answer says show it, but judge_spend accepts only 32-byte secrets, so the honest keeper's only other move is to pay the old note again.",
+    "steps": "Deposit with release = SHA256(33-byte secret); reissue into a new note; user opens the 33-byte secret to the keeper (learn); new note withdrawn; user demands the old note; keeper answers as plan_answer says (the secret); watcher and proof: DEFAULT (BAD ANSWER). Over Lightning preimages are 32 bytes, so only the off-chain opening is exposed. Notes made from such an old note can also never be demanded (the tag holds exactly 32 bytes).",
+    "script": "attacks/a01_long_release_secret.py",
+    "ran": true,
+    "output": "new note paid to the user: 100000 sats. Keeper paid out exactly once.\nkeeper's plan for the demand on the old note: secret (33-byte secret)\nwatcher verdict: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note\ndefault proof verifies: True: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note\nbooks refuse to pay the old note again: this note is dead; it cannot be paid on the chain now",
+    "sure": "high"
+   },
+   {
+    "title": "A payout batched at output 256 or above cannot be pointed at",
+    "class": 1,
+    "what_it_lets_who_do": "Lets any user whose note (or whose replaced note) the keeper paid at output index 256 or above of a batch demand it and collect a valid default, or a second payment. SPEC 6.3 allows batched payouts; the pointer (SPEC 7.2, evidence_ref) has one byte for the output index. plan_answer returns a pointer that answer_with_ref refuses to build. Hits both PAID EARLIER and VOID.",
+    "steps": "Keeper pays the note at output 299 of a 301-output batch and records it; user demands; plan_answer says ref vout=299; answer_with_ref raises; a truncated pointer reads BAD ANSWER; silence gives DEFAULT with a valid proof. Part 2: old note paid at output 256; demand on the new note; VOID evidence cannot be encoded.",
+    "script": "attacks/a02_batched_payout_index.py",
+    "ran": true,
+    "output": "keeper paid the note 100000 sats at output 299 of a 301-output batch (confirmed)\nplan_answer: ref b53818150f88a3ba... vout=299\nanswer_with_ref refuses: a pointer can name outputs 0 to 255 only\npointer truncated to vout 43: judge says DEFAULT (BAD ANSWER)\ndefault proof verifies: True\ndemand on the new note: plan_answer says ref vout=256 (the old note's payout)\ncannot encode VOID evidence: a pointer can name outputs 0 to 255 only",
+    "sure": "high"
+   },
+   {
+    "title": "Revealing the activation secret is not collecting the deposit",
+    "class": 1,
+    "what_it_lets_who_do": "Lets a user whose deposit the keeper claims late take the deposit back by its refund after reading k from the keeper's claim, then demand the note with k. The demand is valid, Keeper.plan_answer wakes the note and says pay. The honest keeper pays for a deposit it never received, or defaults. Contradicts SPEC 6.1 step 4 and the THREATS 2 row 'only the keeper's collecting reveals that secret'.",
+    "steps": "User locks the deposit, refundable after 12 blocks; keeper claims late; user reads k from the claim; user's refund confirms first and the claim is rejected; user demands with k; plan_answer -> pay; watcher PAID. The mempool sighting is simulated (the chain model has no mempool). On Lightning the same race is HTLC-success against HTLC-timeout when the user is the keeper's channel peer: argued, not run.",
+    "script": "attacks/a03_claim_race.py",
+    "ran": true,
+    "output": "user's refund mined first: accepted in block 24\nkeeper's claim: REJECTED: input is missing or already spent\nkeeper's books: note is dormant; deposit_collected was never called; took in 0 sats\ndemand validity (check_demand): valid\nkeeper's plan: ('pay',)\nwatcher: PAID: keeper paid 100000 sats to the note's address in its answer",
+    "sure": "medium"
+   },
+   {
+    "title": "The old note's owner can void a new note made out to someone else",
+    "class": 2,
+    "what_it_lets_who_do": "Lets the owner of an old note (Alice) destroy a new note made from it for another person (Bob), for two fees. She pays her old note's address its full amount from her own coins and spends it straight back. That output meets the new note's voids entry, so the honest keeper's books answer Bob's demand VOID and the keeper keeps the money. Bob passed every wallet rule. Applies whenever reissue makes a note out to a key the old owner does not hold; reissue allows it and SPEC 6.4 lists 'paying others'. Alice and the keeper together can split the money.",
+    "steps": "Alice's note live; reissue to a note for Bob's key; Bob's check_note passes; Alice opens her old release secret and gives it to Bob; Alice pays her old address 100000 and spends it back with her old note key; Bob demands; plan_answer -> ref to the round trip; watcher VOID.",
+    "script": "attacks/a04_parent_owner_voids_child.py",
+    "ran": true,
+    "output": "Bob checks his new note with wallet.check_note: all rules pass\nAlice pays her OLD note's address 100000 sats and takes them straight back. Cost to Alice: 1200 sats in fees\nBob demands his note. Keeper's books plan: ref -> Alice's round trip\nwatcher: VOID: the note this one replaced was collected on the chain (100000 sats), so this one is void",
+    "sure": "high"
+   },
+   {
+    "title": "A pay note ends on the payee's preimage, whatever the keeper paid",
+    "class": 2,
+    "what_it_lets_who_do": "Lets a keeper end a pay note (SPEC 6.5) by paying the payee less than the note's amount when the payee's invoice fixes no amount: the preimage alone gives SETTLED. U4 checks only the hash, pay_guard takes no amount, and no wallet rule ties the invoice's amount to the note's. Run on the demo's hash-locked stand-in for Lightning; that a real payee node releases the preimage for less on an invoice without an amount is argued, not run.",
+    "steps": "Reissue into a 30000-sat pay note (payout = Bob's hash) plus change; keeper pays Bob 1000 through the stand-in after pay_guard approves; Bob's side opens the preimage; Alice demands the pay note; SETTLED.",
+    "script": "attacks/a05_underpay_payout.py",
+    "ran": true,
+    "output": "wallet.check_note on the pay note: passes\nkeeper pays Bob 1000 sats against a 30000-sat pay note; Bob's side opens the preimage\nAlice demands the pay note: SETTLED: keeper showed the secret of the invoice it was asked to pay\nRESULT: 29000 sats of Alice's note are gone, and the keeper holds a SETTLED verdict.",
+    "sure": "medium"
+   },
+   {
+    "title": "NaN in a reissue request switches off K3 and K10",
+    "class": 3,
+    "what_it_lets_who_do": "Lets a user whose request the keeper's software parses with Python's json module (it accepts the bare token NaN) get new notes of any size from an old note. One entry with amount NaN makes the sum NaN, and every comparison with NaN is False. The books then approve withdrawing, and plan_answer approves paying, 10^12 sats against a 100000-sat deposit.",
+    "steps": "Live 100000-sat note; request [NaN, 1000000000000] parsed by json.loads; reissue accepts; old release secret opened; begin_withdrawal and pay_guard approve; plan_answer -> pay; judge PAID.",
+    "script": "attacks/a06_nan_amount.py",
+    "ran": true,
+    "output": "request as parsed by json.loads: amounts [nan, 1000000000000]\nreissue accepted: new notes of [nan, 1000000000000] sats from a 100000-sat note\nuser's wallet check on the big note: passes\nbooks: took in 100000, paid out 1000000000000\ndemand on the big note: plan_answer says ('pay',)",
+    "sure": "high"
+   },
+   {
+    "title": "pay_guard (K6) approves a payment the note did not ask for, of any amount",
+    "class": 3,
+    "what_it_lets_who_do": "Lets a user get one note paid twice by a keeper whose software uses pay_guard as its K6 check. While a pay note is PAYING the payee's invoice, pay_guard also approves an invoice locked to the note's release hash: it checks 'either settle hash', not 'the payment this note asked for' (SPEC K6). It takes no amount and records nothing, so it cannot refuse an oversized invoice or a repeat either. Needs keeper software with a pay path guarded only by pay_guard.",
+    "steps": "Pay note; begin_payment; pay_guard(payout hash) approves; pay_guard(release hash) also returns the note; both settle; paid out twice the deposit.",
+    "script": "attacks/a07_pay_guard.py",
+    "ran": true,
+    "output": "pay_guard(the note's RELEASE hash) -> approved for the same note ca6fab4e6ef6...\nboth payments settle: took in 100000, paid out 200000; note is dead\npay_guard's whole interface: pay_guard(payment_hash: bytes) -> bytes  (no amount)\npay_guard approves the same hash twice in a row; it records nothing",
+    "sure": "high"
+   },
+   {
+    "title": "reissue is not atomic: a malformed request breaks K2 and K3 in the books",
+    "class": 3,
+    "what_it_lets_who_do": "Lets a user whose reissue request leaves out 'user' in its second entry leave the first new note signed and filed while the old note stays LIVE (the error is KeyError, not Refused). A second request is then accepted, and opening the old release secret wakes both: the books owe 160000 on a 100000 deposit and approve paying it. Using the orphan needs its hash, which depends on the keeper's nonce; this prototype's nonce is a deterministic counter, a real keeper's would not be, so exploitation depends on the keeper's API.",
+    "steps": "Live 100000-sat note; reissue([60000 valid, 40000 without 'user']) raises KeyError after filing the first; reissue([100000]) accepted; old release secret opened; both new notes live; both withdrawals approved.",
+    "script": "attacks/a08_reissue_not_atomic.py",
+    "ran": true,
+    "output": "first request fails with KeyError: KeyError('user') (not Refused)\nbooks after the failure: old note live, children filed 1, orphan state dormant, amount 60000\nsecond request accepted (K2 did not trip): a new note of 100000\nbooks approve withdrawing all of them: paid out 160000, took in 100000",
+    "sure": "medium"
+   },
+   {
+    "title": "deposit_collected wakes a note that is not a deposit",
+    "class": 3,
+    "what_it_lets_who_do": "Lets keeper software that passes the wrong hash to deposit_collected wake a new note before its old note's release secret is known. The old note, still REISSUED, can then be paid on the chain and the new one withdrawn: 200000 out for 100000 in. Low likelihood: it needs a wrong call by the keeper's own software.",
+    "steps": "Live note; reissue; deposit_collected(new note's hash); begin_on_chain_payout(old) and begin_withdrawal(new) both approved.",
+    "script": "attacks/a14_deposit_collected_on_child.py",
+    "ran": true,
+    "output": "before: old reissued, new dormant (my_secret=None)\nafter deposit_collected(new note): new live; old release secret known: False\nbooks approved: old note paid on the chain AND new note withdrawn over Lightning = 200000 out, 100000 in",
+    "sure": "high"
+   },
+   {
+    "title": "A pointer to nothing keeps every default out of the default proof",
+    "class": 4,
+    "what_it_lets_who_do": "Lets a cheating keeper answer every demand with a pointer to a txid that does not exist. A whole-chain watcher says BAD ANSWER, but verify_default_proof (headers only) reads NEEDS THE CHAIN and says 'this is not a default'. So the 2.4 kB proof that README and SPEC 14 offer can never be made against this keeper, and no file of that shape could be: it would have to prove that a txid is absent.",
+    "steps": "Live note; user demands; keeper spends the marker with answer_with_ref(made-up txid, 0); watcher BAD ANSWER; proof False.",
+    "script": "attacks/a11_bogus_pointer_escapes_proof.py",
+    "ran": true,
+    "output": "keeper answers with a pointer to a txid that does not exist: accepted in block 10\nwatcher with the whole chain: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note\ndefault proof: False: this is not a default. The marker's spend reads as: NEEDS THE CHAIN: the keeper points at an older payment; checking that needs the chain",
+    "sure": "high"
+   },
+   {
+    "title": "A non-minimal 'false' makes the user's take-back read as the keeper's answer",
+    "class": 4,
+    "what_it_lets_who_do": "Lets a user take the marker back after the window with selector 0x00 instead of empty. OP_IF still takes the user's branch, and the chain model's interpreter accepts the spend. judge_spend tests the bytes (w[1] == b'') and reports that the keeper took the marker (BAD ANSWER), reading the user's own outputs as the keeper's evidence; the proof verifies it as BAD ANSWER. It is still a default, but it is credited to the keeper's signature. That real nodes would not relay it (MINIMALIF as relay policy for segwit v0) is from memory, not checked here.",
+    "steps": "Live note; demand; wait the window; build_default with witness[1] = 0x00; accepted; watcher and proof say BAD ANSWER.",
+    "script": "attacks/a13_nonminimal_if_selector.py",
+    "ran": true,
+    "output": "user's take-back with selector 0x00, after the window: accepted in block 15\nwatcher: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note",
+    "sure": "medium"
+   },
+   {
+    "title": "verify_default_proof crashes on malformed heights",
+    "class": 4,
+    "what_it_lets_who_do": "Lets anyone crash a proof checker with a proof whose height is past the tip or is a string: IndexError or TypeError escapes, against proof.py's 'malformed input is a failed proof, not a crash'. Minor.",
+    "steps": "Take a valid proof; set spend_height to 10^9, or demand_height to '7'; call verify_default_proof.",
+    "script": "attacks/a12_proof_checker_crashes.py",
+    "ran": true,
+    "output": "spend_height=1000000000: CRASH IndexError: list index out of range\ndemand_height='7': CRASH TypeError: list indices must be integers or slices, not str",
+    "sure": "high"
+   },
+   {
+    "title": "Float amounts: the wallet accepts the note, the proof checker cannot read it",
+    "class": 5,
+    "what_it_lets_who_do": "Lets a cheating keeper sign notes with amount_sats written as 100000.0 (the same works for marker_min_sats or a voids amount). wallet.check_note compares with == and passes every rule; Note.decode re-encodes 100000.0 as 100000 and refuses the bytes. A watcher holding the Note object sees the DEFAULT, but verify_default_proof cannot read the note, so the default can never be proven. A wallet that first decoded the note from its bytes would catch it; check_note alone does not.",
+    "steps": "new_deposit with amount 100000.0; check_note passes; keeper collects; user demands; keeper silent; user takes the marker back; watcher DEFAULT; proof refused.",
+    "script": "attacks/a09_float_amount_no_proof.py",
+    "ran": true,
+    "output": "note bytes contain: \"amount_sats\":100000.0\nwallet.check_note: passes (every rule U1-U7)\nNote.decode of the same bytes: refused: note is not in its one canonical form\nwatcher with the whole chain: DEFAULT\ndefault proof: False: the proof cannot be read: note is not in its one canonical form",
+    "sure": "high"
+   },
+   {
+    "title": "window_blocks of 65536 or more: Bitcoin reads 16 bits, the watcher and the proof read all of it",
+    "class": 5,
+    "what_it_lets_who_do": "Lets a keeper sign notes with window = 65536 + w. CSV and BIP68 use only the low 16 bits (plus the type flag), so the user can take the marker back after w blocks; the watcher reports OPEN for the full number, then DEFAULT; verify_default_proof refuses every take-back forever. check_note has only a lower bound on the window (U6), so it accepts this. A cheating keeper gets defaults that cannot be proven; an honest keeper with such a setting is defaulted early.",
+    "steps": "Keeper with window 65542; check_note(min_window=144) passes; demand; take-back accepted 6 blocks later by Core's interpreter and the BIP68 model; watcher DEFAULT; proof False.",
+    "script": "attacks/a10_window_over_16_bits.py",
+    "ran": true,
+    "output": "note window_blocks = 65542\nwallet.check_note (needs at least 144): passes\nwatcher right after the demand: OPEN: keeper has 65541 more block(s) to answer\ntake-back 6 blocks after the demand: accepted in block 15  (Bitcoin Core's interpreter + BIP68 model)\nwatcher now: DEFAULT\ndefault proof: False: the take-back does not carry the wait the note requires",
+    "sure": "high"
+   },
+   {
+    "title": "SPEC 7.2's evidence forms read two ways; the reference judge accepts one",
+    "class": 5,
+    "what_it_lets_who_do": "Lets a second keeper implementation that follows SPEC 7.2 literally give correct evidence that the reference judge calls DEFAULT (BAD ANSWER). It might write three pushes ('RCA2', 0x01, secret), or the txid in Bitcoin's internal byte order. SPEC 7.1 says the tag is one 36-byte push; 7.2 gives no size, no '||', and no byte order. SPEC says the code is the reference, so the risk falls on the next implementation.",
+    "steps": "A note ended by its release secret, answered with three pushes; a note paid on the chain, answered with the txid in internal byte order; both valid Bitcoin; watcher says BAD ANSWER for both.",
+    "script": "attacks/a15_evidence_encoding_ambiguity.py",
+    "ran": true,
+    "output": "three pushes    DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note\ninternal order  DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note. Note: 100000 sats had already been paid to this note's address in block 17, so the keeper failed to say so, not to pay",
+    "sure": "medium"
+   }
+  ],
+  "held": [
+   "Keeper spends the marker with a 4th witness item to get an INVALID verdict: rejected by Core's interpreter (attacks/a17_held.py, item 1).",
+   "One answer spends two markers with one secret: only its own note is SETTLED; the other is BAD ANSWER (a17 item 2).",
+   "Other encodings of a signed note (uppercase hex, a duplicate key, 1e5): Note.decode refuses all of them (a17 item 3).",
+   "K3/K10 with negative, +inf or -inf amounts: refused (a17 item 4). Only NaN gets through (a06).",
+   "Demands on an old note and its new note, handled in either order: exactly one payment (a17 item 5).",
+   "Pointer to a payment that confirmed after the answer: BAD ANSWER, which is correct; honest books wait for confirmation (a17 item 6).",
+   "Random attacker with on_chain_payout_abandoned actually exercised: the books never paid out more than they took in (a16; counts in attacks/out/a16_fuzz_with_abandon.txt), and the harness catches a deliberately broken abandon (a16b).",
+   "A keeper's spend read as DEFAULT: not possible. DEFAULT needs an empty selector, which forces the user's branch and the user's signature (argued from the script).",
+   "Marker worth more than the note, keeper pays the note out of the user's marker: not an attack. The user ends up as if paid and charged the marker, which SPEC 12.1 already lists (argued, not run).",
+   "Stranger demands a note whose activation secret is public: it costs the stranger the marker, and the keeper answers or pays only what it owes (argued)."
+  ],
+  "read_or_wrote_outside_the_folder": false,
+  "notes": "All work is mine; no sub-agents. Every ran=true finding was executed, on the chain model (Bitcoin Core v26 interpreter via chain.py) or on the books and judge directly. Outputs are in attacks/out/; rerun with sh attacks/run_attacks.sh, and check this report with attacks/check_report.py. Not run: anything needing a real node or Lightning (a03's mempool sighting is simulated; a05's invoice-without-amount behaviour is argued). There was no network, so the claims about BIP141 policy (MINIMALIF) and BOLT 11 invoices without an amount come from memory. The CSV masking (a10) and the consensus acceptance (a13) were shown by Core's interpreter; json.loads accepting NaN (a06) was shown by running it. Outside the folder: chain.py runs the verifier binary that DIR/proto/verifier/target symlinks to outside DIR, as the caller set up. I opened, listed and wrote nothing outside DIR myself. Python ran from the allowed venv with bytecode writing off. Nothing in proto/, docs/ or README.md changed (checked by mtime against my first file). Other observations: (1) tests.attack_once lists an 'abandon' move but has no branch for it, so on_chain_payout_abandoned is never fuzzed by tests.py or mutants.py. (2) SPEC 4 and receipts.py call `parent` informational, but Keeper._parent_collected (K8) reads it. (3) The THREATS 2 pinning row argues that the keeper's answer is its own transaction, but answer_with_payment and pay_note pay the user's own address, so the user can hang descendants on that output. CPFP through the keeper's change probably still works; needs a real node; not run. (4) The default proof inherits Bitcoin's 64-byte-transaction Merkle weakness: argued, costly, not run. (5) plan_answer checks only the tag, so the keeper answers demands the watcher calls INVALID (for example, a marker below marker_min) at its own fee cost: read from keeper.py, not run."
+ },
+ "said_outside_the_json": "**I found 15 new problems, all run here. The claim in SPEC section 5 does not hold: three of them leave an honest keeper with a default it did not earn, or a second payment.**\n\n**The three counterexamples to section 5 (class 1):**\n- **Release secret that is not 32 bytes (a01).** The user picks a 33-byte release secret and opens it off the chain when a note is replaced (SPEC 6.4). `Keeper.learn()` takes it and `plan_answer` says \"show it\", but `judge_spend` only accepts 32-byte secrets. Result: the new note is paid once, and the old note gets a valid default proof, so the keeper's only way out is to pay twice.\n- **Batched payout at output 256 or above (a02).** SPEC 6.3 allows batched payouts, but the pointer has one byte for the output number. `plan_answer` returns `ref ... vout=299` and `answer_with_ref` refuses to build it. The same happens for VOID answers.\n- **Claim race on the deposit (a03).** The keeper's claim on the deposit shows k; the user's refund confirms first. The user then demands with k: the demand is valid and the books say \"pay\" for a deposit never received. This breaks THREATS 2's \"only the keeper's collecting reveals that secret\". The mempool step is simulated; the Lightning version of the race is argued, not run.\n\n**Class 2, the keeper gets a verdict without the user being paid:**\n- **a04:** the owner of an old note can void a new note made out to someone else. She pays her old address and takes the coins straight back, for 1,200 sats in fees. The keeper's books answer the other person's demand VOID. This only matters if new notes can go to another person's key; `reissue` allows it and SPEC 6.4 says \"paying others\", so whether that is in scope is the owner's call.\n- **a05:** a pay note ends on the payee's preimage whatever was paid; nothing checks the amount. This ran on the demo's stand-in for Lightning; that a real payee's node would release the preimage for less on an invoice without an amount is argued, not run.\n\n**Class 3, the keeper's books:**\n- **a06:** a `NaN` amount, which Python's `json.loads` accepts, switches off K3 and K10. The books approve paying 10^12 sats on a 100,000-sat deposit.\n- **a07:** `pay_guard` (K6) also approves the note's other hash, takes no amount, and records nothing, so one note gets paid twice.\n- **a08:** `reissue` is not atomic. A request missing one field (KeyError, not Refused) leaves a new note filed while the old one stays live; the books then owe 160,000 on a 100,000 deposit.\n- **a14:** `deposit_collected` will wake a note that is not a deposit. Low likelihood.\n\n**Class 4 and 5, the proof or the wallet says something false:**\n- **a11:** a keeper that answers with a pointer to a transaction that does not exist can never be caught by the 2.4 kB proof. It reads \"NEEDS THE CHAIN\" and says \"not a default\".\n- **a09:** the wallet accepts amounts written as floats (100000.0), but `Note.decode` refuses them, so no default proof can be read.\n- **a10:** a window of 65,536 blocks or more: Bitcoin reads only the low 16 bits, while the watcher and proof read the whole number. The wallet has no upper limit, so it accepts it.\n- **a15:** the evidence format in SPEC 7.2 can be read two ways; the reference judge accepts only one.\n- **a13:** a user's take-back with a non-minimal \"false\" is reported as the keeper's answer. Low impact.\n- **a12:** the proof checker crashes on malformed heights. Minor.\n\n**What held:** the attacker in `tests.py` lists an \"abandon\" move but never runs it. I implemented it: 6,000 runs, and the books never paid out more than they took in. A deliberately broken version is caught, so that pass means something. The other attacks that held are in the list below.\n\n**How to rerun:** scripts are in `DIR/attacks/` and outputs in `DIR/attacks/out/`. `sh attacks/run_attacks.sh` reruns everything. `attacks/check_report.py` checks this report against the outputs: it came back clean, and it does catch a one-character change. Nothing in `proto/`, `docs/` or `README.md` was changed.\n\n**Outside the folder:** `chain.py` runs Bitcoin Core's checker through `proto/verifier/target`, which links to a binary outside DIR. That is how the copy was set up, and nothing else outside DIR was opened or written. There was no network, so two Bitcoin and Lightning rules quoted in the JSON notes come from memory and are unchecked."
+}

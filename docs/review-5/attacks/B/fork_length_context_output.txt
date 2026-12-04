@@ -1,0 +1,2 @@
+demand at 22, the keeper's answer at 23 (the very next block): PAID
+after a reorg that removed 1 block and added 12, the last holding the take-back: DEFAULT

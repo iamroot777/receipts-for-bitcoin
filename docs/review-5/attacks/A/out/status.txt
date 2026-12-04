@@ -1,0 +1,3 @@
+driver_tests exit 0
+mutants exit 0
+guards exit 0

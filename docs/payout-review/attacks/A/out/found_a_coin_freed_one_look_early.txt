@@ -1,0 +1,8 @@
+X's payment starts at height 22. Y is demanded in block 23, and its answer waits:
+    could not pay a demand on note 'note-2': the keeper's coins do not cover this payment
+first reorg: 3 blocks out, 4 in. X's demand is in block 21, Y's in block 22, the tip is 24
+after the keeper looked: Y is answered and X is open
+    could not pay a demand on note 'note-1': no coin of the keeper's is buried deep enough to pay with yet (rule D9)
+X's demand is in block 21 and its answer in block 29. The take-back is valid in block 31. Is the answer buried 3 deep before that: False
+second reorg: 2 blocks out, 3 in, the take-back among them
+verdict on X's demand: DEFAULT | on Y's: PAID | the books' own check: []

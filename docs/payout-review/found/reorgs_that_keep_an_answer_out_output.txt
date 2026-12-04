@@ -1,0 +1,5 @@
+the demand is in block 27; the take-back is valid in block 39
+reorg 1: the answer was in block 28; 3 blocks out, 4 in; the tip is 31
+reorg 2: the answer was in block 32; 3 blocks out, 4 in; the tip is 35
+reorg 3: the answer was in block 36; 3 blocks out, 4 in; the tip is 39; the take-back is in
+verdict: DEFAULT | the books' own check: []

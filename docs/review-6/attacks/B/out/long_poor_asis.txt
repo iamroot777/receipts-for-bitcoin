@@ -1,0 +1,9 @@
+   100 runs: 2482 demands judged, tightest 1; wrong so far: {}
+run 143: a request was granted (on chain n8 37378) and left 24721 sats where 29829 may be needed (before it: (62699, 29829))
+   200 runs: 5157 demands judged, tightest 1; wrong so far: {'a request was': 1}
+   300 runs: 7919 demands judged, tightest 1; wrong so far: {'a request was': 1}
+   400 runs: 10545 demands judged, tightest 1; wrong so far: {'a request was': 1}
+   500 runs: 13150 demands judged, tightest 1; wrong so far: {'a request was': 1}
+   600 runs: 15683 demands judged, tightest 1; wrong so far: {'a request was': 1}
+   700 runs: 18542 demands judged, tightest 1; wrong so far: {'a request was': 1}
+700 runs, seed 204, ['poor', 'asis']: 18542 demands judged, tightest 1; wrong: {'a request was': 1}

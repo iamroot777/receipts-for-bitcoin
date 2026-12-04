@@ -1,0 +1,6 @@
+The keeper's LND node may pay 100 sats of routing fee on top of every note, whatever its size. The user owns the hop.
+  turn 1: the user deposited 100,000 and withdrew 100 notes of 1,000; the keeper's Lightning balance is -10,000 sats
+  turn 2: the user deposited 100,000 and withdrew 100 notes of 1,000; the keeper's Lightning balance is -20,000 sats
+  turn 3: the user deposited 100,000 and withdrew 100 notes of 1,000; the keeper's Lightning balance is -30,000 sats
+  one request to LND for a note of 1,000 sats: {'fee_limit_sat': 100, 'cltv_limit': 132, ...}
+  in 300,000, out over Lightning 330,000; nothing is owed any more: True; the books' audit: []

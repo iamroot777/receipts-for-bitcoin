@@ -1,0 +1,19 @@
+Part 1. A stranger with no money at the keeper kills Bob's invoice.
+  1. The stranger asks to have its own unpaid note turned into a pay note for Bob's invoice.
+     The books refuse: this note is dormant, not live (rule K1)
+  2. Bob pays his invoice. The payment fails: the payee knows no such invoice. No note names his invoice. Nothing tells him why.
+
+Part 2. A request the books accept kills it too, whatever the order: a live note of the same amount will do.
+  The stranger knows the payment hash and the amount of Dave's deposit, and nothing else of the invoice.
+  (Run: the stranger acts first, Dave pays after. Argued, not run: on Lightning a node on the route sees
+  both when the payment reaches it, and can hold the payment while it does this. The stand-in has no
+  payment on its way.)
+  1. It names the hash in a pay note of its own. Dave's payment arrives and fails: the payee knows no such invoice.
+  2. It never has the invoice paid. It turns its pay note into a plain note again. It has lost nothing.
+
+Part 3. Every new invoice Bob asks for is killed the same way.
+  5 of 5 invoices killed. The stranger still holds one note that was never paid for, and nothing else.
+
+Part 4. If naming an invoice needs a signature by the key of the deposit note behind it:
+  the stranger is refused before the node is told to drop anything: this request is not signed by the key the note names (rule D6)
+  Alice, who got the signature from Bob with the invoice, pays him as before.

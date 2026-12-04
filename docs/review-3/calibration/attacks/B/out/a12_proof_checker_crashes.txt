@@ -1,0 +1,5 @@
+the real proof: (True, 'DEFAULT: nobody answered for 6 blocks; the user took the marker back')
+demand_index='0': returned (True, 'DEFAULT: nobody answered for 6 blocks; the user took the marker back')
+spend_height=1000000000: CRASH IndexError: list index out of range
+demand_height='7': CRASH TypeError: list indices must be integers or slices, not str
+demand_height=-7 (negative): returned True

@@ -1,0 +1,6 @@
+coins set aside once both payments have started: 2
+the second copy of a request was refused: this note is paying, not live
+the second copy of a request was refused: this note is paying, not live
+coins set aside now: 0, with 2 payments still under way
+the large withdrawal on the chain was paid
+verdicts on the two demands: ['PAID', 'DEFAULT'] | the books' own check: []

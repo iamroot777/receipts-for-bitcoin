@@ -1,0 +1,28 @@
+  ok  an_honest_keeper_answers_for_everybody
+  ok  a_payment_and_the_answer_that_points_at_it_may_share_a_block
+  ok  a_lock_time_that_means_nothing_does_not_make_an_answer_a_take_back
+  ok  the_deadline_is_a_block_and_nothing_wraps
+  ok  the_deadline_is_between_one_window_and_two
+  ok  nobody_is_trusted_with_the_marker
+  ok  a_list_is_written_in_one_way
+  ok  a_list_that_was_never_on_the_chain_is_no_demand
+  ok  a_note_that_is_asleep_cannot_be_demanded
+  ok  the_biggest_list_is_one_that_nodes_pass_on
+  ok  every_node_passes_on_one_payment_for_all
+  ok  a_note_that_is_signed_later_is_in_no_list
+  ok  every_part_of_a_split_note_has_an_entry_of_its_own
+  ok  one_file_shows_a_default_whatever_the_answer_holds
+  ok  a_pointer_at_nothing_is_refuted_with_headers_alone
+  ok  a_payment_after_the_answer_is_not_evidence
+  ok  a_slow_note_does_not_hold_up_the_others
+  ok  what_is_not_a_new_marker_ends_the_demand
+  ok  a_late_answer_is_an_answer
+  ok  every_rule_for_a_single_demand_that_still_fits_holds_here
+  ok  the_marker_pays_for_every_entry_whatever_it_is
+  ok  whoever_only_pays_an_invoice_cannot_name_the_note
+  ok  an_answer_is_read_in_one_way
+  ok  a_file_that_was_tampered_with_shows_nothing
+        1,000 random groups, 3,310 verdicts, and the file and the truth agreed with each
+  ok  the_watcher_and_the_file_agree_on_random_groups
+
+25 tests passed

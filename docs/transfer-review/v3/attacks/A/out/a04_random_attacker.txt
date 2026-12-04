@@ -1,0 +1,35 @@
+Does the attacker notice when a condition of the proposal is taken out?
+  without "the deposit note is asleep and has not ended": noticed in run 34: payer: a pay note that was live ended by k and the deposit note is dead: the payer lost its value and the payee was not paid
+  without "the two notes are for the same amount": noticed in run 159: audit: a pay note and the deposit note it pays are not for the same amount
+  without "no other note names that invoice": noticed in run 31: audit: one hash is used by more than one note (rule K5)
+  without "the pay note is live when the secret is opened": noticed in run 6: money: a deposit that brought in 23083 sats has had 28083 paid out for it
+  without "the node drops the invoice before the books hear of the note": noticed in run 6: software: broke in _look_at_deposits: Refused: a pay note names this deposit's invoice; only paying that note opens its secret
+
+The proposal, every condition in place: 5000 random attacks, seed 20261201. Nothing was noticed.
+      47    inside payment refused: a demand on this note is waiting for its answer
+     153    inside payment refused: the deposit note behind that invoice is dead, not asleep
+    1363    inside payment refused: this note is dead, not live
+     735    inside payment refused: this note is dormant, not live
+     334    inside payment refused: this note is paying on chain, not live
+      13    inside payment refused: this note is paying, not live
+      41    inside payment refused: this note is reissued, not live
+     140    inside payment refused: this request is not signed by the key the note names (rule D6)
+   25325  demands judged
+    1414  deposits paid from outside
+     550  invoices paid from inside
+    1465  pay notes that name an invoice of the keeper's own
+  the keeper took in 184206972 sats over Lightning and paid out 141870422
+
+The same, and an inside payment does not wait for a demand on the pay note to be answered: 5000 random attacks, seed 20261202. Nothing was noticed.
+     177    inside payment refused: the deposit note behind that invoice is dead, not asleep
+    1280    inside payment refused: this note is dead, not live
+     701    inside payment refused: this note is dormant, not live
+     397    inside payment refused: this note is paying on chain, not live
+      18    inside payment refused: this note is paying, not live
+      19    inside payment refused: this note is reissued, not live
+     151    inside payment refused: this request is not signed by the key the note names (rule D6)
+   25155  demands judged
+    1498  deposits paid from outside
+     553  invoices paid from inside
+    1451  pay notes that name an invoice of the keeper's own
+  the keeper took in 185355361 sats over Lightning and paid out 144497591

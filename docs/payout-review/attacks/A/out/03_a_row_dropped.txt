@@ -1,0 +1,10 @@
+window 13, R = 3
+the proposal: three payments in blocks [28, 29, 30]; each spends the change of the one before
+    after the reorg the demand is in block 28 and the payments in blocks [32, 33, 34]
+    the answer is in block 38; the take-back is valid in block 41; buried in time: False
+    a second reorg, 3 blocks out and 4 in, leaves the answer out and puts the take-back in
+    verdict: DEFAULT; at the note's address: 50000 sats; the books' own check: []
+today's software: three payments in blocks [28, 29, 30]; each spends a buried coin of its own
+    after the reorg the demand is in block 28 and the payments in blocks [32, 33, 34]
+    the answer is in block 35; the take-back is valid in block 41; buried in time: True
+    verdict: PAID EARLIER; at the note's address: 50000 sats; the books' own check: []

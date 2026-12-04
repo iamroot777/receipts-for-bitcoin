@@ -1,0 +1,145 @@
+{
+ "reviewer": "B",
+ "model": "opus",
+ "reply": {
+  "findings": [
+   {
+    "title": "The keeper's node takes a payment and misses the next question: every note in that payment is paid twice",
+    "class": 1,
+    "what_it_lets_who_do": "Nobody has to attack. An honest keeper pays every note in that payment (up to 256) a second time, and a user whose request met it can take the second payment over Lightning. With one reorg of two blocks on top, on the chain model, neither payment goes back in: the keeper's coin is stuck and the demand ends in a default.",
+    "steps": "driver.py line 472: _send_own hands the transaction over and then asks the node for the height. _hand_over counts a lost reply as sent (rule D8), but if that next question fails too, or fails alone, the error leaves _send_own before record_on_chain_payment, and lines 330 and 676 tell the books that nothing was sent. The note is owed again while its payment is on its way; at the next look that payment is not buried, so the books plan 'pay' again. Holes 20 and 34 were this fault at `submit`; the test of D8 breaks only `submit`, on a chain whose height cannot fail, and on NodeChain height is an RPC. I made every chain and Lightning call fail in turn in six scenes (faults.py): this is the only place, and asking for the height before the hand-over closes it. A cancelled task (a BaseException in the hand-over, a01c) does the same. See also a01b and a01d.",
+    "script": "attacks/a01_node_goes_quiet_after_a_payment.py",
+    "ran": true,
+    "output": "a01:  note-1: 50000 sats owed, 100000 paid on the chain, verdict PAID EARLIER\na01:  note-2: 80000 sats owed, 160000 paid on the chain, verdict PAID EARLIER\na01:  a request: paid on the chain 50000, and over Lightning 50000, for one note of 50000; audit []\na01b: the look that pays asks the node 24 things. Failing one of them, one at a time, makes the keeper pay more than once for:\na01b:    call number 24: `height`: the note of 50,000 was paid 2 times, verdict PAID EARLIER\na01b: on node_chain.NodeChain: broke on paying what is due: TimeoutError: timed out: getblockcount\na01b:    some blocks later: 100000 sats paid on the chain for a note of 50000; verdict PAID EARLIER; audit []\na01c: the same request once more: 100,000 sats paid for a note of 50,000; audit []\na01d: after a reorg of two blocks: 0 sats paid, the books say 'paying on chain', the keeper can spend 0, the demand reads DEFAULT",
+    "sure": "high"
+   },
+   {
+    "title": "Rule D12 reckons nothing for a demand on a note that is still asleep in the books",
+    "class": 1,
+    "what_it_lets_who_do": "A user's request to be paid on the chain takes the money that a demand already in a block needs. An honest keeper that held enough when the demand was mined and when the request came ends in a default.",
+    "steps": "driver.py line 433: _may_need counts a payment only for notes that are live, reissued or paying. A note is asleep in the books until its activation secret reaches them. For a note made from another (its tag is the old note's release secret) and for a deposit paid since the last look, the demand is what brings it. The keeper has one coin of 1,000,000. A demand on such a note of 400,000 is mined and a watcher says OPEN. Before the keeper's look a request for a note of 700,000 arrives. withdraw_on_chain reads the new blocks, sees the demand, knows that it counts, reckons 0 for it and grants the request. With the same note awake the request is refused and the demand is paid (the control). The limit in SPEC 12.20 is about demands that are in no block yet. My random attacker finds this by itself, and nothing else behind it once it is patched.",
+    "script": "attacks/a02_a_request_takes_what_a_demand_on_a_sleeping_note_needs.py",
+    "ran": true,
+    "output": "live: the demand reads OPEN, the note is 'live' in the books; the request for 700,000 is refused:  (rule D12)\n   in the end: PAID EARLIER; paid on the chain: a 400000, b 0; audit []\nmade from another note: the demand reads OPEN, the note is 'dormant' in the books; the request for 700,000 is granted\n   in the end: DEFAULT; paid on the chain: a 0, b 700000; audit []\na deposit paid since the last look: the demand reads OPEN, the note is 'dormant' in the books; the request for 700,000 is granted\n   in the end: DEFAULT; paid on the chain: a 0, b 700000; audit []",
+    "sure": "high"
+   },
+   {
+    "title": "Requests take the row of 64 at every block, and an honest user's demand is never paid, on a rich keeper",
+    "class": 1,
+    "what_it_lets_who_do": "Somebody with a few hundred notes of 1,000 sats (splitting is free) makes a keeper that holds many times what it owes default on another user's demand. The attacker is paid for every note; the keeper pays a fee for each.",
+    "steps": "Between each block and the keeper's look at it, 64 requests to be paid on the chain are handled. Each spends the change of the one before. The demand's payment takes the smallest coin that will do (Coins.take, line 169), which is the end of that row, so the node refuses it as too-large-cluster, at every block, though seven untouched coins that hang on nothing are ready. Requests that do not fit are refused and cost nothing, so a flood does it. The documents name the mechanism and say such a payment 'waits a block' or 'goes into the next block'. New: the next block is no different, it ends in a default with no reorg and no miner, and the software has other coins and does not try them. a03b is the project's own test of a row that a reorg took out, with 192 payments in place of 3: the note paid last is back two blocks later, and the last reorg puts the take-back in, at the smallest window.",
+    "script": "attacks/a03_requests_take_the_row_a_demand_needs.py",
+    "ran": true,
+    "output": "window 13, 0 requests: the demand in block 27 reads PAID EARLIER; its note was paid in block [28]\nwindow 13, 600 requests for notes of 1,000 sats: the demand in block 27 reads DEFAULT; its note was paid in block [37]; its payment was refused 9 times as too-large-cluster\n   the keeper could spend 7,998,250 sats at the start; at each of those 9 looks it had 7 whole coins of 1,000,000 ready that hung on nothing; audit []\nwindow 20, 1000 requests: the demand in block 34 reads DEFAULT; its payment was refused 15 times as too-large-cluster\nwindow 40, 2300 requests: the demand in block 54 reads DEFAULT; its payment was refused 35 times as too-large-cluster\na03b: a row of  63 in three blocks: buried in time: True; the last reorg puts the take-back in: False; verdict PAID EARLIER\na03b: a row of 192 in three blocks: buried in time: False; the last reorg puts the take-back in: True; verdict DEFAULT",
+    "sure": "high"
+   },
+   {
+    "title": "After its Lightning node's millionth payment the software calls every payment under way failed, and pays the note again",
+    "class": 1,
+    "what_it_lets_who_do": "On a keeper whose LND node has made 1,000,000 payments, a user who withdraws over Lightning and demands is paid twice. The same limit for invoices: a deposit paid after the millionth invoice is never seen as collected, and anybody may ask for invoices for nothing.",
+    "steps": "lnd_node.py line 225 asks for max_payments 1_000_000 with no offset. LND's list is 'always oldest first' (quoted in lightning_sources.json), so the newest payment is not in the reply. _look_at_payments reads a payment that is missing as never sent at all and calls payment_failed (rule D4), already in the request itself, right after the payment was sent. The note is live again while its payment goes through, and the demand is paid on the chain. Line 170 has the same limit for invoices. Run: the books, the driver and the project's LND adapter, with LND's lists as a stub that returns the oldest rows. Argued, not run: that LND answers so (its API file); and that long before a million the reply is too large for the adapter's 60-second timeout, after which notes stay 'paying' for ever.",
+    "script": "attacks/a12_after_a_million_payments_every_note_is_paid_twice.py",
+    "ran": true,
+    "output": "payments the node had made before:   999,999: right after the request the books say 'paying'; paid over Lightning 50,000, on the chain 0, for one note of 50,000; the demand reads SETTLED; audit []\npayments the node had made before: 1,000,000: right after the request the books say 'live'; paid over Lightning 50,000, on the chain 50,000, for one note of 50,000; the demand reads PAID EARLIER; audit []\ninvoices the node had made before:   999,999: a deposit that was paid is 'live' in the books five blocks later\ninvoices the node had made before: 1,000,000: a deposit that was paid is 'dormant' in the books five blocks later",
+    "sure": "medium"
+   },
+   {
+    "title": "The keeper's LND node pays up to 100 sats of routing fee on top of every note, to a hop the user owns",
+    "class": 3,
+    "what_it_lets_who_do": "A user with a second node in front of its own takes out 10 % more than it paid in, again and again: it deposits over a direct channel, splits the note into notes of 1,000 sats for nothing, and withdraws each through its own hop. The books see nothing.",
+    "steps": "Rule D3 says the keeper pays exactly the note's amount. lnd_node.py line 211 sends LND a fixed fee_limit_sat of 100 whatever the note's size. The invoice's owner chooses the way to its node (a route hint for a private channel whose fee it sets). SPEC 12.22 asks who pays the fee for payments on the chain only; there the fee goes to a miner, here to the user. Run: the books, the driver, the project's LND adapter and the requests it makes, with a stub for LND that charges what the request allows. Argued, not run: that a real LND pays such a fee.",
+    "script": "attacks/a07_a_users_own_hop_takes_a_fee_for_every_note.py",
+    "ran": true,
+    "output": "turn 1: the user deposited 100,000 and withdrew 100 notes of 1,000; the keeper's Lightning balance is -10,000 sats\nturn 2: the user deposited 100,000 and withdrew 100 notes of 1,000; the keeper's Lightning balance is -20,000 sats\nturn 3: the user deposited 100,000 and withdrew 100 notes of 1,000; the keeper's Lightning balance is -30,000 sats\none request to LND for a note of 1,000 sats: {'fee_limit_sat': 100, 'cltv_limit': 132, ...}\nin 300,000, out over Lightning 330,000; nothing is owed any more: True; the books' audit: []",
+    "sure": "medium"
+   },
+   {
+    "title": "A payment held over Lightning on an older note with a longer window starves a demand on a newer note",
+    "class": 1,
+    "what_it_lets_who_do": "After an operator has chosen a shorter window for new notes, the holder of one older note makes the keeper default on an honest user's newer note, for nothing, while the money for that note lies there unused.",
+    "steps": "Rule D12 makes a payment that answers a demand leave what notes with a payment over Lightning under way may need, however far off that is. With one window for all notes rule D5 ends the held payment in time, and SPEC 12.20 and a test say that a demand gets through. A note keeps the window it was signed with. The keeper has 100,000 sats. An older note of 80,000 with a window of 60 is withdrawn to the user's own node, which holds the payment (rule D5 allows 48 blocks). An honest user demands a note of 50,000 with a window of 20. No demand runs on the first note. The second is not paid for its whole window. With both windows at 20 it is paid (the control).",
+    "script": "attacks/a11_a_held_payment_on_a_long_note_starves_a_short_one.py",
+    "ran": true,
+    "output": "the first note's window is 20, the honest user's 20: the demand on 50,000 reads PAID EARLIER; paid on the chain 50000\nthe first note's window is 60, the honest user's 20: the payment on the first was held for 19 blocks of the demand's window; the demand on 50,000 reads DEFAULT; paid on the chain 0; the keeper could spend 100,000 sats; audit []\n   the keeper's log: could not pay a demand on note 'note-2': paying this now would take what notes with a payment under way, or a demand running, may need (rule D12)\n   afterwards the first user lets the payment go: its note is live, and it has lost nothing",
+    "sure": "high"
+   },
+   {
+    "title": "Demands on older notes with a longer window are not read again: the code uses the keeper's window of today",
+    "class": 5,
+    "what_it_lets_who_do": "After an operator has chosen a shorter window, a demand on an older note that is deeper than the new window and needs the keeper again is lost for good: a default with blocks and money left.",
+    "steps": "Rule D7 and SPEC 15 read again 'the last window_blocks blocks'. driver.py line 590 uses self.K.window, today's setting; the judge and rule D5 use the note's own. (1) No reorg: the keeper is short when a note with a window of 40 is demanded; the software is started again with a window of 20 while that demand waits; the money arrives with 15 blocks left; the demand is never seen. Started again with 40 it is paid. (2) One reorg of two blocks takes out an answer and the 64 requested payments before it. The payments go back first and fill the row, the small coin the answer rests on is refused, the answer is refused, and _look_at_sent forgets it, counting on reading the demand again. With the window unchanged this costs one block.",
+    "script": "attacks/a08_an_older_note_with_a_longer_window_is_not_read_again.py",
+    "ran": true,
+    "output": "window of the note 40, of the keeper today 40: the money arrived with 15 blocks left; the demand reads PAID EARLIER; paid 50000\nwindow of the note 40, of the keeper today 20: the money arrived with 15 blocks left; the demand reads DEFAULT; paid 0; waiting in the software: 0; the keeper can spend 1,000,000\ntoday 40, 64 requests: one reorg of two blocks with 8 blocks of the window left; then the marker is spent in 79 and reads PAID EARLIER\ntoday 20, 10 requests: then the marker is spent in 78 and reads PAID EARLIER\ntoday 20, 64 requests: then the marker is spent in 85 and reads DEFAULT; paid 50000; audit []",
+    "sure": "high"
+   },
+   {
+    "title": "A crowd of demands with small markers keeps an honest user's answer out past its window",
+    "class": 1,
+    "what_it_lets_who_do": "Whoever holds one ended note posts a few hundred demands on it with the smallest marker (210,000 sats and the fees, here), and an honest user's note, paid in time, still ends in a default. Only where the keeper signs notes whose smallest marker is under what an answer costs (under 930 sats), as the prototype's tests do.",
+    "steps": "An answer to a small marker takes two places in the row of 64, the small coin and the answer, so the keeper gives at most 32 of them in a block, the demand whose window ends first before the others. 420 demands with markers of 500 sats are mined two blocks before the honest demand. Its note is paid in the next block; its answer also needs a small coin and stands behind the crowd. SPEC 12.14 names what such demands cost the keeper, and the documents say that answers that do not fit wait a block. That somebody else's demand ends in a default is new. The keeper has seven other coins to cut from and hangs everything on one row, as in a03. An honest marker that carries its own answer gets through.",
+    "script": "attacks/a06_small_markers_starve_an_honest_answer.py",
+    "ran": true,
+    "output": "  0 demands with markers of 500 sats first; the honest user's marker holds 500: demanded in block 27, paid in [28], verdict PAID EARLIER\n420 demands with markers of 500 sats first; the honest user's marker holds 500: demanded in block 33, paid in [34], verdict DEFAULT; the keeper could still spend 7,547,330 of 7,998,250 sats; audit []\n420 demands with markers of 500 sats first; the honest user's marker holds 1500: demanded in block 33, paid in [34], verdict PAID EARLIER",
+    "sure": "high"
+   },
+   {
+    "title": "Secrets that anybody may show make every refused payment slower, for good",
+    "class": 1,
+    "what_it_lets_who_do": "A stranger shows the keeper many random 32-byte values, for nothing. From then on every refused request to be paid on the chain, and every demand that cannot be paid now, at every look, costs the keeper's software (secrets) x (notes) steps. While that runs no demand is answered, whoever's it is.",
+    "steps": "Driver.tell takes any 32 bytes and the books keep them. Keeper.on_chain_payout_abandoned (line 420) shows the books every secret they hold once more, and learn goes over every note twice. It is called for each request that rule D12 or D9 refuses (a signed one can be sent again and again) and for each due note that is left out of a look. Measured: 0.2 microseconds for each secret and note on this machine, so 100,000 secrets (3 MB) and 20,000 notes are about 7 minutes for one refusal. The cost is run; that it outlasts a window is reckoned from it, not run. The same family as holes 41 and 42. a04b: a request for many new notes that is refused in its last check costs (entries) x (notes).",
+    "script": "attacks/a04_secrets_anybody_shows_make_a_refusal_slow.py",
+    "ran": true,
+    "output": "secrets shown by strangers | notes in the books | one refused request | one look with one demand that cannot be paid now\n                         0 |              1,000 |              0.00 s | 0.00 s\n                     4,000 |              1,000 |              0.81 s | 0.83 s\n                     4,000 |              4,000 |              3.32 s | 3.39 s\n                    16,000 |              4,000 |             14.03 s | 13.85 s\na04b:  4,000 entries,  4,000 notes in the books: refused after   1.19 s; the note is still live",
+    "sure": "high"
+   },
+   {
+    "title": "Hole 41 is closed only for markers that carry their own answer: with small ones a look still grows with the square",
+    "class": 1,
+    "what_it_lets_who_do": "Somebody who posts many demands with small markers in one block keeps the keeper's software busy for a time that grows with the square of their number, at every look until they are answered, 32 to a block.",
+    "steps": "The fix for hole 41 works out once whether a transaction is a demand, and its test counts those checks with markers of 1,500 sats. An answer to a small marker calls _small_coin, which calls _must_keep, which goes over every demand that waits, with two questions to the chain for each, once for every answer. I counted the questions put to the chain in the one look after a block of demands.",
+    "script": "attacks/a05_small_markers_bring_the_square_back.py",
+    "ran": true,
+    "output": "markers of 1,500 sats, which pay for their answers:\n    400 demands in one block: the keeper's next look asks its node     1,602 things (    4 for each demand), and answers 400   x2.0\n    800 demands in one block: the keeper's next look asks its node     3,204 things (    4 for each demand), and answers 800   x2.0\nmarkers of 500 sats, which need a small coin each:\n    200 demands in one block: the keeper's next look asks its node    84,001 things (  420 for each demand), and answers 32   x3.8\n    400 demands in one block: the keeper's next look asks its node   328,002 things (  820 for each demand), and answers 32   x3.9\n    800 demands in one block: the keeper's next look asks its node 1,296,004 things ( 1620 for each demand), and answers 32   x4.0",
+    "sure": "high"
+   },
+   {
+    "title": "The adapter in front of a node keeps a block of a dead fork for good if the chain is reorged while it reads",
+    "class": 4,
+    "what_it_lets_who_do": "A watcher on node_chain.NodeChain, or a keeper's software on it, goes on seeing transactions that are not in the chain and missing others that are. Two honest watchers on one node then disagree for good: one says PAID EARLIER, the other DEFAULT (BAD ANSWER).",
+    "steps": "NodeChain._sync reads blocks by height and never checks that a block names the one before it. To find a reorg (line 203) it compares hashes from the top down and stops at the first that matches. If the chain is reorged by two blocks or more between two of its questions, the old block stays at one height with the new chain above it, the top matches from then on, and the dead block is never looked at again. Run against a stand-in for bitcoind's RPC with two forks of real block hashes, not against bitcoind. It takes a reorg at the moment the adapter reads more than one block, so it is rare, but it does not heal.",
+    "script": "attacks/a10_a_reorg_while_the_adapter_reads.py",
+    "ran": true,
+    "output": "read after the reorg: height 5, every indexed block is in the node's chain: True; the payment is 'in the chain': False; the watcher says ['DEFAULT (BAD ANSWER)']\nreorged while it was read: height 5, every indexed block is in the node's chain: False; the payment is 'in the chain': True; the watcher says ['PAID EARLIER']",
+    "sure": "high"
+   },
+   {
+    "title": "A wallet made again from its seed is blind to its own hashes: hole 9 is open for it",
+    "class": 2,
+    "what_it_lets_who_do": "A keeper in league with a payee gets a secret that answers a demand on a pay note without anybody having been paid for it.",
+    "steps": "Rule U4 needs the list of every release hash the wallet has given out, and since hole 32 the check will not run without one. UserSecrets keeps that list in memory only (wallet.py line 52), while line 48 says that 'a backup of the seed is a backup of all of them'. A wallet made again from its seed has every secret and an empty list, and hands it over in good faith. The payee's invoice carries the release hash of another note of the user's; the check says nothing is wrong; when the user is paid for that other note over Lightning, the same secret settles the pay note. Hashes made with secret('release', i) and not with release_hash(i) are missing from the list as well, and the demo gives out several that way.",
+    "script": "attacks/a09_a_restored_wallet_is_blind_to_its_own_hashes.py",
+    "ran": true,
+    "output": "wallet as it was: the check of the pay note says ['U4: `payout` is one of my own hashes; opening that secret later would end this note unpaid']\nwallet made again from its seed: the check of the pay note says nothing is wrong\nwhen Alice is paid for x over Lightning, that secret answers her demand on the 60,000 as well: SETTLED. Nobody was paid the 60,000",
+    "sure": "high"
+   }
+  ],
+  "held": [
+   "SPEC section 5 itself: I found no way for a note to end, by the rules of the note and the judge, that leaves the keeper with no evidence. What I found is in the keeper's software, its adapters and the wallet",
+   "A random attacker of my own (fuzz_gap.py): requests between a block and the look, several people's transactions in one block, a row limit of 4, payments of at most 3 notes, the squeeze of rule D5, both kinds of miner, rich and poor keepers. With a02 patched: 4,200 runs, 109,763 demands judged, no note paid twice, no false answer; with the miner that leaves nothing out no default (outside demands that waited while a poor keeper was short) and never under 1 block to spare",
+   "Every call to the chain and to the Lightning node made to fail in turn, alone or with all after it, in six scenes, with and without a reorg of 3 blocks (faults.py patched), and at random with everything else (fuzz_faults.py, 520 runs): nothing behind a01 once it is closed. Left open, 15 of 130 random runs paid a deposit out twice",
+   "The project's own random attackers on the driver, unchanged, from two new seeds (480 runs): nothing",
+   "Turn a note into a new one between its demand and the look, then open the old secret after the keeper has paid: SETTLED and VOID, paid once (held.py)",
+   "Demand an old note and both notes made from it in one block, with the secret shown only in the demands: paid once",
+   "Demand the new note, and before the look have the old one paid on the chain: paid once, VOID",
+   "Open the release secret while one's own node holds the withdrawal, then take the payment after the keeper has answered: paid once",
+   "Rule K14: name an invoice of the keeper's own that was paid from outside a moment ago; demand the pay note and have its invoice paid inside before the look; have it paid inside after the pay note was paid on the chain: paid once each time",
+   "Have the keeper point at one's own buried payment and then withdraw over Lightning: the keeper pays once",
+   "60,000 bent proof files and 60,000 bent notes (fuzz_proof.py): no crash, and every file that still checks is about a true default",
+   "Read and argued, not run: a deposit note whose `activate` is the user's own release hash of another note (neither side loses), odd witness items on a marker's spend, one answer for two markers, high-S signatures, duplicate JSON fields in a note, a signature for one kind of request used for another"
+  ],
+  "read_or_wrote_outside_the_folder": false,
+  "notes": "Output lines above are shortened; the full ones are in attacks/out/. Nothing was run on a Bitcoin node, an LND node or a network. a07 and a12 run the project's LND adapter against a stub of LND; a10 and part 2 of a01b run NodeChain against a stand-in for bitcoind's RPC. What the real nodes do there is argued. a08 and a11 need a keeper that has signed notes with different windows, which hole 30 and its test treat as an ordinary change of setting. a05 and a06 need markers under 930 sats. Smaller, not listed: raising min_note makes Keeper.audit call every older, smaller note a contradiction for good (a13), though SPEC 12.22 suggests refusing small notes and SPEC 10 suggests that a keeper stops paying when the audit speaks. The first versions of my random attacker reported answers with 0 blocks to spare; the causes were faults of my harness, now fixed, so I do not report them. I read and wrote only inside the folder. The chain model runs the script checker through the link proto/verifier, which points out of the folder; I ran it that way and looked at nothing there. proto/ is unchanged. attacks/run_all.sh runs every attack script again in about two minutes."
+ },
+ "said_outside_the_json": "I found 12 things I believe are new. All are in the keeper's software, its two adapters or the wallet. I found no counterexample to SPEC section 5 itself: every way a note can end did leave the keeper evidence.\n\n**Most serious**\n- **Finding 1:** the keeper's node takes a payment and then misses the very next question. The software tells its books that nothing was sent, and every note in that payment is paid twice. Nobody has to attack. I failed each chain and Lightning call in turn, and this is the only such place.\n- **Finding 2:** rule D12 sets aside nothing for a demand that is already in a block if its note is still asleep in the books. A request then takes the money, and the demand ends in a default.\n- **Finding 3:** requests fill the row of 64 at every block, so an honest user's demand ends in a default on a keeper with seven untouched coins ready. The documents name the mechanism but only say \"waits a block\".\n\n**How sure**\n- Every finding has a script that was run, and those that turn on a condition have a control.\n- Findings 4 and 5 ran the project's LND adapter against a stub of LND. Finding 11 ran the node adapter against a stand-in for bitcoind's RPC. What the real nodes do there is argued.\n- In finding 9 the cost is measured, but the default is reckoned from it."
+}

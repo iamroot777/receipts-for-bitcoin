@@ -1,0 +1,100 @@
+step 0 move=deposit h_before_tick=28
+    states {'8301bf': 'live'} height 28
+step 1 move=demand h_before_tick=31
+    tx 2331f67e at h=31 ins=[('d6a9eb2b', 0)] outs=3
+    tx 939a957d at h=32 ins=[('2331f67e', 0), ('14ed3829', 0)] outs=2
+    states {'8301bf': 'paying on chain'} height 32
+step 2 move=decide h_before_tick=32
+    states {'8301bf': 'paying on chain'} height 32
+step 3 move=demand h_before_tick=36
+    tx 65cc5b5e at h=36 ins=[('b4c5f68d', 0)] outs=3
+    tx 4a9c4428 at h=37 ins=[('65cc5b5e', 0), ('939a957d', 1)] outs=2
+    states {'8301bf': 'paying on chain'} height 37
+step 4 move=demand h_before_tick=39
+    tx cd9f5b2f at h=39 ins=[('9d126fc0', 0)] outs=3
+    tx 2734ce49 at h=40 ins=[('cd9f5b2f', 0), ('4a9c4428', 0)] outs=2
+    states {'8301bf': 'paying on chain'} height 40
+step 5 move=decide h_before_tick=40
+    states {'8301bf': 'paying on chain'} height 40
+step 6 move=late demand h_before_tick=40
+    states {'8301bf': 'paying on chain'} height 40
+step 7 move=late demand h_before_tick=40
+    states {'8301bf': 'paying on chain'} height 40
+step 8 move=demand h_before_tick=44
+    tx e7c0c0c3 at h=44 ins=[('37cf6a47', 0)] outs=3
+    tx edcb50c5 at h=45 ins=[('e7c0c0c3', 0), ('2734ce49', 0)] outs=2
+    states {'8301bf': 'paying on chain'} height 45
+step 9 move=demand h_before_tick=48
+    tx fdf02d7f at h=48 ins=[('f6567e1e', 0)] outs=3
+    tx 4d6c6d3d at h=49 ins=[('fdf02d7f', 0), ('edcb50c5', 0)] outs=2
+    states {'8301bf': 'paying on chain'} height 49
+step 10 move=blocks h_before_tick=51
+    states {'8301bf': 'paying on chain'} height 51
+step 12 move=reorg h_before_tick=51
+    tx e7c0c0c3 at h=43 ins=[('37cf6a47', 0)] outs=3
+    tx edcb50c5 at h=45 ins=[('e7c0c0c3', 0), ('2734ce49', 0)] outs=2
+    states {'8301bf': 'paying on chain'} height 51
+step 13 move=late demand h_before_tick=51
+    states {'8301bf': 'paying on chain'} height 51
+step 14 move=reorg h_before_tick=51
+    states {'8301bf': 'paying on chain'} height 51
+step 15 move=withdraw h_before_tick=51
+    states {'8301bf': 'paying on chain'} height 51
+step 16 move=demand h_before_tick=54
+    tx 660d35f8 at h=54 ins=[('7476675d', 0)] outs=3
+    tx 4f7297f2 at h=55 ins=[('660d35f8', 0)] outs=2
+    states {'8301bf': 'paying on chain'} height 55
+step 17 move=demand h_before_tick=57
+    tx 6389f695 at h=57 ins=[('4dfb93d3', 0)] outs=3
+    tx 32014529 at h=58 ins=[('6389f695', 0)] outs=2
+    states {'8301bf': 'paying on chain'} height 58
+step 18 move=deposit h_before_tick=58
+    states {'8301bf': 'paying on chain', '34e73f': 'live'} height 58
+step 19 move=resend h_before_tick=58
+    states {'8301bf': 'paying on chain', '34e73f': 'live'} height 58
+step 20 move=demand h_before_tick=61
+    tx 8a6bd196 at h=61 ins=[('f92d1bfc', 0)] outs=3
+    tx 98c29bf7 at h=62 ins=[('8a6bd196', 0), ('4a9c4428', 0)] outs=2
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 62
+step 21 move=demand h_before_tick=65
+    tx 716a9157 at h=65 ins=[('94ede960', 0)] outs=3
+    tx 01fc6a9f at h=66 ins=[('716a9157', 0)] outs=2
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 66
+step 22 move=demand h_before_tick=68
+    tx 4e62fea5 at h=68 ins=[('4a58aef4', 0)] outs=3
+    tx cba087bc at h=69 ins=[('4e62fea5', 0)] outs=2
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 69
+step 23 move=demand h_before_tick=73
+    tx 8dbd4323 at h=73 ins=[('ab52b7f0', 0)] outs=3
+    tx 08e6119b at h=74 ins=[('8dbd4323', 0)] outs=2
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 74
+step 24 move=on chain h_before_tick=74
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 74
+step 25 move=resend h_before_tick=74
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 74
+step 26 move=demand h_before_tick=78
+    tx cdc03738 at h=78 ins=[('222e7aac', 0)] outs=3
+    tx b9be45d2 at h=79 ins=[('cdc03738', 0)] outs=2
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 79
+step 29 move=reorg h_before_tick=79
+    tx cd9f5b2f at h=70 ins=[('9d126fc0', 0)] outs=3
+    tx 81d0bde3 at h=72 ins=[('cd9f5b2f', 0)] outs=2
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 79
+step 30 move=reorg h_before_tick=79
+    tx cd9f5b2f at h=62 ins=[('9d126fc0', 0)] outs=3
+    tx 2734ce49 at h=63 ins=[('cd9f5b2f', 0), ('4a9c4428', 0)] outs=2
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 79
+step 31 move=resend h_before_tick=79
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 79
+step 32 move=tell h_before_tick=79
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 79
+step 33 move=resend h_before_tick=79
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 79
+step 34 move=reissue h_before_tick=79
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 79
+step 35 move=reissue h_before_tick=79
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 79
+step 36 move=demand h_before_tick=82
+    tx 1127b47a at h=82 ins=[('a4ce3432', 0)] outs=3
+    states {'8301bf': 'paying on chain', '34e73f': 'paying on chain'} height 82
+FAIL [step 36 demand] honest keeper got OVERDUE: the window has passed with no answer; the user can take the marker back | note state=paying on chain

@@ -1,0 +1,6 @@
+driver: Proposed | longest wait: 18
+over 60 blocks: the honest user's request over Lightning refused 60 times, on the chain 60 times; the attacker restarted its payment 3 times; H is live; nothing left the keeper for M: True
+then H's demand in block 93: verdict PAID EARLIER; the attacker's restarts refused while it ran: 1; audit: []
+driver: Driver | longest wait: 22
+over 60 blocks: the honest user's request over Lightning refused 60 times, on the chain 60 times; the attacker restarted its payment 2 times; H is live; nothing left the keeper for M: True
+then H's demand in block 93: verdict PAID; the attacker's restarts refused while it ran: 1; audit: []

@@ -1,0 +1,9 @@
+Mallory holds a live note of 50000 sats
+round 1: the driver checked hash 90348e5034cc.. and 50000 sats; the node was told to pay 'lnbcrt-mallory-500k-0'
+         LND paid 500000 sats on hash 3cdb8437111f..; note is 'live', books audit []
+round 2: the driver checked hash 90348e5034cc.. and 50000 sats; the node was told to pay 'lnbcrt-mallory-500k-1'
+         LND paid 500000 sats on hash ecd5dd7b0b11..; note is 'live', books audit []
+round 3: the driver checked hash 90348e5034cc.. and 50000 sats; the node was told to pay 'lnbcrt-mallory-500k-2'
+         LND paid 500000 sats on hash 8995df53ea53..; note is 'live', books audit []
+the keeper took in 50000 sats; it paid 1500000 over Lightning and 50000 on the chain (demand verdict: PAID)
+FINDING HOLDS against the stand-in for LND's REST replies. Not run on LND.

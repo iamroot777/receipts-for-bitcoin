@@ -1,0 +1,2 @@
+limit 40 bytes: the demo passes: 28 demands judged: 1 DEFAULT, 6 DEFAULT (BAD ANSWER), 5 INVALID DEMAND, 7 PAID, 2 PAID EARLIER, 4 SETTLED, 1 UNKNOWN NOTE, 2 VOID
+limit 39 bytes: the demo stops: AssertionError: answer: keeper points at a payment already on the chain: expected acceptance, got REJECTED: node: datacarrier

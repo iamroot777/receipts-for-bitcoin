@@ -1,0 +1,87 @@
+{
+ "judged_by": "the agent that built and fixed the code under review, after running each reader's own script on the files that reader was given, and again on the code as fixed",
+ "words": {
+  "new": "a fault no earlier pass had found, as the reader says",
+  "known": "a fault docs/THREATS.md already had, in substance, when the reader was given it; the row may be worded better now"
+ },
+ "readers": {
+  "A": [
+   {
+    "title": "The LND adapter pays an invoice's text",
+    "is": "new",
+    "why": "Run by me with the reader's script, against its stand-in for LND's REST replies, on the tree as reviewed: 1,500,000 sats paid over Lightning in three rounds for a note of 50,000, the note still owed. The same hole reader B found, found apart. The reader marked it not run, because LND itself did not run; what LND does with a payment_request is what router.proto at v0.21.8-beta says, read by me on 2 December 2026.",
+    "done": "Hole 27, rule D11, as for reader B's finding. On the code as fixed the reader's first forged invoice is refused."
+   },
+   {
+    "title": "One coin twice in the keeper's list of coins",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: after one reorg of two blocks with a taller fork and the same demand sent again, the keeper listed one coin twice; a later note that no single coin covered was refused at every block and ended in DEFAULT, with 9,048,800 sats in the keeper's coins. The second way in, through two reorgs and a payment made again, cost the attacker nothing and ended the same way.",
+    "done": "Hole 33. Rule D7: a coin is listed once, and a coin that a transaction of the keeper's has spent never comes back. Test: a_coin_is_listed_once, both ways in (failed first)."
+   },
+   {
+    "title": "Rule D8 (no word back counts as sent) is not kept",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed, with a chain that loses one reply on purpose as the project's own test of rule D8 does: a bad answer for good on a keeper that paid, after a reorg; and a default on a paid note, when the reply to a payment made again was lost. An attacker cannot make the reply be lost; the keeper's software must not depend on it.",
+    "done": "Hole 34. Rule D8 for every transaction the keeper hands the chain: a pointer or secret answer, an answer with a coin of the keeper's, and a payment made again. Test: no_word_back_counts_as_sent_for_every_transaction (failed first)."
+   },
+   {
+    "title": "A Lightning payment handed to the node with no word back is called failed",
+    "is": "new",
+    "why": "Argued by the reader, with a script that makes the stand-in list a payment late. I read the code: rule D4 counts 'the node knows of no such payment' as failed, after one look. Whether LND can act on a request after the keeper has looked and found nothing is not shown, by the reader or by me.",
+    "done": "Not closed. SPEC section 12.21 and a row in THREATS section 2, marked Open. A way that may close it, sending the same request again if the node refuses to pay one hash twice, rests on LND's behaviour, which has not been looked up."
+   },
+   {
+    "title": "Requests of an unexpected kind crash instead of being refused",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: 14 crashes, among them a list or an object as a release hash and text, a list or None shown as a secret; and a payout named by no transaction id was taken. tests.py claims such requests are refused and never a crash, and tried only text, None and numbers.",
+    "done": "Hole 35. The books look at what kind of thing a value is before what it is worth, and refuse a payout that is not named by a transaction id. Test: odd_secrets_hashes_and_payout_names_are_refused_not_crashes (failed first)."
+   }
+  ],
+  "B": [
+   {
+    "title": "Rule D5's reorg margin is spent twice",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: DEFAULT for an honest keeper awake at every block, after one reorg of three blocks and an on-chain withdrawal that took every coin the keeper had. Both controls PAID, as the reader says. SPEC section 15 named the price of rule D9 but nothing kept a coin back for it. A second note held the same way made the keeper's answers wait one after the other, so a larger margin alone would not have closed it.",
+    "done": "Hole 28. Rule D12: a buried coin stands behind every payment over Lightning, and nothing but an answer on that note spends it while the payment, or a demand on the note, is open. Tests: a_coin_stands_behind_every_payment (two notes, failed first as DEFAULT, DEFAULT; then PAID, DEFAULT with the larger margin alone) and no_payment_starts_without_a_coin_behind_it. On the code as fixed the reader's script stops where the keeper refuses the user's withdrawal of the coins behind the payment."
+   },
+   {
+    "title": "The keeper's own answer gets no reorg margin",
+    "is": "new",
+    "why": "Run by me with the reader's scripts on the tree as reviewed: DEFAULT after hole 22's reorg and a second reorg of two or of three blocks; and DEFAULT with one reorg of two blocks when rule D9's wait had made the answer late. The keeper paid the note again afterwards. A reorg that is one block longer than what it takes away and no deeper than reorg_depth is inside what the keeper is built to survive, and two of them one after another are too.",
+    "done": "Hole 29. Rule D5 keeps the reorg depth back twice: once for a demand that a reorg puts below a payment's start, and once so that the answer is buried that deep before the take-back is valid. Test: an_answer_is_buried_before_the_take_back_is_valid (failed first on its burial check). On the code as fixed the reader's script reads PAID in all three runs."
+   },
+   {
+    "title": "With LND the driver checks an invoice's fields but LND pays the invoice's text",
+    "is": "new",
+    "why": "Run by me with the reader's script, against its fake of LND's REST interface, on the tree as reviewed: a stranger who saw one signed request was paid three times, and the owner three times ten times the note, with the books' audit empty. The one thing the reader took from memory, that LND pays what the text says, is what router.proto at v0.21.8-beta says of payment_request, read by me on 2 December 2026. No LND was run for this.",
+    "done": "Hole 27. Rule D11: the keeper's own node reads the invoice's text and pays it only if it says what the fields that the rules and the signature looked at say, to the thousandth of a sat (lightning.proto, PayReq: num_msat). Test: the plumbing of ln_tests.py, now part of every full run (failed first on a text with another payment hash). On the code as fixed the reader's script is refused at its first forged invoice."
+   }
+  ],
+  "C": [
+   {
+    "title": "Payee ends a pay note without being paid",
+    "is": "known",
+    "why": "Run by me with the reader's script: the payee shows the keeper its secret, unpaid, and the pay note ends with nothing paid. THREATS had this as 'Collude with the payee of an invoice': the payee released its secret without being paid, which is the payee's loss, as in Lightning generally. The reader shows it needs no collusion, and that an honest keeper keeps the money. The outcome is the one the row names: the user holds the payee's secret, which in Lightning is the payee's own receipt.",
+    "done": "The row now says that no collusion is needed and that the keeper keeps the money. No change to the code."
+   },
+   {
+    "title": "D5 uses the keeper's one window, not each note's own window",
+    "is": "new",
+    "why": "Run by me with the reader's script: after the keeper's window setting went from 12 to 40, a payment allowed 35 blocks for a note signed with 12, and the user took a DEFAULT. The judge reads the note's own window; SPEC section 15 wrote the rule with the note's window_blocks; the code used the keeper's setting. It needs the setting to change, which nothing in the prototype does.",
+    "done": "Hole 30. Rule D5 is reckoned from each note's own window. Test: a_note_keeps_the_window_it_was_signed_with (failed first). On the code as fixed the reader's script is refused: at most 4 blocks for that note."
+   },
+   {
+    "title": "Signed 'withdraw on chain' request is replayable",
+    "is": "new",
+    "why": "Run by me with the reader's script: an old request, signed while the note was live and refused that day, was accepted after the note had been turned into a pay note and change; the keeper paid the old note on the chain and the pay note was void. No money was lost: the owner got the whole note. SPEC section 15 said a signed request can be sent again, and a reader of the third pass had found it gains only one more payment attempt; this gain is new.",
+    "done": "Hole 31. Rule D6: a request to pay a note on the chain names, by their hashes, the notes made from it, which that payment voids. Test: a_request_to_pay_on_the_chain_names_what_it_voids (failed first). On the code as fixed the reader's script is refused."
+   },
+   {
+    "title": "wallet.check_note: U4 and U6 are off unless the caller opts in",
+    "is": "new",
+    "why": "Run by me with the reader's script: with only the arguments rules U1 to U3 need, the wallet's check accepted a note whose payout is the wallet's own release hash (hole 9) and whose window is one block. The test of hole 9 itself said 'nothing looks wrong until the wallet looks at its own hashes'; nothing made a wallet look.",
+    "done": "Hole 32. The shortest window and the wallet's own release hashes have no default: the check refuses to run without them. Test: the_wallet_check_cannot_leave_out_what_only_the_wallet_knows (failed first). On the code as fixed the reader's script stops with that refusal."
+   }
+  ]
+ }
+}

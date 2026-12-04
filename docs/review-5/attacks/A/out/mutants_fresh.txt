@@ -1,0 +1,92 @@
+  ok  with no rule broken, the two attackers and the 41 rule tests find nothing
+  ok  K2 off: a note can be turned into new notes twice
+  ok  K3 off: new notes may add up to more than the old one
+  ok  K4 off: a release secret is paid out and also wakes new notes
+  ok  K6 off: an invoice is paid again while a payment for the note is in flight
+  ok  K7 off: the keeper plans a pointer at an output number it cannot write
+  ok  K12 off: the keeper takes something that is not 32 bytes for a secret
+  ok  K13 weak: anybody can work out the secret that wakes a deposit
+  ok  K5 off: a note is signed on a hash whose secret the keeper already knows
+  ok  K5 off: a note is signed on a hash whose secret the keeper already knows
+  ok  K5 off: a note is signed on a hash whose secret the keeper already knows
+  ok  K13 off: a note that is no deposit is woken as if its deposit had been collected
+  ok  K13 off, and the books' audit blind: the money alone shows it
+  ok  K1 off: a note is turned into no notes at all
+  ok  a call about a note the keeper never signed breaks the books
+  ok  K13 off: a note that is no deposit is woken as if its deposit had been collected
+  ok  the books' audit sees nothing
+  ok  K8 off: notes made from a collected note still wake
+  ok  K9 off: a second demand is paid before the first payout confirms
+  ok  K9 off: a demand is paid on the chain while Lightning is in flight
+  ok  payout guard off: any note can be paid on the chain, whatever its state
+  ok  secrets wake notes but end none
+  ok  D1 off: a deposit's invoice states no amount
+  ok  D1 off: a deposit is called collected before the node was paid
+  ok  D1's ground gone: the keeper's node takes a payment for less than its invoice asks
+  ok  D2 off: the keeper pays an invoice for another hash
+  ok  D3 off: the keeper pays what the invoice asks, not what the note is for
+  ok  D3 off: the keeper pays what the invoice asks, not what the note is for
+  ok  D4 off: a payment still in flight is called failed
+  ok  D4 off: a payment that went through is never told to the books
+  ok  D5 off: no limit on how long a payment may stay locked
+  ok  D5 off: no limit on how long a payment may stay locked
+  ok  D5 off: a payment starts while a demand on the note is waiting
+  ok  D7 off: the keeper reads each height once, whatever a reorg puts there later
+  ok  D7 off: an answer that dropped out of the chain is not sent again
+  ok  D7 off: a payout the chain will not take back is called gone, and the note is owed again
+  ok  D7 weak: a note is paid again from some other coin, so both payments can confirm
+  ok  D7 weak: an answer that points at a fresh payout can be in the chain without it
+  ok  D7 weak: an answer that points at a fresh payout can be in the chain without it
+  ok  D7 off: a payout the chain will not take back is called gone, and the note is owed again
+  ok  D5 off: a payment's longest wait keeps nothing back for a reorg
+  ok  D7 weak: an answer rides on a coin that a reorg took away
+  ok  D7 weak: a coin an answer rode on stays among the coins the keeper pays with
+  ok  an answer leaves the keeper a coin too small for a node to pass on
+  ok  D5 weak: a transaction no watcher counts as a demand holds a note's payments
+  ok  D7 weak: an answer that rides on a small coin gets no help
+  ok  D7 weak: a payout leaves a change too small for a node to pass on
+  ok  K7 weak: the books point at somebody else's payment before the keeper's own
+  ok  K7 weak: a payment by somebody else is pointed at before it is buried
+  ok  K7 weak: for a void, somebody else's payment of the old note before the keeper's own
+  ok  D9 off: the keeper pays with a coin that a reorg can take away
+  ok  D8 off: a transaction handed over with no word back is taken for one that was never sent
+  ok  D8 off: one demand that breaks the software stops every demand behind it
+  ok  D8 off: what breaks after the books were told is not undone
+  ok  K11 off: the keeper's software acts on an invoice it cannot read
+  ok  K7 off: the books take note of a payout they could never show
+  ok  D6 off: anyone may ask about any note
+  ok  D7 off: the keeper never reads the chain for demands
+  ok  D7 off: the keeper never reads the chain for demands
+  ok  K11 off: the keeper signs a window Bitcoin cannot enforce
+  ok  the wallet takes a note Bitcoin cannot carry out
+  ok  the watcher judges a note Bitcoin cannot carry out
+  ok  the note's address has no wait, so a payment can be moved unconfirmed
+  ok  the judge takes a take-back with an odd form of no for an answer
+  ok  a hash-locked coin opens to a secret of any length
+  ok  a miner's coinbase counts as a demand
+  ok  K7 off: the keeper sets out to pay something that is not a demand
+  ok  the watcher judges by whichever note was filed first
+  ok  the proof checker believes the witness in the file
+  ok  the proof checker takes a height counted from the end
+  ok  U4 off: the wallet does not look for its own hashes in an invoice
+  ok  U5 off: the wallet takes a note that somebody else can void
+  ok  U6 off: the wallet takes a window of any length
+  ok  U10 off: the wallet calls an invoice a promise without reading the invoice
+  ok  U10 off: whoever is to be paid hands out an invoice without reading it
+  ok  K14 off: a note names an invoice of the keeper's own for another amount
+  ok  K14 off: a note names an invoice of the keeper's own for another amount
+  ok  K14 off: two notes name one invoice of the keeper's own
+  ok  K14 off: the keeper opens its invoice's secret while the paying note is not live
+  ok  K14 off: the keeper opens its invoice's secret while the paying note is not live
+  ok  K14 off: the keeper opens its invoice's secret while the paying note is not live
+  ok  K14 off: the keeper opens its invoice's secret for a note that has ended
+  ok  K14 off: a deposit that a note is to pay is collected from outside as well
+  ok  K14 off: a deposit that a note is to pay is collected from outside as well
+  ok  K14 off: an invoice of the keeper's own is paid over Lightning
+  ok  D10 off: an invoice that a note is to pay stays open at the keeper's node
+  ok  D6 off: anybody who has seen an invoice of the keeper's own can name it, without its owner's consent
+  ok  D10 off: an invoice that a note is to pay stays open at the keeper's node
+  ok  D10 weak: the invoice is dropped before the books have checked the request
+  ok  D10 weak: a node that will not drop the invoice is ignored
+
+89 of 89 broken rules caught

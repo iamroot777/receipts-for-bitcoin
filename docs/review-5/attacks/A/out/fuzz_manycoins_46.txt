@@ -1,0 +1,1 @@
+reorgs with a taller new fork, manycoins: 1500 runs, seed 46: 0 failed; 7844 demands judged; 2759 reorgs, 384 invoices paid inside

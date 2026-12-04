@@ -1,0 +1,3 @@
+one note of 1,200,000 sats, demanded from a keeper with 1,000,000 on the chain:
+  alone                                  the large note has a window of 30. Other people's withdrawals over Lightning are refused 5 blocks after the demand, and granted 36 blocks after it
+  in a list with a window of 65,391      the large note has a window of 30. Other people's withdrawals over Lightning are refused 1,176 blocks after the demand, and still are: if this payment failed, the keeper could not pay the note on the chain and still pay every note with a payment under way or a demand running, so it does not start (rule D12)

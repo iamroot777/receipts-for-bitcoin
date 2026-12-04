@@ -1,0 +1,24 @@
+The books (keeper.py), called directly:
+  CRASH      new_deposit, release a list: TypeError: unhashable type: 'list'
+  CRASH      new_deposit, release an object: TypeError: unhashable type: 'dict'
+  CRASH      new_deposit, release a bytearray: TypeError: unhashable type: 'bytearray'
+  refused    new_deposit, key a bytearray: keys and hashes must be bytes (rule K11)
+  CRASH      reissue, payout a list: TypeError: unhashable type: 'list'
+  CRASH      reissue, payout a bytearray: TypeError: unhashable type: 'bytearray'
+  refused    reissue, release a list: each new note needs a key, a release hash and a whole number
+  CRASH      learn, a list of 32: TypeError: object supporting the buffer API required
+  CRASH      learn, text of 32: TypeError: Strings must be encoded before hashing
+  CRASH      learn, None: TypeError: object of type 'NoneType' has no len()
+  CRASH      begin_withdrawal, note hash a list: TypeError: unhashable type: 'list'
+  the books after all of that: unchanged | audit: []
+  ACCEPTED   record_on_chain_payment, txid None
+  the note is now 'paying on chain', paid at (None, 0); audit: []
+The keeper's software (driver.py), by the two requests anyone may make (rule D6):
+  CRASH      deposit, release a list: TypeError: unhashable type: 'list'
+  CRASH      deposit, release an object: TypeError: unhashable type: 'dict'
+  refused    deposit, release text: keys and hashes must be bytes (rule K11)
+  CRASH      tell, text of 32: TypeError: Strings must be encoded before hashing
+  CRASH      tell, a list of 32: TypeError: object supporting the buffer API required
+  CRASH      tell, None: TypeError: object of type 'NoneType' has no len()
+  the books after: 0 notes, 0 secrets; the log: []
+14 crashes, 3 refusals, 1 accepted

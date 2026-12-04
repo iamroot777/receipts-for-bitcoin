@@ -1,0 +1,15 @@
+seed 502412: window 13; a reorg of 3 blocks from tip 32. The chain as it ended, blocks 23 to 36:
+    23: a coin from the faucet
+    24: DEMAND 740a67 on note ccd5f8
+    25: PAYMENT of note ccd5f8
+    26: a coin from the faucet
+    27: DEMAND b62833 on note e436f3
+    28: a coin from the faucet
+    29: DEMAND 02da1e on note 8928ad
+    30: empty
+    31: empty
+    32: empty
+    33: empty
+    34: ANSWER (a pointer) to demand 740a67
+    35: ANSWER (a secret) to demand 02da1e
+    36: a coin from the faucet

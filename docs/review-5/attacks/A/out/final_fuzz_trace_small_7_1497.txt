@@ -1,0 +1,767 @@
+world: window 7, longest wait 2, height 15
+move: withdraw   (height 15)
+move: again   (height 15)
+move: withdraw   (height 15)
+move: withdraw   (height 15)
+move: blocks   (height 15)
+  mined 1: height 16
+move: reorg   (height 16)
+move: take back   (height 16)
+move: again   (height 16)
+move: reissue   (height 16)
+move: reissue   (height 16)
+move: pocket   (height 16)
+move: reissue   (height 16)
+move: stranger   (height 16)
+move: inside   (height 16)
+move: withdraw   (height 16)
+move: deposit   (height 16)
+move: again   (height 16)
+move: inside   (height 16)
+move: inside   (height 16)
+move: on chain   (height 16)
+move: pay a user   (height 16)
+move: deposit   (height 16)
+move: reorg   (height 16)
+move: again   (height 16)
+move: decide   (height 16)
+move: deposit   (height 16)
+move: again   (height 16)
+move: deposit   (height 16)
+move: reorg   (height 16)
+move: again   (height 16)
+move: blocks   (height 16)
+  mined 1: height 17
+  mined 1: height 18
+move: decide   (height 18)
+move: again   (height 18)
+move: demand   (height 18)
+  submit 8a23589f ins=[('b74ba4a7', 0)] ['marker of d/d37711'] -> accepted in block 20
+  submit ed2d0c79 ins=[('8a23589f', 0), ('241c3721', 0)] ['pays d37711 55117'] -> accepted in block 21
+    keeper: paid 55117 sats to the address of note 'd'
+    keeper: answered a demand on note 'd': pay
+move: deposit   (height 21)
+move: blocks   (height 21)
+  mined 1: height 22
+  mined 1: height 23
+move: demand   (height 23)
+  submit e2c13a5a ins=[('32b27cf7', 0)] ['marker of d/61c8ef'] -> accepted in block 25
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> accepted in block 26
+    keeper: paid 16771 sats to the address of note 'd'
+    keeper: answered a demand on note 'd': pay
+move: again   (height 26)
+move: reorg   (height 26)
+  REWIND from 26 to 24
+  submit e2c13a5a ins=[('32b27cf7', 0)] ['marker of d/61c8ef'] -> accepted in block 25
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> accepted in block 26
+    keeper: sent a transaction again after it dropped out of the chain
+move: again   (height 26)
+move: reorg   (height 26)
+  REWIND from 26 to 23
+  submit 32b27cf7 ins=[('00000000', 4294967295)] [] -> REJECTED: input is missing or already spent
+  submit e2c13a5a ins=[('32b27cf7', 0)] ['marker of d/61c8ef'] -> REJECTED: input is missing or already spent
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> accepted in block 24
+    keeper: paid 16771 sats to the address of note 'd'
+move: reissue   (height 24)
+move: reorg   (height 24)
+  REWIND from 24 to 22
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> accepted in block 23
+move: inside   (height 23)
+move: reorg   (height 23)
+  REWIND from 23 to 20
+  submit ed2d0c79 ins=[('8a23589f', 0), ('241c3721', 0)] ['pays d37711 55117'] -> accepted in block 21
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> accepted in block 22
+    keeper: sent a transaction again after it dropped out of the chain
+    keeper: paid 16771 sats to the address of note 'd'
+move: reorg   (height 22)
+  REWIND from 22 to 19
+  submit ed2d0c79 ins=[('8a23589f', 0), ('241c3721', 0)] ['pays d37711 55117'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit ed2d0c79 ins=[('8a23589f', 0), ('241c3721', 0)] ['pays d37711 55117'] -> REJECTED: input is missing or already spent
+  submit ad5bf098 ins=[('241c3721', 0)] ['pays d37711 55117'] -> accepted in block 20
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: paid 55117 sats to the address of note 'd'
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+move: demand   (height 20)
+  submit 276cb999 ins=[('1f357bb0', 0)] ['marker of d/8cefa9'] -> accepted in block 22
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+move: pay deposit   (height 22)
+move: reissue   (height 22)
+move: pocket   (height 22)
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+move: demand   (height 23)
+  submit 4f0927e2 ins=[('22106b8d', 0)] ['marker of d/61c8ef'] -> accepted in block 25
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+move: withdraw   (height 25)
+move: inside   (height 25)
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 26
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 27
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 28
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 29
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 30
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 31
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 32
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 33
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 34
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 35
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 36
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 37
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 38
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 39
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 40
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 41
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 42
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 43
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 44
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 45
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 46
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 47
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 48
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 49
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 50
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 51
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 52
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 53
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 54
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 55
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 56
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 57
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 58
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 59
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 60
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 61
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 62
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 63
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 64
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 65
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 66
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 67
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 68
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 69
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 70
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 71
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 72
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 73
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 74
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 75
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 76
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 77
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 78
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 79
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 80
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 81
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 82
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 83
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 84
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 85
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 86
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 87
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 88
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 89
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 90
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 91
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 92
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 93
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 94
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 95
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 96
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 97
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 98
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 99
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 100
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 101
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 102
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 103
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 104
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 105
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 106
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 107
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  submit 624c89db ins=[('f4916200', 0)] ['marker of d/855ec8'] -> accepted in block 109
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit f4326508 ins=[('624c89db', 0), ('ad5bf098', 1)] ['pays 855ec8 26562'] -> accepted in block 110
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: paid 26562 sats to the address of note 'd'
+    keeper: answered a demand on note 'd': pay
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  submit 5a06e04d ins=[('6c98de9c', 0)] ['marker of d/d37711'] -> accepted in block 112
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit b1693154 ins=[('5a06e04d', 0)] [] -> accepted in block 113
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: answered a demand on note 'd': ref
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  submit 2a71bc66 ins=[('d5b8ae80', 0)] ['marker of d/61c8ef'] -> accepted in block 115
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 116
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+  mined 1: height 117
+  submit bf15d41d ins=[('e2c13a5a', 0), ('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+  submit c7dbc3cc ins=[('ed2d0c79', 1)] ['pays 61c8ef 16771'] -> REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+    keeper: could not pay note 'd' again after its payout dropped out: REJECTED: input is missing or already spent
+FAILED: an honest keeper that was awake got: OVERDUE: the window has passed with no answer; the user can take the marker back
+  verdict 276cb999 h 22 d 8cefa9 INVALID DEMAND | answer None
+  verdict 4f0927e2 h 25 d 61c8ef OVERDUE | answer None
+  verdict 624c89db h 109 d 855ec8 PAID | answer 110
+  verdict 5a06e04d h 112 d d37711 PAID EARLIER | answer 113
+  verdict 2a71bc66 h 115 d 61c8ef OPEN | answer None
+  height 117 read_to 117
+  states {'855ec8': ('paying on chain', 'd', 26562), '8cefa9': ('dormant', 'd', 24839), 'd37711': ('paying on chain', 'd', 55117), '61c8ef': ('paying on chain', 'd', 16771)}
+  coins [('0aa74e34', 0, 1000000, 2), ('7ae0357f', 0, 1000000, 3), ('50620812', 0, 1000000, 4), ('8aa41c46', 0, 1000000, 5), ('3bed6971', 0, 1000000, 6), ('b2a04398', 0, 1000000, 7), ('77326d00', 0, 1000000, 8), ('bf15d41d', 1, 929912, None), ('c7dbc3cc', 1, 928412, None), ('c7dbc3cc', 1, 928412, None), ('f4326508', 1, 918621, 110), ('b1693154', 0, 900, 113)]
+  flights {}
+  pending demands [('4f0927e2', '61c8ef'), ('2a71bc66', '61c8ef')]

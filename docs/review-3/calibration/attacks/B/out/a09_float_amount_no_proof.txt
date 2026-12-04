@@ -1,0 +1,7 @@
+note bytes contain: "amount_sats":100000.0
+wallet.check_note: passes (every rule U1-U7)
+signature covers the bytes: True
+Note.decode of the same bytes: refused: note is not in its one canonical form
+watcher with the whole chain: DEFAULT
+default proof: False: the proof cannot be read: note is not in its one canonical form
+RESULT: a real default, and the proof format cannot carry it.

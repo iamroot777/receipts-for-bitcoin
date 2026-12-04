@@ -1,0 +1,9 @@
+keeper paid the note 100000 sats at output 299 of a 301-output batch (confirmed)
+plan_answer: ref b53818150f88a3ba... vout=299
+answer_with_ref refuses: a pointer can name outputs 0 to 255 only
+pointer truncated to vout 43: judge says DEFAULT (BAD ANSWER)
+watcher: DEFAULT: nobody answered for 6 blocks; the user took the marker back. Note: 100000 sats had already been paid to this note's address in block 17, so the keeper failed to say so, not to pay
+default proof verifies: True
+demand on the new note: plan_answer says ref vout=256 (the old note's payout)
+cannot encode VOID evidence: a pointer can name outputs 0 to 255 only
+RESULT: the keeper paid once and has no answer the judge accepts. Default, or pay again.

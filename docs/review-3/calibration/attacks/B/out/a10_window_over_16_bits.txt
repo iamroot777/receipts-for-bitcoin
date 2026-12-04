@@ -1,0 +1,7 @@
+note window_blocks = 65542
+wallet.check_note (needs at least 144): passes
+watcher right after the demand: OPEN: keeper has 65541 more block(s) to answer
+take-back at once: REJECTED: too early: BIP68 allows this input from block 15, next block is 10
+take-back 6 blocks after the demand: accepted in block 15  (Bitcoin Core's interpreter + BIP68 model)
+watcher now: DEFAULT
+default proof: False: the take-back does not carry the wait the note requires

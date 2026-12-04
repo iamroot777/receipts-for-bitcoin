@@ -1,0 +1,33 @@
+with a reorg of two blocks after the answer: False
+    keeper's coins before: 8 x 1,000,000
+    B's amount: 7500000
+    keeper's coins after paying B: [('e456d4950df13e4369ee5888bd10220e7ef40d76ca53a9ecf1a136e94d4fa202', 1, 499400)]
+    payment started: 25
+    payment runs out at: 32
+    demand at: 26
+    answer at: 36
+    take-back valid from: 38
+    log: ["could not pay a demand on note 'note-1': no coin of the keeper's is buried deep enough to pay with yet (rule D9)", "could not pay a demand on note 'note-1': no coin of the keeper's is buried deep enough to pay with yet (rule D9)"]
+    paid to V's address: 50000
+    audit: []
+    driver broke: []
+    VERDICT: PAID: keeper paid 50000 sats to the note's address in its answer
+
+with a reorg of two blocks after the answer: True
+    keeper's coins before: 8 x 1,000,000
+    B's amount: 7500000
+    keeper's coins after paying B: [('ecdc6de7f584fc40a10b4973821ca98da898de523550ed42deb8556d3db2aacf', 1, 499400)]
+    payment started: 25
+    payment runs out at: 32
+    demand at: 26
+    answer at: 36
+    take-back valid from: 38
+    log: ["could not pay a demand on note 'note-1': no coin of the keeper's is buried deep enough to pay with yet (rule D9)", "could not pay a demand on note 'note-1': no coin of the keeper's is buried deep enough to pay with yet (rule D9)"]
+    reorg disconnected: 2
+    reorg connected: 3
+    take-back in the new fork: True
+    paid to V's address: 50000
+    audit: []
+    driver broke: []
+    VERDICT: DEFAULT: nobody answered for 12 blocks; the user took the marker back. The note was paid later, in block 39
+

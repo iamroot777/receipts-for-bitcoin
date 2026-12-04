@@ -1,0 +1,19 @@
+control
+  20 demands on the ended note, then the honest demand in block 27
+  the honest note was paid 50000 sats; answers per block after that: [20, 0, 0, 0, 1]...
+  marker spent in block 32: PAID EARLIER
+  watcher: keeper pointed at an earlier payment of 50000 sats to the note's address
+  the keeper's node said 'too-large-cluster' 0 times; the keeper could spend 7927620 sats; audit: []
+attack
+  600 demands on the ended note, then the honest demand in block 27
+  the honest note was paid 50000 sats; answers per block after that: [31, 33, 32, 32, 32, 32]...
+  marker spent in block 43: DEFAULT
+  watcher: nobody answered for 16 blocks; the user took the marker back. Note: 50000 sats had already been paid to this note's address in block 28, so the keeper
+  the keeper's node said 'too-large-cluster' 5172 times; the keeper could spend 7486530 sats; audit: []
+the same backlog, and the honest user puts 1,000 sats into its marker, more than the note asks for
+  600 demands on the ended note, then the honest demand in block 27
+  the honest note was paid 50000 sats; answers per block after that: [31, 33, 32, 32, 33]...
+  marker spent in block 32: PAID EARLIER
+  watcher: keeper pointed at an earlier payment of 50000 sats to the note's address
+  the keeper's node said 'too-large-cluster' 2521 times; the keeper could spend 7787970 sats; audit: []
+RESULT: DEFAULT on a note that was paid in time, behind a backlog the keeper had coins for (11 s)

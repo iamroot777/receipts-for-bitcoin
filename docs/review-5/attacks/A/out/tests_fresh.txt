@@ -1,0 +1,43 @@
+  ok  note_round_trip_and_hash
+  ok  note_has_one_canonical_form
+  ok  each_note_has_its_own_address
+  ok  signature_covers_every_byte
+  ok  data_outputs_parse_and_stay_under_40_bytes
+  ok  a_note_bitcoin_cannot_carry_out_is_refused
+  ok  bitcoin_reads_only_16_bits_of_a_wait
+  ok  a_note_address_demands_a_one_block_wait
+  ok  user_rules_catch_every_changed_field
+  ok  an_invoice_locked_to_my_own_hash_is_refused
+  ok  a_wallet_can_tell_a_promise_from_a_gift
+  ok  a_marker_belongs_to_one_note
+  ok  keeper_rules_k1_to_k6_and_k10
+  ok  no_note_is_born_ended
+  ok  a_deposits_secret_cannot_be_worked_out_from_what_is_public
+  ok  one_request_is_paid_once
+  ok  a_payment_the_keeper_cannot_point_at_does_not_count
+  ok  secrets_end_notes_before_they_wake_others
+  ok  paying_the_old_note_voids_the_new_ones_at_once
+  ok  an_abandoned_payout_puts_everything_back
+  ok  only_its_activation_secret_wakes_a_note
+  ok  opening_a_deposits_secret_is_what_makes_the_note_owed
+  ok  the_books_know_only_their_own_notes
+  ok  one_user_of_a_keeper_pays_another
+  ok  whoever_is_to_be_paid_reads_the_invoice_first
+  ok  second_lines_of_defence_hold_alone
+  ok  the_books_can_check_themselves
+  ok  judge_reads_every_kind_of_answer
+  ok  a_secret_is_32_bytes
+  ok  a_hash_lock_opens_only_to_32_bytes
+  ok  a_coinbase_cannot_be_a_demand
+  ok  judge_reads_the_branch_the_script_took
+  ok  whoever_holds_the_old_address_can_void_the_new_notes
+  ok  a_wrong_note_filed_under_a_demand_hides_nothing
+  ok  a_demand_must_match_the_note_exactly
+  ok  a_pointer_names_a_payment_that_is_already_there
+        4000 random attacks; the keeper took in 389810688 sats and paid out 336437318, never more than it held
+        in 1036 of them one user paid another through the keeper's own invoice, 1436 times in all
+  ok  a_random_attacker_cannot_drain_the_keeper
+        46 false proofs, all refused
+  ok  a_default_proof_cannot_be_forged_or_bent
+
+38 test groups passed

@@ -1,0 +1,13 @@
+1. keeper spend with 4 witness items: REJECTED: input 0: script check failed in Bitcoin Core's interpreter
+2. one answer for two notes: accepted in block 23
+   verdicts: n1 SETTLED, n2 DEFAULT (BAD ANSWER) (the secret only counts for its own note)
+3. uppercase hex: refused (note is not in its one canonical form)
+3. duplicate key: refused (note is not in its one canonical form)
+3. float amount: refused (note is not in its one canonical form)
+4. reissue [200000, -100000]: refused (notes under 1000 sats are not issued (rule K10))
+4. reissue [inf, -inf]: refused (notes under 1000 sats are not issued (rule K10))
+4. reissue [inf]: refused (the new notes add up to more than the old one (rule K3))
+4. reissue [1000000000000, -inf]: refused (notes under 1000 sats are not issued (rule K10))
+5. parent first: plans {'P': 'pay', 'C': 'wait'}, payments 1
+5. child first: plans {'C': 'pay', 'P': 'secret'}, payments 1
+6. pointer to a payment confirmed after the answer: DEFAULT (BAD ANSWER) (correct: the payment did not exist yet; an honest keeper's books say 'wait' until it confirms)

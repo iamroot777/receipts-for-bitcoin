@@ -1,0 +1,28 @@
+An honest keeper is hurt:
+  1. a note the keeper signed for a test chain, demanded by a group on the chain that counts (hole 4). SPEC 8, rules 2 and 3, are not on the page
+      a judge with the page's conditions: DEFAULT
+      a judge with SPEC 8 as well: INVALID DEMAND
+  2. the list is pushed with a four-byte length (OP_PUSHDATA4), where two would do. The marker commits to the list, and not to how it is pushed. A keeper that reads only the shortest form: 'output 1 is not a list'
+      a judge that reads any push, as Bitcoin does: DEFAULT
+      a judge that reads the shortest form only: INVALID DEMAND
+  3. the note this one replaced was paid on the chain, and the keeper points at that payment. "The judge can look through that payment's outputs for the note's address": the new note's address is not there, the old one's is
+      a judge that looks for the note's address: DEFAULT (BAD ANSWER)
+      a judge that looks for `voids` too (SPEC 7.2): VOID
+
+A cheating keeper. "A keeper that makes two such notes gains nothing: each note is judged by its own hashes":
+  4. the keeper does not pay X. It took 43 seconds here to make another note that X's entry fits, with a release secret of the keeper's own, and the answer shows that
+      a watcher that judges a list entry by the first published note that fits it: SETTLED
+      a watcher that judges every published note that fits: DEFAULT (BAD ANSWER)
+
+What a keeper puts into its answer is read by one judge and not by the other:
+  one data output, two known items:
+      this reviewer's judge reads: PAID EARLIER
+  the pointer of a single demand, "RCA2" 0x03 txid output ("the same kinds of evidence as now"):
+      this reviewer's judge reads: DEFAULT (BAD ANSWER)
+  one known item and then one of another kind, as a later version might have:
+      this reviewer's judge reads: DEFAULT (BAD ANSWER)
+  the list of evidence cut short by a byte:
+      this reviewer's judge reads: DEFAULT (BAD ANSWER)
+  two data outputs, the first with nothing for this note:
+      this reviewer's judge reads: PAID EARLIER
+  Another judge can read each of the last four the other way and be as close to the page.

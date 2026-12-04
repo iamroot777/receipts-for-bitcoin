@@ -1,0 +1,6 @@
+today's software: the watcher says PAID; transactions of the keeper's: [253] vbytes, 253 in all
+    a checker with headers only: this is not a default. The marker's spend reads as: PAID: keeper paid 50000 sats to the note's address in its answer
+    a checker with the chain:    this is not a default. The marker's spend reads as: PAID: keeper paid 50000 sats to the note's address in its answer
+the proposal: the watcher says PAID EARLIER; transactions of the keeper's: [165, 191] vbytes, 356 in all
+    a checker with headers only: this is not a default. The marker's spend reads as: NEEDS THE CHAIN: the keeper points at an older payment; checking that needs the chain
+    a checker with the chain:    this is not a default. The marker's spend reads as: PAID EARLIER: keeper pointed at an earlier payment of 50000 sats to the note's address

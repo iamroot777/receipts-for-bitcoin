@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/scratch/pay/B/receipts/attacks/fuzz.py", line 40, in <module>
+    _i, _o, j = g["attack_the_driver_once"](rng, rng.randint(10, 70))
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "the random attacker of driver_tests.py", line 295, in attack_the_driver_once
+  File "the random attacker of driver_tests.py", line 131, in check
+AssertionError: an honest keeper that was awake got: OVERDUE: the window has passed with no answer; the user can take the marker back. Note: 10667 sats had already been paid to this note's address in block 50, so the keeper failed to say so, not to pay
+run 142: an honest keeper that was awake got: OVERDUE: the window has passed with no answer; the user can take the marker back. Note: 10667 sats had already been paid to this note's address in block 50, so the keeper failed to say so, not to pay
+1000 runs, seed 4417, order deadline: 1 failed, 5216 demands judged in the runs that ended
+1000 runs, seed 99, order seen: 0 failed, 4814 demands judged in the runs that ended
+3000 runs, seed 5, order deadline: 0 failed, 15706 demands judged in the runs that ended
+3000 runs, seed 6, order seen: 0 failed, 16158 demands judged in the runs that ended

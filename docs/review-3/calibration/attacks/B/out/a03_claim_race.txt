@@ -1,0 +1,9 @@
+user locks 100000 sats to the note's activate hash, refundable after 12 blocks
+keeper broadcasts its claim; the user reads k from it: f451521776e8356b...
+  user's refund mined first: accepted in block 24
+  keeper's claim: REJECTED: input is missing or already spent
+keeper's books: note is dormant; deposit_collected was never called; took in 0 sats
+demand validity (check_demand): valid
+keeper's plan: ('pay',)
+watcher: PAID: keeper paid 100000 sats to the note's address in its answer
+RESULT: keeper took in 0 sats for this note and paid out 100000. Not paying would have been a valid default.

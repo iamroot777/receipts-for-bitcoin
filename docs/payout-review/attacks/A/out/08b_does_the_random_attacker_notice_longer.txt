@@ -1,0 +1,1 @@
+mutant 'longer': 0 of 600 random attacks noticed it

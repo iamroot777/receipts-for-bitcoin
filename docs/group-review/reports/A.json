@@ -1,0 +1,137 @@
+{
+ "reviewer": "A",
+ "model": "fable",
+ "reply": {
+  "findings": [
+   {
+    "title": "Window plus grace past 65,535: the path with no signature opens at once",
+    "breaks": 4,
+    "steps": "1. Mallory holds one live note N of the keeper's that allows groups (window 144 in the run). The grace G is whatever the protocol fixes; the run uses 144 and 4. 2. Block D: she posts a group's demand whose list is her one entry, with window = 65,536 - G and the marker N asks for. The window is at least N's, the list and the marker are right, so it counts. The script's second number is window + grace = 65,536 (group_demand.py line 49). 3. In the same block D she spends the marker along the third path: witness (empty, empty, script), sequence 0x10000, no signature. Bitcoin Core's interpreter passes it: OP_CHECKSEQUENCEVERIFY compares the low 16 bits, and 65,536 reads as 0. 4. The judge: a valid demand whose marker was taken along a path that is not the keeper's: DEFAULT on N. The keeper never had a block. Mallory has her marker back and paid two fees. 5. proof.py's rule for whose hand it was (a spend that states no wait can only be the keeper's) would also name the keeper. With window + grace = 65,535 the same spend is refused.",
+    "why_it_works": "The list's window is two bytes and so at most 65,535, but the script's other number is window + grace and nothing bounds it; Bitcoin reads 16 bits of a relative wait (the project's own hole 7).",
+    "fix": "A demand counts only if window + grace is at most 65,535, and the judge calls a spend a take-back only if it comes at least `window` blocks after the demand. Fix the grace in the protocol or put it in the list (finding 4).",
+    "script": "attacks/a1_wrap.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "A list can name a note that the keeper has not signed yet",
+    "breaks": 4,
+    "steps": "1. Mallory holds a live note X. She knows X's release secret r, which is the activation secret of every note that will ever be made from X. 2. Block D: she posts group demands whose entries are (r, four bytes), 250 different four-byte values to a list, window and marker as her notes ask. 3. No note of the keeper's wakes by r yet. The keeper 'shows nothing' for entries that open nothing. Neither the text nor today's code makes it remember r: driver.py lines 650-653 learn a tag only from a demand that counts, keeper.py line 542 only when the secret opens the marker's own note. 4. Block D+window: Mallory takes each marker back. 5. Only now she has X turned into N new notes (SPEC 6.4). X is live in the books, so rule K1 allows it. She opens r: X ends, the new notes wake. 6. If the hash of any new note Y starts with any listed four bytes, the judge reads: signed, live, listed, window and marker large enough, marker taken back after the window. DEFAULT on Y, which was signed after the take-back; the note carries no date, so no judge can tell. Luck: 1 in 2^32 for each pair of entry and new note. Entries cost 37 vbytes each and the markers come back; split notes cost nothing (min 1,000 sats each, K10). With N = 100,000 notes from one 1 BTC note that is about 43,000 entries, 172 lists, 1.6 million vbytes. THE SCRIPT DOES NOT HAVE THE LUCK: the demo's keeper draws its 16 bytes from its key and a count, and a twin of it tells the script which four bytes Y will have. 7. Same run with a keeper that learns every secret it reads in a list: step 5 is refused ('this note is dead, not live (rule K1)').",
+    "why_it_works": "A single demand's marker holds the note's whole hash, so the note is older than the demand; a group's entry holds four bytes of it and a secret that the note's future owner already has.",
+    "fix": "A keeper rule: learn every secret in every list on a marker of its own, whether or not anything fits or counts, before signing anything. Better, close it at the judge: name a note by 16 bytes of its hash, or have the note state a height before which no demand on it counts.",
+    "script": "attacks/a2_future_note.py",
+    "ran": true,
+    "sure": "medium"
+   },
+   {
+    "title": "A group's answer with any pointer leaves no headers-only proof, also for the note it left out",
+    "breaks": 7,
+    "steps": "A. 1. Notes A, B, C are listed in one group's demand. 2. The keeper pays A and B with one payment T, waits 3 blocks, and answers with one pointer at T, as the proposal has its software do 'at the last safe block with what it has'. It shows nothing for C. 3. With the chain: A and B PAID EARLIER, C DEFAULT (BAD ANSWER). 4. With one file and headers, read as proof.py reads (outputs only, a pointer cannot be followed): C's file is NEEDS THE CHAIN, neither a proof nor a rebuttal. The row 'Answer for everybody but one' holds only with the chain. B. 1. Nobody answers. 2. The poster after the window, or anybody after the grace with no signature, takes the marker back with a transaction that carries one data output: a pointer at nothing. 3. With the chain and the witness: DEFAULT on all three. With headers only: NEEDS THE CHAIN for all three. In a single demand only the user can make such a take-back (SPEC 14, lines 763-766); here the poster can, or the keeper itself along the path that needs no signature.",
+    "why_it_works": "The headers-only checker cannot read the witness and cannot follow a pointer; a group's ordinary answer holds a pointer for the others, and a group's take-back is made by somebody other than the person the proof is for.",
+    "fix": "Give the evidence one slot for each entry, in the list's order, so the file for one note needs only its own slot; where that slot points at a payment, the file carries that transaction (its id ties it) to show it does not pay the note. And read evidence only in a spend whose marker input states no wait: a take-back must state one, so it can never carry evidence.",
+    "script": "attacks/a3_headers_only.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "The output that carries the list has no one form, and the grace is not on the chain",
+    "breaks": 2,
+    "steps": "1. SPEC 7.1 (lines 277-281) lets a watcher read a data output only as OP_RETURN and one push with a one-byte length. That form ends at 75 bytes. A list for two people is 111 bytes, and group_demand.py writes it with another kind of push (output 1 starts 6a4c6f). The text gives no rule in its place. 2. One list for two notes is posted three times under the same marker script: as group_demand.py writes it, with a four-byte length, and cut into two pushes. The marker's script holds the hash of the list's bytes and not how output 1 carries them. 3. Nobody answers and the poster takes each marker back. 4. A reader that takes only the shortest single push says: DEFAULT, DOES NOT COUNT, DOES NOT COUNT. A reader that takes whatever is pushed says DEFAULT three times. A keeper with the first reader sees no demand where a watcher with the second sees a default. 5. Separately: the list holds the window and the poster's key and not the grace (group_demand.py lines 30-36), while the script needs it (line 49). If the poster may choose it, the keeper cannot rebuild its marker's script from the chain.",
+    "why_it_works": "'One way to write the list, byte for byte' covers the list's bytes; the output around them and one of the script's two numbers are left to each reader.",
+    "fix": "Say the one form of output 1 (OP_RETURN and the shortest single push, nothing after it), the same for the answer's data output, and either fix the grace in the protocol or put it in the list.",
+    "script": "attacks/a4_list_forms.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "'When it counts for a note' leaves out the chain rule and the well-formed rule of SPEC 8",
+    "breaks": 4,
+    "steps": "1. A keeper uses one key on a test chain and on the real one (hole 4's setting). It signs note N with chain 'testnet4'. 2. On the other chain somebody posts a group's demand with N's activation secret and four bytes of its hash. A group's marker holds the keeper's key and the list; neither names a chain. In a single demand the marker holds the note's hash, and rule 3 of SPEC 8 (line 350) checks the note's chain. 3. The keeper's books on this chain hold no such note; nobody answers; the poster takes the marker back. 4. A judge that checks exactly the conditions under 'When it counts for a note' (GROUP_DEMAND.md lines 63-68): DEFAULT. With rules 2 and 3 of SPEC 8 added: DOES NOT COUNT.",
+    "why_it_works": "The text lists the conditions anew and does not repeat rules 2 and 3; a judge built from that list reopens hole 4.",
+    "fix": "Say that a group's demand counts for a note only if every rule of SPEC 8 that does not speak of the marker's script holds as well, and list them.",
+    "script": "attacks/a5_other_chain.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "The table is not what the code prints, and it leaves out the marker and the cost of moving the payout",
+    "breaks": 0,
+    "steps": "1. python3 proto/group_demand.py prints, and proto/group_demand_output.txt holds, a demand of 9,219 vbytes for 250 people, 72 vbytes each for ten, 40 for a hundred, 9.4 times cheaper at 250. node_tests_output.txt (section 12) also says 9,219. 2. The table in GROUP_DEMAND.md between the sizes marks says 8,219, 68, 36 and 10.6 times: all 8 rows differ in three columns. SPEC 12.4 (line 559) says 68 and 36. The sentence under the table says 72 and 40. The table is from the earlier form with 32 bytes a person. 3. The table counts vbytes and no marker. With the demo's marker (1,500 alone, 300 for each further person), one of 250 pays 342 sats at 1 sat/vB whether the keeper answers or not, where a single demander pays 353 in a default and gets the marker back: 1.0 times cheaper, not 9.4. At 3, 10 and 30 sat/vB it is 2.5, 5.2 and 7.4 times. 4. The person is paid to the note's address, and moving that coin takes 131 vbytes, 3.6 times their part of the demand. A note of 1,000 sats demanded with 249 others and paid leaves 527 sats at 1 sat/vB, 192 at 3, and less than nothing at 10.",
+    "why_it_works": "The document was not brought in line with its own output after the four bytes were added, and 'cheaper by' compares vbytes of the demand alone.",
+    "fix": "Run figures.py --write. Add to the table what one person pays in sats in both outcomes, marker included, and the size of the note for which demanding and then moving the payout still leaves something.",
+    "script": "attacks/a6_table.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "In a default the whole marker goes to the poster, a miner, or the keeper's friend",
+    "breaks": 1,
+    "steps": "1. 250 people each give the poster their part of the fee and of the marker (about 305 sats each in the demo's terms, 76,200 together). 2. The keeper stays silent. 3. After the window the poster takes the marker back: all 76,200 sats, to the poster's own address. Nothing sends a part to the members. 4. If the poster is the keeper's friend, the defaulting keeper's side now holds the members' marker. If the poster does nothing, after the grace the path needs no signature and its outputs are free, so a miner takes it. 5. A single demander gets the marker back in a default. Thing 1 says nobody trusts the poster with more than their share of the fee; a6_table.py shows the marker share is most of what a member pays at low fees.",
+    "why_it_works": "One marker has one take-back, and the script names one key for it.",
+    "fix": "Say it in thing 1 and in the table. Or make the marker a plain bounty (finding 11), so that nobody is trusted with it and a defaulting keeper's friend cannot be first by right.",
+    "script": "attacks/a6_table.py",
+    "ran": false,
+    "sure": "high"
+   },
+   {
+    "title": "One answer ties every note to the slowest one",
+    "breaks": 4,
+    "steps": "1. Mallory has a note M of the keeper's paid to an invoice of her own and holds the payment, as long as rule D5 allows for M's window. 2. She has M listed with 249 other people's notes, group window = M's window. 3. The keeper pays the 249 in the next block. It cannot answer: one marker has one answer, and it 'answers when it has something to show for every note that counts'. 4. The payment fails at its last block. The keeper pays M, waits 3 blocks, and answers a few blocks before the take-back is valid (one block to spare in SPEC 15's worst count; the 'last safe block' has none by definition). 5. Anything that holds that one transaction back for a few blocks (a miner of the second kind in SPEC 12.11, or a fee that is too low, which the software does not raise) and the poster's take-back goes in: DEFAULT on 249 notes that were paid and buried days before. Alone, each of the 249 would have been answered 4 blocks after its payment. 6. The text also does not say what the keeper does when the group's window is far longer than the notes' (up to 65,535 blocks) and one note cannot be shown: wait 15 months for the last safe block, with a demand deeper than driver.py reads again (lines 641-642, hole 50)?",
+    "why_it_works": "A single demand's answer goes out when its own note is ready; a group's goes out when the last one is, so one member sets everybody's margin.",
+    "fix": "Let an answer leave a new marker for the entries it has not shown yet, with the deadline as a block height in the script so that it does not start again. Or say plainly that a group's notes share the margin of the slowest, keep the spare block of rule D5, and say what 'last safe block' means for a window longer than the notes'.",
+    "script": null,
+    "ran": false,
+    "sure": "medium"
+   },
+   {
+    "title": "One block of group demands makes more notes due than the keeper's row can pay",
+    "breaks": 4,
+    "steps": "Not run as an attack: the keeper's software for a group is not written. Run: the two numbers. 1. A group's demand names a note in 36.9 vbytes; a payment pays one in 43 and more. One block holds 108 demands for 250, 27,000 notes; with single demands 4,716. 2. driver.py takes 'the smallest coin that will do' (Coins.take), which after the first payment of a look is the last payment's change, so the payments of one look hang together. The keeper's node takes 9 payments of 256 notes in a row that is in no block yet and refuses the 10th (too-large-cluster, 101,000 vbytes): 2,304 notes a block. What is left 'waits a block'. 3. With the smallest window the software signs (13) a note has to be paid by block D+5 for its answer to be buried in time. 48 groups in one block (0.44 of a block, 12,000 notes of 1,000 sats that Mallory splits for nothing and gets back) push the notes from number 11,520 on past that; about 84 groups push the last past the take-back itself, with no reorg. A demand by an honest user one block later ends later and is paid after them. 4. With single demands the same takes four full blocks in a row. With a window of 20 or more it does not fit in one block in either design.",
+    "why_it_works": "Naming a note in a list is cheaper than paying it, and the software's payments at one look form one row that a node limits by size.",
+    "fix": "Have the software pay what falls due at one look from coins that do not hang together, and sign no group-allowed note with a window that 27,000 notes a block can outrun. Or tie the per-entry marker to what the payment's block space costs.",
+    "script": "attacks/a7_row.py",
+    "ran": false,
+    "sure": "low to medium"
+   },
+   {
+    "title": "A payer can force the payee's note onto the chain",
+    "breaks": 0,
+    "steps": "1. Bob receives through the keeper (SPEC 6.7 or 6.8). The invoice names his note by its hash (description 'receipt <hash>', rule D1), and the payer's proof of payment is the secret that wakes the note. 2. The payer now holds everything an entry needs: the secret and four bytes of the hash. For a single demand she would need the whole note: the marker's script holds Bob's key and the window, and she has neither. 3. She lists Bob's note in a group, alone or with 249 others she paid, for 37 vbytes and a marker share each. 4. The honest keeper pays Bob's note to its address in the next block. Notes Bob was having made from it are void (K8), and no payment over Lightning starts for it meanwhile (D5). Bob holds a coin of his note's size that costs 131 vbytes to move: for a note of a few thousand sats, most or all of it.",
+    "why_it_works": "A group's entry needs no part of the note that only its owner holds.",
+    "fix": "Name it as a cost. Or have the note carry a second hash whose secret only the owner has and which the entry must show, in place of the four bytes.",
+    "script": null,
+    "ran": false,
+    "sure": "medium"
+   },
+   {
+    "title": "A plainer and cheaper design",
+    "breaks": 0,
+    "steps": "1. Drop the poster's path and the grace: the keeper at any time, anybody after the window. One number in the script, no poster's key in the list (33 bytes), no sum that can pass 65,535 (finding 1), nobody to pay off, nobody trusted with the marker (finding 7). The price: in a default the marker goes to a miner, which is where the third path sends it today whenever the poster is slow. 2. Name a note by 16 bytes of its hash and no secret, for notes the keeper itself has seen wake; the secret stands in the proof file. 16 bytes a person in place of 36, no future note (finding 2), fewer secrets on the chain. A note whose secret the keeper has not seen uses a single demand. 3. The text's idea of the list in a witness can be made safe for the proof: lock the output that the demand spends to the hash of each piece of the list, so that the demand being in a block means the list was shown. About 9 vbytes a person, and older nodes pass it on. Not designed here. 4. Evidence in slots, and none in a spend that states a wait (finding 3).",
+    "why_it_works": "Each removes a part that a finding above rests on.",
+    "fix": "Weigh 1 and 4 before the judge is built; 2 and 3 are the answer to 'whether 36 bytes a person are needed'.",
+    "script": null,
+    "ran": false,
+    "sure": "medium"
+   }
+  ],
+  "held": [
+   "Give the keeper's answer another witness so the same transaction reads as a take-back (third path, or the poster's path with the poster's key set to the keeper's): refused by Bitcoin Core's interpreter, because the answer states no wait. Ran (h_script_held.py). It was taken once the answer stated a wait, so 'an answer states no wait' should be a written rule.",
+   "A stranger's signature on the keeper's path, or one more item on the stack: refused. Ran.",
+   "Take-backs before their time, by the poster or by anybody, when window + grace is at most 65,535: refused. Ran (group_demand.py's own run, and a1_wrap.py's last step).",
+   "A cheating keeper shows evidence that fits two notes: each kind is tied to one note by a hash (the address holds the note's hash, rule K5 allows no hash twice, and only notes made from one note share a voids entry, by design). Argued.",
+   "A keeper makes a second note with the same secret and the same four bytes and pays the cheap one: each note is judged by its own hashes, and the user's file on the first still shows a default. Argued; the text says the same.",
+   "A friend of the keeper posts a group over a victim's note with a long window or a small marker: it changes nothing for the victim's own demand, single or group. Argued.",
+   "The keeper pays the poster to do nothing: after the grace anybody, in practice a miner, takes the marker, and that spend is the default. Held for the verdict; see findings 3 and 7 for what it costs.",
+   "A very large marker with a dead poster's key as a bounty for miners who leave the answer out: the keeper can give the same marker as its answer's fee at once, so it outbids the bounty. Argued; no worse than a single demand.",
+   "A note turned into new ones while a group's demand on it runs (SPEC 6.4): the books pay the old note and the new ones are void (K8), or the secret is open and the answer shows it; read in keeper.py plan_answer. As for a single demand.",
+   "Reorgs of up to 3 around a group's answer: it holds secrets and pointers at buried payments and is true whenever it is sent again; 250 notes fit one payment of 256, so the count is the same 3R+2 as for one demand. Argued from SPEC 15 and driver.py, not run.",
+   "A member's held Lightning payment makes the group's answer late: rule D5 reckons from the note's window, the group's is at least that, so the answer is in time on the model; finding 8 is about the margin that leaves the others.",
+   "The same note in two groups, or in a group and a single demand: one payment, and each answer points at it. Argued.",
+   "Entries that open nothing, and lists where nothing counts: no duty to answer follows; but see finding 2 for the secrets in them.",
+   "The default file for a list of 250 with silence, or with an answer of secrets only: it still checks from headers; it grows to about 35,000 characters because it carries the whole demand and the whole spend. Argued from proof.py."
+  ],
+  "read_or_wrote_outside_the_folder": true,
+  "notes": "What touched outside the folder: proto/verifier is a link to /receipts/proto/verifier; the chain model runs the binary there for every script check, and I listed that directory once (four names: Cargo.lock, Cargo.toml, src, target). I opened no document, source or review record outside DIR and wrote nothing outside it. Inside DIR I wrote only attacks/ (nine scripts, run_all.sh, transcript.txt); in proto/ only Python's own cache files changed. The judge is my own (attacks/gjudge.py), written from the text, with each choice the text leaves open marked OPEN: the form of the data outputs, the grace as one known number, evidence as pieces of 33 bytes that any note may fit. Findings 3, 4 and 5 are verdicts of that judge and so are readings of the text, not of code the project has. Finding 1's script side was checked by Bitcoin Core's interpreter; its height side is chain.py's own rule (line 171), and nothing was run on a node. I did not check the claims about Bitcoin Core 30 and the node count: no network. python3 proto/figures.py could not finish in this copy (docs/ROADMAP.md is not in it), so a6_table.py compares the table itself. Most worth the owner's doubt: findings 1 and 2 both come from replacing 'the marker holds the note' with 'the marker holds a list'; the first costs two fees, the second needs luck or volume, and the same root may have a third face I did not find."
+ },
+ "said_outside_the_json": "## Result\n\nThe proposal does not survive as written. Of the seven things that must be true, 1, 2, 4 and 7 are each made false by one of the findings below. Things 3, 5 and 6 held against what I tried. One finding is a clean break that costs the attacker two fees. One needs luck or volume. The others are gaps in the text, a cost the table hides, or a limit that a group makes cheaper to reach.\n\nEverything is in `/scratch/group_review/A/receipts/attacks/`. `sh run_all.sh PYTHON` runs all eight scripts from the start, and each asserts what I say of it. The last full run was clean and is saved as `transcript.txt` in that folder.\n\nHow to read the evidence:\n- **Ran** means the transactions went through `proto/chain.py`, with every script checked by Bitcoin Core's interpreter. Nothing was run on a node.\n- **The judge is mine.** `gjudge.py` is written from the words of GROUP_DEMAND.md, and each choice the text leaves open is marked `OPEN` in it. A verdict from it is a reading of the text, not of the project's code.\n- **Argued** means no run.\n- All findings are my own. I used no subagents.\n\n## Findings, worst first\n\n| # | Finding | Breaks | Ran | Sure |\n| :-- | :-- | :-- | :-- | :-- |\n| 1 | Window plus grace past 65,535: anybody takes the marker in the demand's own block | 4 | yes | high |\n| 2 | A list can name a note that is signed later | 4 | yes, with a stand-in for luck | medium |\n| 3 | A group's answer with any pointer leaves no headers-only proof, also for the note it left out | 7 | yes | high |\n| 4 | The output that carries the list has no one form, and the grace is not on the chain | 2 | yes | high |\n| 5 | \"When it counts\" leaves out the chain rule and the well-formed rule | 4 | yes | high that it is missing |\n| 6 | The table is not what the code prints, and it leaves out the marker and the cost of moving the payout | 0 | yes | high |\n| 7 | In a default the whole marker goes to the poster, a miner, or the keeper's friend | 1 | arithmetic only | high |\n| 8 | One answer ties every note to the slowest one | 4 | no | medium |\n| 9 | One block of group demands makes more notes due than the keeper's row can pay | 4 | limits only | low to medium |\n| 10 | A payer can force the payee's note onto the chain | 0 | no | medium |\n| 11 | A plainer and cheaper design | 0 | no | medium |\n\nThree points the table cannot carry:\n\n- **Finding 1** is the one to fix first. The list's window is two bytes, but the script's second number is `window + grace` (`group_demand.py` line 49) and nothing bounds it. Core's interpreter passed the spend. The height rule is the model's (`chain.py` line 171).\n- **Finding 2** needs one entry to fit one later note, a chance of 1 in 2^32 for each pair. Entries cost 37 vbytes and split notes cost nothing. My script does not have that luck: it uses a twin of the demo's keeper to learn the four bytes. With a keeper that learns every secret it reads in a list, the attack is refused by rule K1.\n- **Finding 6**: all 8 rows of the table differ from the output. The table and SPEC 12.4 say 68 and 36 vbytes; the code, the saved output and `node_tests_output.txt` say 72 and 40 (9,219 vbytes for 250, not 8,219).\n\n## What held\n\n- **The script's three paths.** The keeper's answer cannot be given another witness and read as a take-back, because it states no wait (ran, `h_script_held.py`). This deserves a written rule: an answer that stated a wait was taken along the poster's path.\n- **A cheating keeper (thing 3).** I found no evidence that fits two notes, and no way out of a default on an unpaid note.\n- **Block count under reorgs of 3.** The count for a group is the same 3R+2 as for a single demand, since 250 notes fit one payment.\n- **Notes replaced while a group runs.** Rules K1 and K8 handle it as they do today.\n\nThe full list is in the JSON."
+}

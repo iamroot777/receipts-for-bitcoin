@@ -1,0 +1,3 @@
+The node adapter keeps a block of a dead fork for good if the chain is reorged while it reads more than one block.
+  read after the reorg: height 5, every indexed block is in the node's chain: True; the payment is 'in the chain': False; the watcher says ['DEFAULT (BAD ANSWER)']
+  reorged while it was read: height 5, every indexed block is in the node's chain: False; the payment is 'in the chain': True; the watcher says ['PAID EARLIER']

@@ -1,0 +1,4 @@
+wallet.check_note on the pay note: passes
+keeper pays Bob 1000 sats against a 30000-sat pay note; Bob's side opens the preimage
+Alice demands the pay note: SETTLED: keeper showed the secret of the invoice it was asked to pay
+RESULT: 29000 sats of Alice's note are gone, and the keeper holds a SETTLED verdict.

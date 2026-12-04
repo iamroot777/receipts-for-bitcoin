@@ -1,0 +1,8 @@
+Requests fill the row of 64 at every block, and an honest user's demand is never paid: a default on a rich keeper.
+  window 13, 0 requests for notes of 1,000 sats: the demand in block 27 reads PAID EARLIER; its note was paid in block [28]; its payment was refused 0 times as too-large-cluster
+  window 13, 600 requests for notes of 1,000 sats: the demand in block 27 reads DEFAULT; its note was paid in block [37]; its payment was refused 9 times as too-large-cluster
+     the keeper could spend 7,998,250 sats at the start; at each of those 9 looks it had 7 whole coins of 1,000,000 ready that hung on nothing; audit []
+  window 20, 1000 requests for notes of 1,000 sats: the demand in block 34 reads DEFAULT; its note was paid in block [50]; its payment was refused 15 times as too-large-cluster
+     the keeper could spend 79,998,250 sats at the start; at each of those 15 looks it had 7 whole coins of 10,000,000 ready that hung on nothing; audit []
+  window 40, 2300 requests for notes of 1,000 sats: the demand in block 54 reads DEFAULT; its note was paid in block [90]; its payment was refused 35 times as too-large-cluster
+     the keeper could spend 79,998,250 sats at the start; at each of those 35 looks it had 7 whole coins of 10,000,000 ready that hung on nothing; audit []

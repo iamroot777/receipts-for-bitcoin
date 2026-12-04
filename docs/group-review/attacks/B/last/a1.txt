@@ -1,0 +1,19 @@
+An honest keeper, and lists whose window is long:
+  250 notes with a window of 144; the list says 65392, grace 144: the script's second number is 65536, which Bitcoin reads as 0
+      demand in block 3, marker taken by anybody in block 3, 0 blocks later. The window would have ended after 65392
+      the judge: 250 of 250 notes: DEFAULT: nobody answered: the marker was spent by the path for anybody, 0 blocks after the demand
+      the file, checked with headers: (True, 'DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note')
+    3 notes with a window of 144; the list says 65535, grace 144: the script's second number is 65679, which Bitcoin reads as 143
+      demand in block 3, marker taken by anybody in block 146, 143 blocks later. The window would have ended after 65535
+      the judge: 3 of 3 notes: DEFAULT: nobody answered: the marker was spent by the path for anybody, 143 blocks after the demand
+      the file, checked with headers: (True, 'DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note')
+    3 notes with a window of 13; the list says 65535, grace 4: the script's second number is 65539, which Bitcoin reads as 3
+      demand in block 3, marker taken by anybody in block 6, 3 blocks later. The window would have ended after 65535
+      the judge: 3 of 3 notes: DEFAULT: nobody answered: the marker was spent by the path for anybody, 3 blocks after the demand
+      the file, checked with headers: (True, 'DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note')
+    3 notes with a window of 1008; the list says 65500, grace 144: the script's second number is 65644, which Bitcoin reads as 108
+      demand in block 3, marker taken by anybody in block 111, 108 blocks later. The window would have ended after 65500
+      the judge: 3 of 3 notes: DEFAULT: nobody answered: the marker was spent by the path for anybody, 108 blocks after the demand
+      the file, checked with headers: (True, 'DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note')
+
+A keeper that pays in the next block, points when that is buried 3 deep, and answers, needs 5 blocks or more. It was honest in all four.

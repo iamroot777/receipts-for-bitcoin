@@ -1,0 +1,19 @@
+--- part 1: the keeper batches 300 payouts in one transaction ---
+  batch of 301 outputs accepted in block 13; the note is paid by output 256
+  user demands the paid note; keeper.plan_answer -> 'ref', vout=256
+  answer_with_ref raises ValueError: a pointer can name outputs 0 to 255 only
+  watcher: block  14  victim-of-batch DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note. Note: 20000 sats had already been paid to this note's address in block 13, so the keeper failed to say so, not to pay
+  (a) pointing with the low byte of the output number: the watcher says DEFAULT (BAD ANSWER)
+      (the compact default proof for it verifies: False -> this is not a default. The marker's spend reads as: NEEDS THE CHAIN: the keeper points at an older payment; checking that needs the chain)
+  watcher: block  16  victim-of-batch PAID                  keeper paid 20000 sats to the note's address in its answer
+  (b) paying a second time is accepted: the keeper has now paid 40000 sats for a 20000-sat deposit
+
+--- part 2: the user pays the note's own address from output 256, then demands ---
+  the user pays 20000 sats to the note's own address at output 256 of its own transaction (it keeps the coin)
+  keeper.plan_answer, asked three times -> [('ref', 256), ('ref', 256), ('ref', 256)]; books state: live
+  answer_with_ref raises ValueError: a pointer can name outputs 0 to 255 only
+  watcher: block  14  jammed         DEFAULT               nobody answered for 6 blocks; the user took the marker back. Note: 20000 sats had already been paid to this note's address in block 13, so the keeper failed to say so, not to pay
+  default proof verifies: True -> DEFAULT: nobody answered for 6 blocks; the user took the marker back
+  the keeper paid out 0 of 20000: it never got to 'pay', because its books kept planning a pointer
+
+a02: a payment at output 256 or later exists on the chain and cannot be shown; the books plan it anyway.

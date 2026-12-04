@@ -1,0 +1,64 @@
+step 0 move=resend h_before_tick=20
+    states {} height 20
+step 1 move=resend h_before_tick=20
+    states {} height 20
+step 2 move=deposit h_before_tick=20
+    states {'4c2c12': 'live'} height 20
+step 3 move=late demand h_before_tick=20
+    states {'4c2c12': 'live'} height 20
+step 4 move=reorg h_before_tick=20
+    states {'4c2c12': 'live'} height 20
+step 6 move=deposit h_before_tick=20
+    states {'4c2c12': 'live', 'e5c33d': 'live'} height 20
+step 7 move=demand h_before_tick=24
+    tx dddd76be at h=24 ins=[('b9d075d0', 0)] outs=3
+    tx 8d306d8a at h=25 ins=[('dddd76be', 0), ('dc5936e8', 0)] outs=2
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'live'} height 25
+step 8 move=demand h_before_tick=29
+    tx 6ea0ed49 at h=29 ins=[('71a4509d', 0)] outs=3
+    tx e933882d at h=30 ins=[('6ea0ed49', 0), ('8d306d8a', 1)] outs=2
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'live'} height 30
+step 9 move=reissue h_before_tick=30
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'live'} height 30
+step 10 move=blocks h_before_tick=32
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'live'} height 32
+step 11 move=withdraw h_before_tick=32
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'live'} height 32
+step 12 move=withdraw h_before_tick=32
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying'} height 32
+step 13 move=deposit h_before_tick=32
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live'} height 32
+step 15 move=decide h_before_tick=32
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live'} height 32
+step 16 move=resend h_before_tick=32
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live'} height 32
+step 17 move=reissue h_before_tick=32
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live'} height 32
+step 18 move=reorg h_before_tick=24
+    tx 8d306d8a at h=25 ins=[('dddd76be', 0), ('dc5936e8', 0)] outs=2
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live'} height 25
+step 20 move=deposit h_before_tick=25
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live', 'b599eb': 'live'} height 25
+step 21 move=demand h_before_tick=27
+    tx e0a2c88b at h=27 ins=[('3597cb51', 0)] outs=3
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live', 'b599eb': 'live'} height 27
+step 22 move=reissue h_before_tick=27
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live', 'b599eb': 'live'} height 27
+step 23 move=reissue h_before_tick=27
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live', 'b599eb': 'live'} height 27
+step 24 move=deposit h_before_tick=27
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'live', 'b599eb': 'live', 'bbf3ec': 'live'} height 27
+step 25 move=demand h_before_tick=29
+    tx 11ad54be at h=29 ins=[('4389f879', 0)] outs=3
+    tx 54ec8cce at h=30 ins=[('11ad54be', 0), ('655b9c45', 0)] outs=2
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'paying on chain', 'b599eb': 'live', 'bbf3ec': 'live'} height 30
+step 26 move=demand h_before_tick=33
+    tx 89a18e37 at h=33 ins=[('0ee62f50', 0)] outs=3
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'paying on chain', 'b599eb': 'live', 'bbf3ec': 'live'} height 33
+step 27 move=demand h_before_tick=36
+    tx a6f6eae7 at h=36 ins=[('6ebdcda0', 0)] outs=3
+    tx f9b86b92 at h=37 ins=[('a6f6eae7', 0), ('54ec8cce', 1)] outs=2
+    tx 7bfeaf44 at h=38 ins=[('89a18e37', 0)] outs=2
+    states {'4c2c12': 'paying on chain', 'e5c33d': 'paying', 'aa419a': 'paying on chain', 'b599eb': 'live', 'bbf3ec': 'live'} height 38
+FAIL [step 27 demand] honest keeper got OVERDUE: the window has passed with no answer; the user can take the marker back
+resend resend deposit late demand reorg pay deposit demand demand reissue blocks withdraw withdraw deposit pay decide resend reissue reorg pay deposit demand reissue reissue deposit demand demand demand

@@ -1,0 +1,11 @@
+--- the keeper's answer carries sequence 0xfffffffe (what receipts.py always writes) ---
+  watcher: block  23  paid-late      PAID                  keeper paid 100000 sats to the note's address in its answer
+  the honest proof file: (False, "this is not a default. The marker's spend reads as: PAID: keeper paid 100000 sats to the note's address in its answer")
+  the forged proof file: (False, 'the take-back does not carry the wait the note requires')
+
+--- the keeper's answer carries sequence 0x6 (a wallet that writes the marker's age in blocks there) ---
+  watcher: block  23  paid-late      PAID                  keeper paid 100000 sats to the note's address in its answer
+  the honest proof file: (False, "this is not a default. The marker's spend reads as: PAID: keeper paid 100000 sats to the note's address in its answer")
+  the forged proof file: (True, 'DEFAULT: nobody answered for 6 blocks; the user took the marker back')
+
+a06: for a late answer with a small sequence number, a file that verifies says DEFAULT about a note that was PAID.

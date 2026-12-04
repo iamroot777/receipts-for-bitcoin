@@ -1,0 +1,5 @@
+the keeper holds 2,000 coins of 1,000 sats. Its software says it can spend 1,500,250
+paid to the large note: 0   to the small one: 0
+   the keeper's log: could not pay what is due: the chain did not take a transaction of the keeper's own: REJECTED: node: tx-size
+the large note's owner takes the marker back: True -> verdict DEFAULT
+the small note's owner takes the marker back: True -> verdict DEFAULT

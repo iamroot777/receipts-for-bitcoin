@@ -1,0 +1,54 @@
+How many notes at once, for each window, before an answer is not buried in time (chain model, R = 3):
+    window  reorg of hole 22   proposal, work in the order found   proposal, payments first   today
+        15  no                 none up to 16                       none up to 16             none up to 16
+        15  yes                6 notes                             6 notes                   none up to 16
+        20  no                 none up to 16                       none up to 16             none up to 16
+        20  yes                6 notes                             6 notes                   none up to 16
+        24  no                 9 notes                             9 notes                   none up to 16
+        24  yes                6 notes                             6 notes                   none up to 16
+        30  no                 9 notes                             9 notes                   none up to 16
+        30  yes                6 notes                             6 notes                   none up to 16
+
+One case in full. Window 24, 9 notes, no reorg until the last step. The proposal, work in the order found:
+    the payments started at height 48 with a wait of 12, and ran out at height 60
+    note-1   demand 49  payment 61  answer 70  take-back valid 73  in the chain in time, NOT buried in time
+    note-2   demand 50  payment 62  answer 71  take-back valid 74  in the chain in time, NOT buried in time
+    note-3   demand 51  payment 63  answer 72  take-back valid 75  in the chain in time, NOT buried in time
+    note-4   demand 52  payment 64  answer 73  take-back valid 76  in the chain in time, NOT buried in time
+    note-5   demand 53  payment 65  answer 74  take-back valid 77  in the chain in time, NOT buried in time
+    note-6   demand 54  payment 66  answer 75  take-back valid 78  in the chain in time, NOT buried in time
+    note-7   demand 55  payment 67  answer 76  take-back valid 79  in the chain in time, NOT buried in time
+    note-8   demand 56  payment 68  answer 77  take-back valid 80  in the chain in time, NOT buried in time
+    note-9   demand 57  payment 69  answer 78  take-back valid 81  in the chain in time, NOT buried in time
+    a reorg of 3 blocks, 4 in, leaves the answer to note-9 out and puts the take-back in: DEFAULT; the books' own check: []
+    what the chain holds at that note's address: 50000 sats
+The same against today's software (its longest wait is 16 blocks; it has a coin for every payment):
+    the payments started at height 48 with a wait of 16, and ran out at height 64
+    note-1   demand 49  payment 65  answer 65  take-back valid 73  buried in time
+    note-2   demand 50  payment 66  answer 66  take-back valid 74  buried in time
+    note-3   demand 51  payment 67  answer 67  take-back valid 75  buried in time
+    note-4   demand 52  payment 68  answer 68  take-back valid 76  buried in time
+    note-5   demand 53  payment 69  answer 69  take-back valid 77  buried in time
+    note-6   demand 54  payment 70  answer 70  take-back valid 78  buried in time
+    note-7   demand 55  payment 71  answer 71  take-back valid 79  buried in time
+    note-8   demand 56  payment 72  answer 72  take-back valid 80  buried in time
+    note-9   demand 57  payment 73  answer 73  take-back valid 81  buried in time
+
+Window 15, 6 notes, the reorg of hole 22 first. The proposal:
+    the payments started at height 34 with a wait of 3, and ran out at height 37
+    note-1   demand 32  payment 38  answer 44  take-back valid 47  in the chain in time, NOT buried in time
+    note-2   demand 33  payment 39  answer 45  take-back valid 48  in the chain in time, NOT buried in time
+    note-3   demand 34  payment 40  answer 46  take-back valid 49  in the chain in time, NOT buried in time
+    note-4   demand 35  payment 41  answer 47  take-back valid 50  in the chain in time, NOT buried in time
+    note-5   demand 36  payment 42  answer 48  take-back valid 51  in the chain in time, NOT buried in time
+    note-6   demand 37  payment 43  answer 49  take-back valid 52  in the chain in time, NOT buried in time
+    a reorg of 3 blocks, 4 in, leaves the answer to note-6 out and puts the take-back in: DEFAULT; the books' own check: []
+    what the chain holds at that note's address: 50000 sats
+The same against today's software:
+    the payments started at height 34 with a wait of 7, and ran out at height 41
+    note-1   demand 32  payment 42  answer 42  take-back valid 47  buried in time
+    note-2   demand 33  payment 43  answer 43  take-back valid 48  buried in time
+    note-3   demand 34  payment 44  answer 44  take-back valid 49  buried in time
+    note-4   demand 35  payment 45  answer 45  take-back valid 50  buried in time
+    note-5   demand 36  payment 46  answer 46  take-back valid 51  buried in time
+    note-6   demand 37  payment 47  answer 47  take-back valid 52  buried in time

@@ -1,0 +1,12 @@
+control: the attacker's payment is not held
+  demand in block 23, marker spent in block 28: PAID EARLIER
+  paid to the demanded note: 50000 sats; the keeper could still spend 49400 sats; audit: []
+  the keeper's log: 'could not pay a demand ... (rule D12)' 0 times
+attack: the attacker's node holds the payment
+  the attacker's payment over Lightning is held, for up to 48 blocks; the keeper could spend 100000 sats on the chain
+  demand in block 23, marker spent in block 43: DEFAULT
+  paid to the demanded note: 0 sats; the keeper could still spend 100000 sats; audit: []
+  the keeper's log: 'could not pay a demand ... (rule D12)' 19 times
+  the attacker's note is still 'paying'; no demand was ever made on it
+  the attacker then takes the payment: its note is 'dead'
+RESULT: DEFAULT on a demand for 50,000 sats, on a keeper that held 100,000 on the chain throughout

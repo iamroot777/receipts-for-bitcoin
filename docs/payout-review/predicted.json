@@ -1,0 +1,14 @@
+{
+ "written": "2026-12-02T18:48:07Z, before any reader of the proposal was started",
+ "by": "the agent that wrote the proposal",
+ "readers": {"A": "fable", "B": "opus", "C": "sonnet"},
+ "guesses": [
+  "No reader shows two payments of one note, or an answer of the keeper's left false in the chain, under the proposal as written.",
+  "Two to five real findings in all. The likeliest places: the time arithmetic when answers to several notes fall due at once; what the keeper 'could spend at that moment' right after a reorg, while a payment of its own is out of the chain; the fourth rule when the keeper is short, where one demand waits behind another; and the small coin cut for an answer.",
+  "At least one reader says that a keeper which never signs a payment again cannot raise its fee except through a child, and that a real node limits rows of unconfirmed transactions. Both are named in the proposal as not known.",
+  "At least one reader finds something the proposal says goes that has to stay in some form.",
+  "At least one reader finds the fourth rule can be used to keep an honest user's request refused for a time, and that the user's way out is to demand.",
+  "No reader finds the 'Today' column or the three scripts wrong about today's code.",
+  "Chance that the proposal comes back with nothing that changes the design: about 1 in 4."
+ ]
+}

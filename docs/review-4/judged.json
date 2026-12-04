@@ -1,0 +1,66 @@
+{
+ "judged_by": "the agent that built and fixed the code under review, after running each reader's own script on the files that reader was given, and again on the code as fixed",
+ "words": {
+  "new": "a fault no earlier pass had found, as the reader says"
+ },
+ "readers": {
+  "B": [
+   {
+    "title": "Stale ride after a 3-block reorg: honest",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: DEFAULT, with a proof file that checks. Reader C found the same hole another way.",
+    "done": "Hole 23. An answer rides on the newest coin of its payout that is in the chain and unspent (rule D7). Test: a_pointer_rides_on_a_coin_that_is_there."
+   },
+   {
+    "title": "Ride too small to carry the answer: no r",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: the keeper's software broke at every block, and DEFAULT. No reorg.",
+    "done": "Hole 25. Every payout leaves a change a node passes on, and an answer whose ride is too small gets a coin of the keeper's. Test: an_answer_that_rides_on_a_small_coin_still_goes_in."
+   },
+   {
+    "title": "Reorg puts a demand before a Lightning p",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: DEFAULT at a reorg of three blocks. Reader C found the same.",
+    "done": "Hole 22. Rule D5 keeps back the depth of the deepest reorg the keeper's software is built to survive. Test: a_reorg_cannot_shorten_the_time_a_payment_was_given."
+   },
+   {
+    "title": "A transaction the judge calls no demand ",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: the holder's Lightning withdrawal was refused at every block for a window.",
+    "done": "Only a demand a watcher would count holds a payment back (rule D5). Test: only_a_demand_the_watcher_counts_holds_a_payment_back."
+   },
+   {
+    "title": "Keeper's pointer steered to the user's o",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: DEFAULT (BAD ANSWER) on a note the keeper had paid.",
+    "done": "Hole 26. The books point at the keeper's own payment first, and wait for it while it is on its way (rule K7). Test: the_keeper_points_at_its_own_payment."
+   }
+  ],
+  "C": [
+   {
+    "title": "Reorg breaks rule D5's timing for a Ligh",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: DEFAULT at a reorg of three blocks.",
+    "done": "Hole 22, as reader B's third finding."
+   },
+   {
+    "title": "Stale Driver.rides entry stops all later",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: DEFAULT for a quick user, and an answer in the last block otherwise.",
+    "done": "Hole 23, as reader B's first finding."
+   },
+   {
+    "title": "Coin reserved for 'pay again' can be spe",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: DEFAULT, and the books said paying on chain for ever.",
+    "done": "Hole 24. A coin that any transaction of the keeper's has spent leaves the keeper's coins for good (rule D7). Test: a_coin_a_transaction_of_the_keeper_spent_is_never_spent_again."
+   },
+   {
+    "title": "User-chosen marker value can make the ke",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: the answer left the keeper 100 sats. That a node refuses it was argued by the reader; the agent then saw the node refuse 329 and pass on 330.",
+    "done": "An answer that would leave the keeper less than 330 sats gets a coin of the keeper's. Test: an_answer_never_leaves_the_keeper_dust, and node_tests.py section 7."
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+attacker: stranger
+    took in for the note: 50000
+    rounds (n, LND status, sats, paid to, note state after): [(1, 'SUCCEEDED', 50000, '0375089ac2', 'live'), (2, 'SUCCEEDED', 50000, '0375089ac2', 'live'), (3, 'SUCCEEDED', 50000, '0375089ac2', 'live')]
+    note state after Alice's real withdrawal: dead
+    keeper paid out over Lightning: 200000
+    books' audit: []
+    what LND was sent, last: {'payment_request': 'lnbcrt-fake-5', 'timeout_seconds': 30, 'fee_limit_sat': 100, 'no_inflight_updates': False, 'cltv_limit': 25}
+
+attacker: owner
+    took in for the note: 50000
+    rounds (n, LND status, sats, paid to, note state after): [(1, 'SUCCEEDED', 500000, '03c698f026', 'live'), (2, 'SUCCEEDED', 500000, '03c698f026', 'live'), (3, 'SUCCEEDED', 500000, '03c698f026', 'live')]
+    note state after Alice's real withdrawal: dead
+    keeper paid out over Lightning: 1550000
+    books' audit: []
+    what LND was sent, last: {'payment_request': 'lnbcrt-fake-5', 'timeout_seconds': 30, 'fee_limit_sat': 100, 'no_inflight_updates': False, 'cltv_limit': 25}
+

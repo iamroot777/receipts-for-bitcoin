@@ -1,0 +1,3 @@
+   100 runs: 2683 demands judged, tightest 1; wrong so far: {}
+130 runs, seed 5, ['row=5', 'pay=3']: 3576 demands judged, tightest 1; wrong: {}
+failed calls: {'chain.blocks_from': 7, 'chain.get_tx': 46, 'chain.height': 41, 'chain.outputs_to': 4, 'chain.spender': 65, 'chain.submit': 78, 'node.pay': 4, 'node.payments': 7, 'node.settled': 2}

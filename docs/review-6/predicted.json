@@ -1,0 +1,20 @@
+{
+ "written": "2026-12-02 21:31:42 -0500, before any reader of this pass had started",
+ "by": "the agent that built and fixed the code under review",
+ "readers": {
+  "A": "fable",
+  "B": "opus",
+  "C": "sonnet"
+ },
+ "words": "the same words as the fourth and fifth passes, docs/review-5/prompt.txt",
+ "guesses": [
+  "This is not the clean pass either. Chance that no reader reports anything new that is real: about 1 in 6. The agent found three holes in an hour of reading its own code that evening, and the code is hours old.",
+  "Each reader reports 1 to 4 new things.",
+  "Most new things are in proto/driver.py: in paying many notes at once (one transaction shares one fate, what is due while the keeper is short, the fee rules), in rule D12's sums, or in the small coins for answers with small markers.",
+  "At least one reader finds that somebody with many small notes or many deposits can still make an honest user's demand late or a look long, by a road holes 40 to 42 do not close.",
+  "At least one reader finds that the chain model or the test's miner is kinder than a real chain in a way that hides a fault.",
+  "No reader shows two payments of one note, or a false answer of the keeper's after a reorg the software is built for.",
+  "No reader breaks the judge, the default proof, the wallet's check, or the claim of SPEC section 5 where the chain is concerned.",
+  "At least one document says something the code does not do."
+ ]
+}

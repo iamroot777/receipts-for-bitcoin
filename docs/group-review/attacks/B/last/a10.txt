@@ -1,0 +1,42 @@
+1. The table on the page, and the numbers in SPEC 12.4, against what the script prints today
+     1 people: the page says a demand of   247, the script makes one of   251:     4 more, 4 for each entry
+     2 people: the page says a demand of   280, the script makes one of   288:     8 more, 4 for each entry
+     5 people: the page says a demand of   376, the script makes one of   396:    20 more, 4 for each entry
+    10 people: the page says a demand of   539, the script makes one of   579:    40 more, 4 for each entry
+    25 people: the page says a demand of 1,019, the script makes one of 1,119:   100 more, 4 for each entry
+    50 people: the page says a demand of 1,819, the script makes one of 2,019:   200 more, 4 for each entry
+   100 people: the page says a demand of 3,419, the script makes one of 3,819:   400 more, 4 for each entry
+   250 people: the page says a demand of 8,219, the script makes one of 9,219: 1,000 more, 4 for each entry
+   SPEC 12.4 says 68 for each of ten and 36 for each of a hundred; the script 72 and 40. 8 of 8 rows of the table are those of lists with 32 bytes an entry and not 36
+
+2. What one person pays, with the marker. Alone, the marker comes back to the user if the keeper is silent. In a group it goes to the poster, or to anybody
+                          the keeper answers                                the keeper is silent
+   at  3.6 sats a vbyte:  alone  2,271                                      alone  1,284
+           one of  10:           631,  3.6 times less                                631,  2.0 times less   (the page: 4.9 times)
+           one of 100:           451,  5.0 times less                                451,  2.8 times less   (the page: 8.9 times)
+           one of 250:           439,  5.2 times less                                439,  2.9 times less   (the page: 9.4 times)
+   at 36.4 sats a vbyte:  alone  9,209                                      alone 12,836
+           one of  10:         2,525,  3.6 times less                              2,525,  5.1 times less   (the page: 4.9 times)
+           one of 100:         1,701,  5.4 times less                              1,701,  7.5 times less   (the page: 8.9 times)
+           one of 250:         1,646,  5.6 times less                              1,646,  7.8 times less   (the page: 9.4 times)
+
+3. What an honest keeper is left with after a group of 250, and what the group cost whoever posted it. In sats
+   at  3.6 sats a vbyte:
+     all live, paid with one transaction, one pointer               the keeper      +35,971   the poster     -109,724
+     all ended over Lightning, a secret for each                    the keeper      +45,611   the poster     -109,724
+     each needs a payment of its own (a5), a pointer for each       the keeper     -104,389   the poster     -109,724   1.0 for 1
+     the same 250 with a demand each, paid with one transaction     the keeper     +161,829   the posters    -567,727
+     the same 250 with a demand each, ended over Lightning          the keeper     +202,273   the posters    -567,727
+     the same 250 with a demand each, and a payment for each        the keeper      +51,364   the posters    -567,727
+   at 36.4 sats a vbyte:
+     all live, paid with one transaction, one pointer               the keeper     -326,091   the poster     -411,436   0.8 for 1
+     all ended over Lightning, a secret for each                    the keeper     -229,691   the poster     -411,436   0.6 for 1
+     each needs a payment of its own (a5), a pointer for each       the keeper   -1,729,691   the poster     -411,436   4.2 for 1
+     the same 250 with a demand each, paid with one transaction     the keeper   -1,756,709   the posters  -2,302,273   0.8 for 1
+     the same 250 with a demand each, ended over Lightning          the keeper   -1,352,273   the posters  -2,302,273   0.6 for 1
+     the same 250 with a demand each, and a payment for each        the keeper   -2,861,364   the posters  -2,302,273   1.2 for 1
+
+4. What a further entry costs a keeper that pays all the late ones together: an output of 43 vbytes if the note is live, or 33 for a secret if it has ended. Never both. The page asks for about 80 vbytes' worth
+
+5. A poster who asks for nothing ("Somebody who posts for all and asks for nothing would close it"), and a keeper that joins with notes it made up
+   one refused user, and 249 notes the keeper signed to keys of its own. Every one passes every check a poster can make. The poster pays 109,724 sats where one person's demand costs 2,271. The keeper answers for one note and is left with +74,905

@@ -1,0 +1,13 @@
+held H1 (old first): old and new note demanded in one block -> ['SETTLED', 'VOID'], paid once: 60000
+held H1 (new first): old and new note demanded in one block -> ['SETTLED', 'PAID EARLIER'], paid once: 60000
+held H2: old note withdrawn on chain while a demand on the new one is unread -> ['VOID'], paid once
+held H3: demand on a pay note, then the payment inside before the keeper looks -> ['SETTLED'], nothing paid on chain, Bob's note live
+held H3b: the keeper pays the pay note on chain first -> payment inside refused, Bob's note asleep, ['PAID EARLIER']
+held H4: Alice pays her own pay note's address, then pays Bob inside -> ['SETTLED', 'PAID EARLIER']; the keeper paid only Bob's note
+held H5: a request to be paid on the chain sent again twice -> refused, paid once, books still 'paying on chain'
+held H6: secret told while the payment is held, then taken -> ['SETTLED'], paid once over Lightning, nothing on chain
+held H7: a keeper answers with a payment that comes later -> DEFAULT (BAD ANSWER)
+held H7: a keeper answers with the demand's own change -> DEFAULT (BAD ANSWER)
+held H7: a keeper answers with the activation secret -> DEFAULT (BAD ANSWER)
+held H8: a demand that pays its own note's address -> ['PAID EARLIER', 'PAID EARLIER'], the keeper paid 50000 once
+all held

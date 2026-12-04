@@ -1,0 +1,3 @@
+  as they are: {'default': True, 'nothing': True, 'secret': False, 'payment': False, 'pointer': False}
+  60000 bent files: none raised; 22468 checks still passed, every one about a default that is true
+  60000 bent notes: 57173 refused with a ValueError, the rest are notes in their one form, none raised anything else

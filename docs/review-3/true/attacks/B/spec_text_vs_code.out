@@ -1,0 +1,9 @@
+(a) one line of plain text, longer than the code allows
+  chain of 33 characters: note_problem -> '`chain` is not one line of plain text of at most 32 characters'
+  label of 81 characters: note_problem -> '`label` is not one line of plain text of at most 80 characters'
+(b) a demand whose tag is OP_RETURN and one push of RCP2||secret, written with OP_PUSHDATA1
+  tag script 39 bytes; chain model accepts the transaction: True
+  parse_tag -> None; watcher row -> None
+(c) an answer showing the right release secret in one push, written with OP_PUSHDATA1
+  evidence script 40 bytes (SPEC 7.1: at most 40); chain model accepts: True
+  parse_evidence -> None; judge_spend -> DEFAULT (BAD ANSWER)

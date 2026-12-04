@@ -1,0 +1,34 @@
+Every call that the keeper's software makes to its chain or to its Lightning node fails, one at a time, in several scenes. (the software as it is)
+  scene_demand: 24 calls, 48 failures tried, 3 went wrong
+     chain.submit and all after it: ['note-1 of 50000 had 100000 paid on the chain and 0 over Lightning']
+     chain.height alone: ['note-1 of 50000 had 100000 paid on the chain and 0 over Lightning']
+     chain.height and all after it: ['note-1 of 50000 had 100000 paid on the chain and 0 over Lightning']
+  scene_demand + a reorg of 3 blocks: 24 calls, 48 failures tried, 3 went wrong
+     chain.submit and all after it: ['a demand on note-1 reads OPEN', "2 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+     chain.height alone: ['a demand on note-1 reads OPEN', "2 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+     chain.height and all after it: ['a demand on note-1 reads OPEN', "2 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+  scene_small_marker: 19 calls, 38 failures tried, 0 went wrong
+  scene_small_marker + a reorg of 3 blocks: 19 calls, 38 failures tried, 3 went wrong
+     chain.submit and all after it: ["3 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+     chain.height alone: ["3 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+     chain.height and all after it: ["3 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+  scene_request: 16 calls, 32 failures tried, 3 went wrong
+     chain.submit and all after it: ['note-1 of 50000 had 50000 paid on the chain and 50000 over Lightning']
+     chain.height alone: ['note-1 of 50000 had 50000 paid on the chain and 50000 over Lightning']
+     chain.height and all after it: ['note-1 of 50000 had 50000 paid on the chain and 50000 over Lightning']
+  scene_request + a reorg of 3 blocks: 16 calls, 32 failures tried, 3 went wrong
+     chain.submit and all after it: ['note-1 of 50000 had 50000 paid on the chain and 50000 over Lightning']
+     chain.height alone: ['note-1 of 50000 had 50000 paid on the chain and 50000 over Lightning']
+     chain.height and all after it: ['note-1 of 50000 had 50000 paid on the chain and 50000 over Lightning']
+  scene_lightning: 10 calls, 20 failures tried, 0 went wrong
+  scene_lightning + a reorg of 3 blocks: 10 calls, 20 failures tried, 0 went wrong
+  scene_lightning_look: 24 calls, 48 failures tried, 3 went wrong
+     chain.submit and all after it: ['note-1 of 50000 had 100000 paid on the chain and 0 over Lightning']
+     chain.height alone: ['note-1 of 50000 had 100000 paid on the chain and 0 over Lightning']
+     chain.height and all after it: ['note-1 of 50000 had 100000 paid on the chain and 0 over Lightning']
+  scene_lightning_look + a reorg of 3 blocks: 24 calls, 48 failures tried, 3 went wrong
+     chain.submit and all after it: ['a demand on note-1 reads OPEN', "2 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+     chain.height alone: ['a demand on note-1 reads OPEN', "2 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+     chain.height and all after it: ['a demand on note-1 reads OPEN', "2 coin(s) of the keeper's own making are nowhere, and nobody hands them over again"]
+  scene_inside: 2 calls, 4 failures tried, 0 went wrong
+  scene_inside + a reorg of 3 blocks: 2 calls, 4 failures tried, 0 went wrong

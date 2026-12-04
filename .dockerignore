@@ -1,0 +1,7 @@
+# What a run on this machine made. The image builds its own.
+.venv
+.node
+.git
+**/__pycache__
+**/*.tmp
+proto/verifier/target

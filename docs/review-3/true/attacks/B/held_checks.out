@@ -1,0 +1,6 @@
+  HELD   old and new note demanded together, old first: plans ['pay', 'ref'], paid 80000, verdicts ['PAID', 'VOID']
+  HELD   old and new note demanded together, new first: plans ['pay', 'secret'], paid 80000, verdicts ['PAID', 'SETTLED']
+  HELD   a user's take-back that states no wait, so a proof would blame the keeper: accepted: none of ['version 1', 'wait switched off', 'wait in time units', 'wait one short']
+  HELD   release told mid-withdrawal, then the payment fails: is the note paid again?: state 'dead' then 'dead', plan 'secret'
+  HELD   a second byte form of the same note (it would hash, and so mark, differently): accepted: none of ['duplicate amount key', 'amount as 5000.0', 'amount as 5e3', 'upper-case hex key', 'escaped letter in label']
+5 held, 0 broke

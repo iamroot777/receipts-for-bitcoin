@@ -1,0 +1,11 @@
+the keeper can spend 1000000 sats; notes running: 0
+2. B paid on the chain on request, in block 20
+3. after the reorg: A's demand in block 20, B's payment in block 21
+4. the keeper can spend 299400 sats; A needs 400930
+verdict on A's demand: DEFAULT | B paid on the chain: 700000 | audit: []
+the keeper's log: ["a payment for a demand on note 'note-1' waits: what the keeper can spend does not cover it and what notes with a Lightning payment under way may need", "a payment for a demand on note 'note-1' waits: what the keeper can spend does not cover it and what notes with a Lightning payment under way may need"]
+the keeper can spend 599400 sats; notes running: 1
+2. B's request refused: paying this would leave less than the notes with a payment under way or a demand running may need (PAYOUT.md section 4)
+4. the keeper can spend 599400 sats; A needs 400930
+verdict on A's demand: PAID EARLIER | B paid on the chain: 0 | audit: []
+the keeper's log: ["signed the payment of note 'note-1'", "answered a demand on note 'note-1': ref"]

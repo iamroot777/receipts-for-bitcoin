@@ -1,0 +1,15 @@
+  window 20, a demand for C2 alone, nothing asked: answered in D+1: VOID
+  window 20, a demand for C2 alone, asked for before the first look: answered in D+5: PAID EARLIER
+  window 20: asked for nothing. The answer is in D+12, the last safe block is D+16, the take-back is valid in D+20. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'VOID', 'C2': 'VOID'}
+  window 20: asked for C1 in D+11, C2 in D+13. The answer is in D+16, the last safe block is D+16, the take-back is valid in D+20. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'PAID EARLIER', 'C2': 'DEFAULT (BAD ANSWER)'}. C2 was paid in D+14
+  window 20, no request for a note that is demanded: asked for C1 in D+11, refused (a demand on this note is waiting for its answer). The answer is in D+12, the last safe block is D+16, the take-back is valid in D+20. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'VOID', 'C2': 'VOID'}
+  window 144, a demand for C2 alone, nothing asked: answered in D+1: VOID
+  window 144, a demand for C2 alone, asked for before the first look: answered in D+5: PAID EARLIER
+  window 144: asked for nothing. The answer is in D+136, the last safe block is D+140, the take-back is valid in D+144. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'VOID', 'C2': 'VOID'}
+  window 144: asked for C1 in D+135, C2 in D+137. The answer is in D+140, the last safe block is D+140, the take-back is valid in D+144. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'PAID EARLIER', 'C2': 'DEFAULT (BAD ANSWER)'}. C2 was paid in D+138
+  window 144, no request for a note that is demanded: asked for C1 in D+135, refused (a demand on this note is waiting for its answer). The answer is in D+136, the last safe block is D+140, the take-back is valid in D+144. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'VOID', 'C2': 'VOID'}
+  window 1008, a demand for C2 alone, nothing asked: answered in D+1: VOID
+  window 1008, a demand for C2 alone, asked for before the first look: answered in D+5: PAID EARLIER
+  window 1008: asked for nothing. The answer is in D+1000, the last safe block is D+1004, the take-back is valid in D+1008. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'VOID', 'C2': 'VOID'}
+  window 1008: asked for C1 in D+999, C2 in D+1001. The answer is in D+1004, the last safe block is D+1004, the take-back is valid in D+1008. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'PAID EARLIER', 'C2': 'DEFAULT (BAD ANSWER)'}. C2 was paid in D+1002
+  window 1008, no request for a note that is demanded: asked for C1 in D+999, refused (a demand on this note is waiting for its answer). The answer is in D+1000, the last safe block is D+1004, the take-back is valid in D+1008. {'the ten': {'PAID EARLIER'}, 'H': 'PAID EARLIER', 'C1': 'VOID', 'C2': 'VOID'}

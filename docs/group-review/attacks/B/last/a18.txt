@@ -1,0 +1,1 @@
+2640 pointers at nothing, in blocks of 1 to 1,000 transactions and at places past the last one too: each refuted by the id that stands there and its branch. 2324 tries to refute a true one with the id next to it: none worked

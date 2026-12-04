@@ -1,0 +1,9 @@
+--- control: no Lightning request
+  demand at block 6; at block 8 the books say the note is 'live'; log: "could not pay a demand on note 'd5 note': the keeper has no coin left to pay with"
+  coins back at block 9
+  at block 10: user's take-back accepted: False; watcher: PAID; books: 'paying on chain'; audit []
+--- attack: the user asks for a Lightning withdrawal while its own demand is running, and holds it
+  demand at block 6; at block 8 the books say the note is 'live'; log: "could not pay a demand on note 'd5 note': the keeper has no coin left to pay with"
+  user asks for a Lightning withdrawal with a wait of 10 (D5 allows 10): accepted; payment locked until block 18; the take-back opens at block 18
+  coins back at block 9
+  at block 18: user's take-back accepted: True; watcher: DEFAULT; books: 'paying'; audit []

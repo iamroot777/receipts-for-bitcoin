@@ -1,0 +1,8 @@
+the proposal, a note with a window of 9: demand in block 21, paid in block 25, answer in block 29, take-back valid in block 30: NOT buried in time. A reorg of 1 out and 2 in puts the take-back in. Verdict DEFAULT, with 50000 sats at the note's address
+the proposal, a note with a window of 10: demand in block 22, paid in block 26, answer in block 30, take-back valid in block 32: NOT buried in time. A reorg of 2 out and 3 in puts the take-back in. Verdict DEFAULT, with 50000 sats at the note's address
+the proposal, a note with a window of 11: demand in block 23, paid in block 27, answer in block 31, take-back valid in block 34: NOT buried in time. A reorg of 3 out and 4 in puts the take-back in. Verdict DEFAULT, with 50000 sats at the note's address
+the proposal, a note with a window of 12: demand in block 24, paid in block 28, answer in block 32, take-back valid in block 36: buried in time. Verdict PAID EARLIER
+today's software, a note with a window of 9: demand in block 21, paid in block 25, answer in block 25, take-back valid in block 30: buried in time. Verdict PAID
+today's software, a note with a window of 10: demand in block 22, paid in block 26, answer in block 26, take-back valid in block 32: buried in time. Verdict PAID
+today's software, a note with a window of 11: demand in block 23, paid in block 27, answer in block 27, take-back valid in block 34: buried in time. Verdict PAID
+today's software, a note with a window of 12: demand in block 24, paid in block 28, answer in block 28, take-back valid in block 36: buried in time. Verdict PAID

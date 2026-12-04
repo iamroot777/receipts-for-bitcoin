@@ -1,0 +1,3 @@
+    an honest keeper that was awake got: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 61
+    an honest keeper that was awake got: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 39
+mutant 'unburied': 13 of 600 random attacks noticed it

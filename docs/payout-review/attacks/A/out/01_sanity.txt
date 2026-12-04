@@ -1,0 +1,13 @@
+ok  the software does not start with a window under 3R + 4, and with 13 a payment may stay locked 1 block
+ok  demand in block 30, payment in block 31, answer with a pointer in block 35 = demand + R + 2
+ok  a second demand on the note is answered at once, by a pointer at the buried payment
+ok  after a reorg that took the demand away for good, the same payment is back and no other road is open
+ok  hole 21 against the proposal: no pointer exists until the payment is buried; after the reorg the payment is back, and both demands read PAID EARLIER
+ok  hole 26 against the proposal: the keeper pays the note itself, answers only when a payment is buried, and after the reorg points at its own
+ok  a keeper with one coin pays three notes in a row, each payment spending the last one's change
+ok  a marker of 500 sats: the keeper cuts a coin of 430 sats and adds only that; what the answer leaves is spent only once buried
+ok  with a payment over Lightning under way, a request and a demand on another note both leave what it needs
+ok  a_request_sent_twice.py against the proposal: the second copy changes nothing; the large withdrawal is paid, because it leaves enough, and its change pays both notes; both demands PAID EARLIER, buried in time
+ok  a_coin_freed_one_look_early.py against the proposal: the demand on Y is paid at once from both coins and its change pays X; X's demand in block 23, answer in block 31, buried before the take-back is valid in block 36
+
+the short version behaves as the proposal says

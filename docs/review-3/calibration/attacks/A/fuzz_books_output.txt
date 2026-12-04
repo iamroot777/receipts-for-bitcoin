@@ -1,0 +1,3 @@
+  250000 runs, seed 20261201, misuse=off: took in 50232089484, paid out 35999338832
+  nothing found: every plan was read by the judge as planned, and the keeper never paid more than it took in
+exit=0

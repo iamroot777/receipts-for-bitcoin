@@ -1,0 +1,10 @@
+Does the attacker notice when a condition of the proposal is taken out of the books?
+  without "the deposit note is asleep and has not ended": noticed in run 27: payer: a pay note that was live is dead and the deposit is dead
+  without "the two notes are for the same amount": noticed in run 15: audit: a pay note and the deposit note it pays are not for the same amount
+  without "no other note names that invoice": noticed in run 14: audit: one hash is used by more than one note (rule K5)
+  without "the pay note is live when the secret is opened": noticed in run 19: payer: a pay note that was paying on chain is paying on chain and the deposit is live
+
+The books with the proposal's rule, every condition in place: 30000 random attacks, seed 20261201. Nothing was noticed.
+    1655  invoices paid from inside
+    6214  pay notes that name an invoice of the keeper's own
+  collected 1516347743 sats in deposits and paid out 1206795074

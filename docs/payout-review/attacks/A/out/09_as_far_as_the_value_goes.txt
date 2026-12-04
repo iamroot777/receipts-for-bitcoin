@@ -1,0 +1,21 @@
+Part 1. N notes of 50,000 sats demanded in N blocks before the keeper looks. Window 13, R = 3.
+    the proposal, one coin, N = 4: 4 answers buried in time, 0 in the chain but not buried in time, 0 not in the chain when the take-back is valid; paid on the chain: 4 of 4
+        (demand, answer, take-back valid): (19, 27, 32) (20, 28, 33) (21, 29, 34) (22, 30, 35)
+    the proposal, one coin, N = 5: 0 answers buried in time, 5 in the chain but not buried in time, 0 not in the chain when the take-back is valid; paid on the chain: 5 of 5
+        (demand, answer, take-back valid): (20, 30, 33) (21, 31, 34) (22, 32, 35) (23, 33, 36) (24, 34, 37)
+    the proposal, one coin, N = 6: 0 answers buried in time, 6 in the chain but not buried in time, 0 not in the chain when the take-back is valid; paid on the chain: 6 of 6
+        (demand, answer, take-back valid): (21, 33, 34) (22, 34, 35) (23, 35, 36) (24, 36, 37) (25, 37, 38) (26, 38, 39)
+    the proposal, one coin, N = 7: 0 answers buried in time, 0 in the chain but not buried in time, 7 not in the chain when the take-back is valid; paid on the chain: 7 of 7
+        (demand, answer, take-back valid): (22, 36, 35) (23, 37, 36) (24, 38, 37) (25, 39, 38) (26, 40, 39) (27, 41, 40) (28, 42, 41)
+    today's software, 4 coins, N = 4: 4 answers buried in time, 0 not buried in time, 0 too late
+    today's software, 5 coins, N = 5: 5 answers buried in time, 0 not buried in time, 0 too late
+    today's software, 6 coins, N = 6: 6 answers buried in time, 0 not buried in time, 0 too late
+    today's software, 7 coins, N = 7: 7 answers buried in time, 0 not buried in time, 0 too late
+    today's software, one coin, N = 4 (the pinned test at window 13): 2 buried in time, 1 too late
+Part 2. 13 withdrawals over Lightning held until they run out, 13 demands in the open, window 25. No reorg.
+    the proposal: the payments started at 54 and ran out at 67. (demand, marker spent, take-back valid): (55, 80, 80) (56, 82, 81) (57, 83, 82) ...
+        markers spent in or after the block in which the take-back was valid: 13 of 13
+        verdicts: 1 DEFAULT, 12 PAID EARLIER; paid on the chain: 13 of 13; the books' own check: []
+    today's software: the payments started at 54 and ran out at 67. (demand, marker spent, take-back valid): (55, 68, 80) (56, 69, 81) (57, 70, 82) ...
+        markers spent in or after the block in which the take-back was valid: 0 of 13
+        verdicts: 13 PAID; paid on the chain: 13 of 13; the books' own check: []

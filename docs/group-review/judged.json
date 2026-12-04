@@ -1,0 +1,336 @@
+{
+ "judged_by": "the agent that wrote the proposal, on 3 December 2026, after running every script of every reader",
+ "words": {
+  "real": "a fault in the design or in its text, as the reader says",
+  "real in part": "the steps work only in part, or the page had some of it; what is left was still worth closing",
+  "a better way": "no fault: a plainer or a cheaper design than the page had"
+ },
+ "readers": {
+  "A": [
+   {
+    "title": "Window plus grace past 65,535",
+    "is": "real",
+    "thing": [
+     "wrap"
+    ],
+    "why": "Ran a1_wrap.py: with a window of 65,392 and a grace of 144, Bitcoin Core's interpreter passed a spend without a signature in the demand's own block. The agent had bounded each number and not their sum.",
+    "done": "The second form names a block, the deadline, with an absolute lock and not two relative waits. group_tests.py: the_deadline_is_a_block_and_nothing_wraps."
+   },
+   {
+    "title": "A list can name a note that the keeper has not signed yet",
+    "is": "real",
+    "thing": [
+     "a note signed later"
+    ],
+    "why": "Ran a2_future_note.py. The luck it stands in for is real: one entry fits one later note once in 2^32, entries cost 36 vbytes and notes made by splitting cost nothing. About 1.6 million vbytes of lists do it for a note of 1 BTC. The agent had reckoned only with notes that were there.",
+    "done": "8 bytes in place of 4, and the keeper learns every secret in a list that is for it. group_tests.py: a_note_that_is_signed_later_is_in_no_list, with and without that rule."
+   },
+   {
+    "title": "A group's answer with any pointer leaves no headers-only proof",
+    "is": "real",
+    "thing": [
+     "the file"
+    ],
+    "why": "Ran a3_headers_only.py, both halves.",
+    "done": "An answer says for each entry what it shows, so the file for a note needs only what is shown for that note. A transaction that states a lock time of the deadline or more is a take-back, and its outputs are not read. And a pointer names the block and the place, so a false one is refuted with headers alone (reader B's a18). group_tests.py: one_file_shows_a_default_whatever_the_answer_holds, a_pointer_at_nothing_is_refuted_with_headers_alone, and the same on Bitcoin Core's own headers (node_tests.py, section 12)."
+   },
+   {
+    "title": "The output that carries the list has no one form",
+    "is": "real",
+    "thing": [
+     "forms",
+     "grace"
+    ],
+    "why": "Ran a4_list_forms.py: the same list under the same marker in three forms. The grace is in the script and nowhere else.",
+    "done": "The list stands in the script of the coin that the demand spends, and is read only if that script is exactly the one form. The same for an answer's data output. group_tests.py: a_list_is_written_in_one_way, an_answer_is_read_in_one_way. There is no grace any more, and no poster's path: the keeper at any time, anybody after the deadline. group_tests.py: nobody_is_trusted_with_the_marker."
+   },
+   {
+    "title": "'When it counts for a note' leaves out the chain rule",
+    "is": "real",
+    "thing": [
+     "conditions"
+    ],
+    "why": "Ran a5_other_chain.py. The page listed the rules anew and left two out: hole 4 again.",
+    "done": "The page says that SPEC 8, rules 1 to 3, hold, and the judge checks them. group_tests.py: every_rule_for_a_single_demand_that_still_fits_holds_here."
+   },
+   {
+    "title": "The table is not what the code prints",
+    "is": "real",
+    "thing": [
+     "the table",
+     "the marker"
+    ],
+    "why": "Ran a6_table.py. Two things. The table was stale. And it compared vbytes alone, where the marker is most of what a person pays at low fees, and moving the coin of a paid note costs more than demanding it.",
+    "done": "The agent's own carelessness. It had added four bytes to an entry an hour before, and packed the copy for the readers before the command that writes the table had run. The text said 72 and 40, the table 68 and 36. Three readers spent time on it. The page now has a second table, in sats, with the marker in it, and says that the marker is not given back. The share for a further entry went from a fifth of a single marker to an eighth. The page says what moving a paid note's coin costs, and what that makes of a small note."
+   },
+   {
+    "title": "In a default the whole marker goes to the poster",
+    "is": "real",
+    "thing": [
+     "the marker"
+    ],
+    "why": "Read off the script. The page said that nobody trusts the poster with more than a share of the fee, and a share of the marker is more.",
+    "done": "The page now has a second table, in sats, with the marker in it, and says that the marker is not given back. The share for a further entry went from a fifth of a single marker to an eighth. The page says what moving a paid note's coin costs, and what that makes of a small note. There is no grace any more, and no poster's path: the keeper at any time, anybody after the deadline. group_tests.py: nobody_is_trusted_with_the_marker."
+   },
+   {
+    "title": "One answer ties every note to the slowest one",
+    "is": "real",
+    "thing": [
+     "the slowest"
+    ],
+    "why": "Argued by this reader and run by reader B (a7).",
+    "done": "The keeper may answer in steps: an answer may leave a new marker to the same script, with the same deadline, for the entries it has nothing for yet. group_tests.py: a_slow_note_does_not_hold_up_the_others, and an answer in two steps on a Bitcoin Core node."
+   },
+   {
+    "title": "One block of group demands makes more notes due",
+    "is": "real",
+    "thing": [
+     "the row"
+    ],
+    "why": "Ran a7_row.py for the numbers. Reader B ran the attack (a14).",
+    "done": "Named on the page, with what it means for the smallest window, and not closed. Reader B ran a keeper that starts a row of payments from each of its large coins, and the five people were paid in time. That is work in the keeper's software, which is not written for groups."
+   },
+   {
+    "title": "A payer can force the payee's note onto the chain",
+    "is": "real",
+    "thing": [
+     "the payer"
+    ],
+    "why": "Argued by this reader and run by reader B (a6). With a single demand it cannot be done: the marker's script has the user's key in it.",
+    "done": "Reader B's way: the 8 bytes that name a note are the start of the address of the note's own marker. Its script has the user's key in it, which somebody who only pays an invoice never sees. The invoice stays as it is. group_tests.py: whoever_only_pays_an_invoice_cannot_name_the_note."
+   },
+   {
+    "title": "A plainer and cheaper design",
+    "is": "a better way",
+    "thing": [
+     "two paths",
+     "the witness"
+    ],
+    "why": "Two of its four parts are what reader B measured: no poster's path, and the list in a witness. The fourth, a place for each entry and no evidence in a spend that states a wait, is what closes the file. The second, no secret on the chain, has the trouble that reader C names: a note could be demanded while it is asleep.",
+    "done": "Taken over, but for the second part."
+   }
+  ],
+  "B": [
+   {
+    "title": "Window plus grace wraps at 65,536",
+    "is": "real",
+    "thing": [
+     "wrap"
+    ],
+    "why": "Ran a1: 250 of 250 notes in default on an honest keeper that never had a block, and the file blames the keeper's own hand.",
+    "done": "The second form names a block, the deadline, with an absolute lock and not two relative waits. group_tests.py: the_deadline_is_a_block_and_nothing_wraps."
+   },
+   {
+    "title": "A request takes away evidence the keeper had",
+    "is": "real",
+    "thing": [
+     "a request"
+    ],
+    "why": "Ran a19. It needs no reorg and no miner: an answer that waits gives a note's owner time to make it unshowable. It is about the keeper's software as the page described it, and not about the judge. A demand on one note is answered before such a request can come, and the reader ran that too: so nothing in the project as it stands has it.",
+    "done": "What can be shown is shown at once, in steps. The page also tells the software to grant no request about a note in a list that is open. There is no software to run it on."
+   },
+   {
+    "title": "One payment for each note, and one marker for them all",
+    "is": "real",
+    "thing": [
+     "one by one"
+    ],
+    "why": "Ran a5. With 250 payments over Lightning refused one block after another, the keeper paid each note with its own transaction and lost 104,393 sats on the group. Paid together it gains 34,502.",
+    "done": "The page tells the software to pay what falls due later together, as all have one deadline. There is no software to run it on."
+   },
+   {
+    "title": "The one who is left out has no file",
+    "is": "real",
+    "thing": [
+     "the file"
+    ],
+    "why": "Ran a4. The reader's fix, a byte for each entry, became a bit.",
+    "done": "An answer says for each entry what it shows, so the file for a note needs only what is shown for that note. A transaction that states a lock time of the deadline or more is a take-back, and its outputs are not read. And a pointer names the block and the place, so a false one is refuted with headers alone (reader B's a18). group_tests.py: one_file_shows_a_default_whatever_the_answer_holds, a_pointer_at_nothing_is_refuted_with_headers_alone, and the same on Bitcoin Core's own headers (node_tests.py, section 12)."
+   },
+   {
+    "title": "A take-back with a pointer in it spoils everybody's file",
+    "is": "real",
+    "thing": [
+     "the file"
+    ],
+    "why": "Ran a3.",
+    "done": "An answer says for each entry what it shows, so the file for a note needs only what is shown for that note. A transaction that states a lock time of the deadline or more is a take-back, and its outputs are not read. And a pointer names the block and the place, so a false one is refuted with headers alone (reader B's a18). group_tests.py: one_file_shows_a_default_whatever_the_answer_holds, a_pointer_at_nothing_is_refuted_with_headers_alone, and the same on Bitcoin Core's own headers (node_tests.py, section 12)."
+   },
+   {
+    "title": "One held payment puts everybody's answer into the last blocks",
+    "is": "real",
+    "thing": [
+     "the slowest"
+    ],
+    "why": "Ran a7: five blocks without the answer are 250 defaults in a list and one with a demand each. The reader ran an answer that passes the rest on as a new list (a16).",
+    "done": "The keeper may answer in steps: an answer may leave a new marker to the same script, with the same deadline, for the entries it has nothing for yet. group_tests.py: a_slow_note_does_not_hold_up_the_others, and an answer in two steps on a Bitcoin Core node."
+   },
+   {
+    "title": "The last safe block gives up a note that is paid",
+    "is": "real",
+    "thing": [
+     "the last safe block"
+    ],
+    "why": "Ran a15.",
+    "done": "There is no last safe block any more, because no note hangs on another. The page tells the software to give up nothing that is paid."
+   },
+   {
+    "title": "Whoever paid you can have your note paid on the chain",
+    "is": "real",
+    "thing": [
+     "the payer"
+    ],
+    "why": "Ran a6: one payer, 100 people, one transaction.",
+    "done": "Reader B's way: the 8 bytes that name a note are the start of the address of the note's own marker. Its script has the user's key in it, which somebody who only pays an invoice never sees. The invoice stays as it is. group_tests.py: whoever_only_pays_an_invoice_cannot_name_the_note."
+   },
+   {
+    "title": "The grace is written nowhere",
+    "is": "real",
+    "thing": [
+     "grace"
+    ],
+    "why": "Ran a2, also with the bit that switches a relative wait off.",
+    "done": "There is no grace any more, and no poster's path: the keeper at any time, anybody after the deadline. group_tests.py: nobody_is_trusted_with_the_marker."
+   },
+   {
+    "title": "One block of lists is twelve looks' work for the keeper",
+    "is": "real",
+    "thing": [
+     "the row"
+    ],
+    "why": "Ran a14: 12,500 notes in half a block, and five honest people behind them too late. With a demand each a block holds 4,600, which is two looks' work.",
+    "done": "Named on the page, with what it means for the smallest window, and not closed. Reader B ran a keeper that starts a row of payments from each of its large coins, and the five people were paid in time. That is work in the keeper's software, which is not written for groups."
+   },
+   {
+    "title": "The page's conditions are not those of SPEC 7 and 8",
+    "is": "real",
+    "thing": [
+     "conditions",
+     "forms",
+     "a second note"
+    ],
+    "why": "Ran a8, with the program that makes a second note for the same entry: 68 seconds on this machine, and the reader needed 43. Each of its cases is a place where two people who build a judge from the page build two.",
+    "done": "Each is a rule in the judge with a test. The list stands in the script of the coin that the demand spends, and is read only if that script is exactly the one form. The same for an answer's data output. group_tests.py: a_list_is_written_in_one_way, an_answer_is_read_in_one_way. A second note takes 2^64 tries in place of 2^32, and each note that is published has its own verdict."
+   },
+   {
+    "title": "What one person pays is not in the table",
+    "is": "real",
+    "thing": [
+     "the marker"
+    ],
+    "why": "Ran a10.",
+    "done": "The page now has a second table, in sats, with the marker in it, and says that the marker is not given back. The share for a further entry went from a fifth of a single marker to an eighth. The page says what moving a paid note's coin costs, and what that makes of a small note."
+   },
+   {
+    "title": "The table and SPEC 12.4 are those of an older list",
+    "is": "real",
+    "thing": [
+     "the table"
+    ],
+    "why": "Ran a10.",
+    "done": "The agent's own carelessness. It had added four bytes to an entry an hour before, and packed the copy for the readers before the command that writes the table had run. The text said 72 and 40, the table 68 and 36. Three readers spent time on it."
+   },
+   {
+    "title": "A poster who asks for nothing pays the keeper for notes it made up",
+    "is": "real",
+    "thing": [
+     "a free poster"
+    ],
+    "why": "Ran a10. The page had said that such a poster closes the trust in the poster.",
+    "done": "The page says it, in the table of attacks and where it speaks of who posts: whoever joins pays for their own entry."
+   },
+   {
+    "title": "A year-long list holds everybody else's requests back",
+    "is": "real",
+    "thing": [
+     "a year"
+    ],
+    "why": "Ran a13. Rule D12 keeps back what a demanded note may need, and the list's window was a stranger's choice.",
+    "done": "A deadline counts only up to twice the note's window. group_tests.py: the_deadline_is_between_one_window_and_two."
+   },
+   {
+    "title": "Cheaper: the list in a witness script",
+    "is": "a better way",
+    "thing": [
+     "the witness"
+    ],
+    "why": "Ran a11. The agent had written on the page that the secrets could go into a witness and had not seen how a file could then show them.",
+    "done": "Taken over. With two paths, no data output in the demand and a bit for each entry, 16 vbytes for each of fifty people, where the first form took 43."
+   },
+   {
+    "title": "Plainer: two paths and no poster",
+    "is": "a better way",
+    "thing": [
+     "two paths"
+    ],
+    "why": "Ran a12.",
+    "done": "Taken over, with a deadline in place of a wait."
+   }
+  ],
+  "C": [
+   {
+    "title": "window+grace wraps in CSV",
+    "is": "real",
+    "thing": [
+     "wrap"
+    ],
+    "why": "Ran wrap.py and wrap0.py. This reader's report was the first to come in.",
+    "done": "The second form names a block, the deadline, with an absolute lock and not two relative waits. group_tests.py: the_deadline_is_a_block_and_nothing_wraps."
+   },
+   {
+    "title": "grace is poster-chosen",
+    "is": "real",
+    "thing": [
+     "grace"
+    ],
+    "why": "Ran grace.py: the take-back was refused 4,900 blocks after the demand.",
+    "done": "There is no grace any more, and no poster's path: the keeper at any time, anybody after the deadline. group_tests.py: nobody_is_trusted_with_the_marker."
+   },
+   {
+    "title": "Default proof is not one small file for a group",
+    "is": "real",
+    "thing": [
+     "the file"
+    ],
+    "why": "Argued by this reader, and run by the two others.",
+    "done": "An answer says for each entry what it shows, so the file for a note needs only what is shown for that note. A transaction that states a lock time of the deadline or more is a take-back, and its outputs are not read. And a pointer names the block and the place, so a false one is refuted with headers alone (reader B's a18). group_tests.py: one_file_shows_a_default_whatever_the_answer_holds, a_pointer_at_nothing_is_refuted_with_headers_alone, and the same on Bitcoin Core's own headers (node_tests.py, section 12)."
+   },
+   {
+    "title": "Cost table in GROUP_DEMAND.md is wrong",
+    "is": "real",
+    "thing": [
+     "the table"
+    ],
+    "why": "Compared.",
+    "done": "The agent's own carelessness. It had added four bytes to an entry an hour before, and packed the copy for the readers before the command that writes the table had run. The text said 72 and 40, the table 68 and 36. Three readers spent time on it."
+   },
+   {
+    "title": "Push form and evidence layout unspecified",
+    "is": "real",
+    "thing": [
+     "forms"
+    ],
+    "why": "Read: the page had no layout, and two readers who wrote a judge had to choose one.",
+    "done": "The list stands in the script of the coin that the demand spends, and is read only if that script is exactly the one form. The same for an answer's data output. group_tests.py: a_list_is_written_in_one_way, an_answer_is_read_in_one_way."
+   },
+   {
+    "title": "A demand that does not count costs prepaid members their shares",
+    "is": "real in part",
+    "thing": [
+     "paid beforehand"
+    ],
+    "why": "The page had a row for a poster who takes the shares and posts nothing. For a demand that does not count it said 'they lose time, not money', which is wrong for whoever paid beforehand.",
+    "done": "The page says so under who posts."
+   },
+   {
+    "title": "The 12-byte secret variant breaks",
+    "is": "real in part",
+    "thing": [
+     "no secret on the chain"
+    ],
+    "why": "The steps are about a split note, and the page had said that the variant does not work for those. But the trouble is there for a deposit's note as well, which can be demanded before it is paid for and paid for afterwards. The page had not seen that.",
+    "done": "The page says why the secret stays on the chain."
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+hole 22's reorg: True; large on-chain withdrawal as the payment runs out: True
+    payment started: 29
+    payment runs out at: 36
+    demand at: 27
+    take-back valid from: 39
+    marker spent at: 39
+    spent by: the user's take-back
+    D9 waits logged: 3
+    paid to V's address in the end: 0
+    audit: []
+    driver broke: []
+    VERDICT: DEFAULT: nobody answered for 12 blocks; the user took the marker back
+
+hole 22's reorg: True; large on-chain withdrawal as the payment runs out: False
+    payment started: 29
+    payment runs out at: 36
+    demand at: 27
+    take-back valid from: 39
+    marker spent at: 37
+    spent by: the keeper's answer
+    D9 waits logged: 0
+    paid to V's address in the end: 50000
+    audit: []
+    driver broke: []
+    VERDICT: PAID: keeper paid 50000 sats to the note's address in its answer
+
+hole 22's reorg: False; large on-chain withdrawal as the payment runs out: True
+    payment started: 29
+    payment runs out at: 36
+    demand at: 30
+    take-back valid from: 42
+    marker spent at: 40
+    spent by: the keeper's answer
+    D9 waits logged: 3
+    paid to V's address in the end: 50000
+    audit: []
+    driver broke: []
+    VERDICT: PAID: keeper paid 50000 sats to the note's address in its answer
+

@@ -1,0 +1,10 @@
+the poster, the block the window ends:
+  a clean take-back (144 vbytes): a watcher with the chain: {'DEFAULT'} for all 250; files that show a default with headers only: 250 of 250; with the fix: 250
+      the checker: DEFAULT: no answer in the window
+  a take-back with a pointer at nothing (192 vbytes): a watcher with the chain: {'DEFAULT'} for all 250; files that show a default with headers only: 0 of 250; with the fix: 250
+      the checker: not a default as far as this file shows: NEEDS THE CHAIN: a pointer that block headers cannot follow
+anybody, a day later, with no signature:
+  a clean take-back (126 vbytes): a watcher with the chain: {'DEFAULT'} for all 250; files that show a default with headers only: 250 of 250; with the fix: 250
+      the checker: DEFAULT: no answer in the window
+  a take-back with a pointer at nothing (174 vbytes): a watcher with the chain: {'DEFAULT'} for all 250; files that show a default with headers only: 0 of 250; with the fix: 250
+      the checker: not a default as far as this file shows: NEEDS THE CHAIN: a pointer that block headers cannot follow

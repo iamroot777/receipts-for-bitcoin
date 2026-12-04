@@ -1,0 +1,14 @@
+--- keeper's on-chain payout at output 0
+  record_on_chain_payment(..., vout=0): accepted; audit: []
+  the user can move the payout: True
+  A, the paid note demanded: plans over the window ['ref']; take-back accepted: False
+  A verdict: PAID EARLIER -- keeper pointed at an earlier payment of 50000 sats to the note's address
+  B, the new note demanded after the old was paid: plans ['ref']; take-back accepted: False
+  B verdict: VOID; audit at the end: []
+--- keeper's on-chain payout at output 300
+  record_on_chain_payment(..., vout=300): accepted; audit: []
+  the user can move the payout: True
+  A, the paid note demanded: plans over the window ['wait']; take-back accepted: True
+  A verdict: DEFAULT -- nobody answered for 6 blocks; the user took the marker back. Note: 50000 sats had already been paid to this note's address in block 2, so the keeper failed to say so, not to pay
+  B, the new note demanded after the old was paid: plans ['wait']; take-back accepted: True
+  B verdict: DEFAULT; audit at the end: []

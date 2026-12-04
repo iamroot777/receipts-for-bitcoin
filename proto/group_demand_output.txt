@@ -1,0 +1,25 @@
+alone: a demand of 212 vbytes and a take-back of 141: 353 for each person
+
+| People | The coin with the list, and the demand | For each person | Fewer than alone | The keeper's answer: one payment for all, or a secret for each |
+| --: | --: | --: | --: | --: |
+| 1 | 165, 135 | 300 | 1.2 times | 189, or 181 |
+| 2 | 165, 145 | 155 | 2.3 times | 189, or 215 |
+| 5 | 165, 175 | 68 | 5.2 times | 189, or 315 |
+| 10 | 165, 226 | 39 | 9.0 times | 190, or 483 |
+| 25 | 165, 377 | 22 | 16.3 times | 192, or 978 |
+| 50 | 165, 629 | 16 | 22.2 times | 195, or 1,803 |
+| 88 | 165, 1,012 | 13 | 26.4 times | 199, or 3,057 |
+
+The same in sats, with what is in the marker, when the keeper does not answer. Alone, the marker comes back. In a group it goes to whoever takes it.
+
+| Sats for a vbyte | Alone | One of 10 | One of 50 | One of 88 |
+| --: | --: | --: | --: | --: |
+| 1 | 353 | 358 | 230 | 216 |
+| 3 | 1,059 | 436 | 262 | 243 |
+| 10 | 3,530 | 710 | 373 | 337 |
+| 30 | 10,590 | 1,492 | 691 | 604 |
+| 100 | 35,300 | 4,229 | 1,802 | 1,540 |
+
+To move the coin that pays a note takes 131 vbytes. One payment for 256 notes is 11,132 vbytes, and a node takes 9 of them that hang together: 2,304 notes in a block.
+
+Every transaction was taken by the chain model, and none before its time. 42 inputs were checked by Bitcoin Core's script interpreter.

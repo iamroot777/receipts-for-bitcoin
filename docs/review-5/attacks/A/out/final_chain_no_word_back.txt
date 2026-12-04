@@ -1,0 +1,15 @@
+Scene 1: the reply to a pointer answer is lost
+demand 1: PAID. The keeper paid the note in ff4a08a5
+demand 2: PAID EARLIER, by a pointer that rides on the payout's change. The reply was lost. The answer left the keeper a coin of 951800 sats.
+   the keeper's log: broke on a demand on note 'note-1': TimeoutError: no word back from the node
+   coins the software knows that exist only if the payout does: [('ff4a08a5', 1)]; the answer's own coin ('a2a6ee8f', 0) is not among them, and not among the keeper's coins: True
+demand 3: PAID EARLIER, by a pointer with 1 input: no ride, and the payout is 4 blocks deep where the keeper is built for reorgs of 6
+after a reorg of 6 blocks: demand 3 reads 'DEFAULT (BAD ANSWER)'; the note is paid (50000 sats, by a second payment), and the first payment can never come back
+an honest keeper that paid has a bad answer with its own signature on the chain, for good
+
+Scene 2: the reply to the second payment of a note is lost
+after a reorg of 3 blocks the note is paid again: 50000 sats are at its address, in 46b334d3. The reply was lost.
+   the keeper's log: broke in _look_at_sent: TimeoutError: no word back from the node
+   payouts on the books' record for this note: ['ff4a08a5'] (the first, which is gone); note is 'paying on chain'
+a demand on the paid note: the books plan ('wait', 'my on-chain payout of this note is not confirmed yet')
+after the window: DEFAULT. The keeper paid, was awake at every block, and never said so.

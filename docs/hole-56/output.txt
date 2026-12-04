@@ -1,0 +1,11 @@
+made, label plain: the wallet's reasons against the note: []; the watcher: DEFAULT
+made, label odd: the wallet's reasons against the note: []; the watcher: DEFAULT
+
+Python 3.13.5, Unicode 15.1.0, the rule as it was, label plain: a default
+Python 3.13.5, Unicode 15.1.0, the rule as it was, label odd  : a default
+Python 3.12.12, Unicode 15.0.0, the rule as it was, label plain: a default
+Python 3.12.12, Unicode 15.0.0, the rule as it was, label odd  : NOT A PROOF: the proof cannot be read: `label` is not one line of plain text, from space to ~, of at most 80 characters
+Python 3.13.5, Unicode 15.1.0, the rule as it is , label plain: a default
+Python 3.13.5, Unicode 15.1.0, the rule as it is , label odd  : NOT A PROOF: the proof cannot be read: `label` is not one line of plain text, from space to ~, of at most 80 characters
+Python 3.12.12, Unicode 15.0.0, the rule as it is , label plain: a default
+Python 3.12.12, Unicode 15.0.0, the rule as it is , label odd  : NOT A PROOF: the proof cannot be read: `label` is not one line of plain text, from space to ~, of at most 80 characters

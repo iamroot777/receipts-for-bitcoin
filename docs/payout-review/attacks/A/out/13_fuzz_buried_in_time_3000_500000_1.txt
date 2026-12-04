@@ -1,0 +1,3 @@
+seed 500111: window 13, 1 reorgs, 69 steps: answers not buried in time (demand, answer, take-back valid, verdict): [(23, 33, 36, 'PAID EARLIER')]
+seed 502412: window 13, 1 reorgs, 33 steps: answers not buried in time (demand, answer, take-back valid, verdict): [(24, 34, 37, 'PAID EARLIER')]
+3000 random attacks, at most 1 reorg(s) each, order of work 'as found': 2 runs with an answer that was not buried R deep before its take-back was valid; 0 runs the attacker itself calls bad

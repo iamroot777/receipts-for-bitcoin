@@ -1,0 +1,13 @@
+demand with a marker of 1,100,000 sats: PAID EARLIER; the answer leaves the keeper a coin of 1099400 sats
+after a reorg of 2 blocks and the same demand again: the keeper's list holds that coin 2 times
+a note of 1500000 sats is demanded; the keeper holds 9048800 sats in 9 coins that are on the chain and unspent
+after the window: OVERDUE; note is 'live'; paid to it: 0 sats
+the keeper tried 12 times; 12 of those transactions spend one coin twice
+the user takes the marker back: DEFAULT, on a keeper that was awake at every block and held the money
+
+The other door: the change of a payout that is made again after each of two reorgs
+reorgs of 3 and 1 blocks: note paid 1000000 sats; the keeper's list holds the change of that payment, 3999400 sats, 2 times
+a note of 4500000 sats is demanded; the keeper holds 11999400 sats in 9 coins that are on the chain and unspent
+after the window: OVERDUE; note is 'live'; paid to it: 0 sats
+the keeper tried 12 times; 12 of those transactions spend one coin twice
+the user takes the marker back: DEFAULT, on a keeper that was awake at every block and held the money

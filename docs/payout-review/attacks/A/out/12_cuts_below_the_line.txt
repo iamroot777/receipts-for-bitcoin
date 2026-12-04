@@ -1,0 +1,17 @@
+the proposal, 8 coins: the large note (7,946,940 sats) is paid on request
+    after that request the keeper can spend 52,460 sats, and rule 4 keeps 52,130 back for note X
+    after three answers on the ended note the keeper can spend 50030 sats; note X needs 50930
+    with everything those answers left buried, the keeper can spend 50,360 sats: 700 sats less for each of the three demands
+    X: DEFAULT, 0 sats at its address. The three demands on the ended note: ['SETTLED', 'SETTLED', 'SETTLED']. The books' own check: []
+    the keeper's log, last refusal: could not pay a demand on note 'note-1': the coins the keeper may spend do not cover this payment
+today's software, 8 coins: the request for the large note is refused: the keeper's coins do not cover this payment
+    X: PAID, 50000 sats at its address. The three demands on the ended note: ['SETTLED', 'SETTLED', 'SETTLED']. The books' own check: []
+the proposal, 1 coins: the large note (946,940 sats) is paid on request
+    after that request the keeper can spend 52,460 sats, and rule 4 keeps 52,130 back for note X
+    after three answers on the ended note the keeper can spend 50030 sats; note X needs 50930
+    with everything those answers left buried, the keeper can spend 50,360 sats: 700 sats less for each of the three demands
+    X: DEFAULT, 0 sats at its address. The three demands on the ended note: ['SETTLED', 'SETTLED', 'SETTLED']. The books' own check: []
+    the keeper's log, last refusal: could not pay a demand on note 'note-1': the coins the keeper may spend do not cover this payment
+today's software, 1 coins: the request for the large note is refused: every buried coin of the keeper's stands behind a payment under way (rule D12)
+    X: PAID, 50000 sats at its address. The three demands on the ended note: ['SETTLED', 'SETTLED', 'DEFAULT']. The books' own check: []
+    the keeper's log, last refusal: could not answer a demand on note 'note-3': no coin of the keeper's is buried deep enough to pay with yet (rule D9)

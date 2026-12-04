@@ -1,0 +1,1 @@
+6000 runs, 5832 payouts abandoned; took in 1608215222, paid out 1347571225; no run paid out more than it took in

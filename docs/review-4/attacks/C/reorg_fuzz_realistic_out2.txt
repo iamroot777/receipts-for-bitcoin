@@ -1,0 +1,5 @@
+run 95 seed 339895981: FAIL [step 22 blocks] honest keeper got OVERDUE: the window has passed with no answer; the user can take the marker back. Note: 55047 sats had already been paid to this note's address in block 36, so the keeper failed to say so, not to pay | note state=paying on chain
+run 3326 seed 174851625: FAIL [step 33 demand] honest keeper got OVERDUE: the window has passed with no answer; the user can take the marker back. Note: 36360 sats had already been paid to this note's address in block 34, so the keeper failed to say so, not to pay | note state=paying on chain
+run 3360 seed 375972285: FAIL [step 36 demand] honest keeper got OVERDUE: the window has passed with no answer; the user can take the marker back | note state=paying on chain
+run 4310 seed 639655328: FAIL [step 20 demand] honest keeper got OVERDUE: the window has passed with no answer; the user can take the marker back. Note: 5695 sats had already been paid to this note's address in block 22, so the keeper failed to say so, not to pay | note state=paying on chain
+8000 runs, 4 failures

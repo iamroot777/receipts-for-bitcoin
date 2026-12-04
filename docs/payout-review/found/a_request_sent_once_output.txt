@@ -1,0 +1,4 @@
+coins set aside once both payments have started: 2
+coins set aside now: 2, with 2 payments still under way
+the large withdrawal on the chain was refused: the keeper's coins do not cover this payment
+verdicts on the two demands: ['PAID', 'PAID'] | the books' own check: []

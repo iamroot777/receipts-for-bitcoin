@@ -1,0 +1,6 @@
+Bob checks his new note with wallet.check_note: all rules pass
+keeper's books: Alice's old note dead, Bob's note live
+Alice pays her OLD note's address 100000 sats and takes them straight back. Cost to Alice: 1200 sats in fees
+Bob demands his note. Keeper's books plan: ref -> Alice's round trip
+watcher: VOID: the note this one replaced was collected on the chain (100000 sats), so this one is void
+RESULT: Bob was never paid and never released anything. The keeper paid nothing and holds a VOID verdict.

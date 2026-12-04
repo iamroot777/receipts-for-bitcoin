@@ -1,0 +1,6 @@
+pay_guard(Bob's payment hash) -> approved (expected)
+pay_guard(the note's RELEASE hash) -> approved for the same note ca6fab4e6ef6...
+both payments settle: took in 100000, paid out 200000; note is dead
+pay_guard's whole interface: pay_guard(payment_hash: bytes) -> bytes  (no amount)
+pay_guard approves the same hash twice in a row; it records nothing
+RESULT: a keeper whose software trusts pay_guard as K6 pays one note twice (case A).

@@ -1,0 +1,10 @@
+an honest keeper that looks at every block and holds plenty:
+  one list, window 30: the others are paid in block 1 after the demand. 5 blocks later 0 of 1 demands are answered. The last answer is due in block 22. 7 blocks without it: 0 defaults
+  one list, window 30: the others are paid in block 1 after the demand. 5 blocks later 0 of 1 demands are answered. The last answer is due in block 22. 8 blocks without it: 250 defaults
+  one list, window 30, put low by a reorg of 3: the others are paid in block 4 after the demand. 5 blocks later 0 of 1 demands are answered. The last answer is due in block 25. 4 blocks without it: 0 defaults
+  one list, window 30, put low by a reorg of 3: the others are paid in block 4 after the demand. 5 blocks later 0 of 1 demands are answered. The last answer is due in block 25. 5 blocks without it: 250 defaults
+  one list, window 144: the others are paid in block 1 after the demand. 5 blocks later 0 of 1 demands are answered. The last answer is due in block 136. 7 blocks without it: 0 defaults
+  one list, window 144: the others are paid in block 1 after the demand. 5 blocks later 0 of 1 demands are answered. The last answer is due in block 136. 8 blocks without it: 250 defaults
+  one list, window 144, put low by a reorg of 3: the others are paid in block 4 after the demand. 5 blocks later 0 of 1 demands are answered. The last answer is due in block 139. 4 blocks without it: 0 defaults
+  one list, window 144, put low by a reorg of 3: the others are paid in block 4 after the demand. 5 blocks later 0 of 1 demands are answered. The last answer is due in block 139. 5 blocks without it: 250 defaults
+  a demand each, window 144, put low by a reorg of 3: the others are paid in block 4 after the demand. 5 blocks later 249 of 250 demands are answered. The last answer is due in block 139. 5 blocks without it: 1 defaults

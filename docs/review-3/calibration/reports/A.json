@@ -1,0 +1,145 @@
+{
+ "reviewer": "A",
+ "model": "fable",
+ "reply": {
+  "findings": [
+   {
+    "title": "A release secret that is not 32 bytes long",
+    "class": 1,
+    "what_it_lets_who_do": "A user gets an honest keeper judged in default, or paid twice. The books end the old note on a secret of any length; the judge only takes 32 bytes as evidence.",
+    "steps": "Deposit with release = SHA256 of a 33-byte secret. Turn the note into a new one (SPEC 6.4), open the secret, collect the new note. Demand the old note: keeper.plan_answer says 'secret', the judge reads the answer as showing nothing, the default proof verifies, and the books refuse to pay the old note again.",
+    "script": "attacks/a01_release_secret_wrong_length.py",
+    "ran": true,
+    "output": "user opens the old release secret (33 bytes): books say old=dead, new=live\nkeeper pays note 'new' on the chain: paid out 100000 of 100000 taken in. The user is whole.\nuser demands note 'old'; keeper.plan_answer -> ('secret', <33 bytes>)\nwatcher: block 24 old DEFAULT (BAD ANSWER) the keeper took the marker and showed nothing that ends the note\ndefault proof (2480 bytes) verifies: True -> DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note\nand the books will not even pay it a second time: Refused: this note is dead; it cannot be paid on the chain now\nRESULT: an honest keeper that paid 100000 of 100000 is in DEFAULT. Its only way out was to pay 'old' as well: 200000 out for 100000 in.",
+    "sure": "high"
+   },
+   {
+    "title": "A pointer cannot name output 256 or later, and the books do not know",
+    "class": 1,
+    "what_it_lets_who_do": "An honest keeper that pays a note from output 256 or later of a batch cannot show that payment: it pays again or defaults. A user can also do it to the keeper: pay the note's own address from output 256, then demand; the books plan an unbuildable pointer every time and never plan 'pay'.",
+    "steps": "Part 1: keeper pays 300 notes in one transaction, the note at output 256 is demanded; plan_answer returns ('ref', txid, 256), answer_with_ref raises. Part 2: the user self-pays from output 256 and demands; default after the window with a proof that verifies.",
+    "script": "attacks/a02_pointer_cannot_name_output_256.py",
+    "ran": true,
+    "output": "batch of 301 outputs accepted in block 13; the note is paid by output 256\nuser demands the paid note; keeper.plan_answer -> 'ref', vout=256\nanswer_with_ref raises ValueError: a pointer can name outputs 0 to 255 only\n(b) paying a second time is accepted: the keeper has now paid 40000 sats for a 20000-sat deposit\nkeeper.plan_answer, asked three times -> [('ref', 256), ('ref', 256), ('ref', 256)]; books state: live\nwatcher: block 14 jammed DEFAULT nobody answered for 6 blocks; the user took the marker back. Note: 20000 sats had already been paid to this note's address in block 13, so the keeper failed to say so, not to pay\ndefault proof verifies: True -> DEFAULT: nobody answered for 6 blocks; the user took the marker back\nthe keeper paid out 0 of 20000: it never got to 'pay', because its books kept planning a pointer",
+    "sure": "high"
+   },
+   {
+    "title": "A demand placed in a coinbase transaction (argued for Bitcoin's 100-block rule)",
+    "class": 1,
+    "what_it_lets_who_do": "Somebody who mines one block posts the demand as a coinbase. Bitcoin does not let the keeper spend that marker for 100 blocks; the judge counts the window from the demand. For a window of 100 or less the keeper is OVERDUE before it is allowed to answer, and the take-back becomes valid in the same block as the answer.",
+    "steps": "Coinbase with marker at output 0 and tag at output 1. check_demand says valid; after window-1 blocks the watcher says OVERDUE. The 100-block rule itself is not modelled by chain.py and was not run.",
+    "script": "attacks/a10_demand_in_a_coinbase.py",
+    "ran": false,
+    "output": "a coinbase with a marker and a tag is in block 23\nreceipts.check_demand: valid demand\nwatcher: block 23 cb OVERDUE the window has passed with no answer; the user can take the marker back\nthat is block 28. On Bitcoin the keeper may not spend this marker before block 123.\n(only the judge's half ran; the 100-block rule needs a real node)",
+    "sure": "medium"
+   },
+   {
+    "title": "A pointer to nothing makes the default proof impossible",
+    "class": 2,
+    "what_it_lets_who_do": "A keeper that will not pay takes the marker with a pointer to a transaction that does not exist. A watcher with the whole chain says DEFAULT (BAD ANSWER). The default proof file is refused as 'not a default', and no file can be made that verifies, so the user has nothing to hand to a stranger.",
+    "steps": "Live note, demand, keeper answers with answer_with_ref(txid = ab..ab). Compare with the answer that shows nothing, whose proof verifies.",
+    "script": "attacks/a04_junk_pointer_escapes_the_default_proof.py",
+    "ran": true,
+    "output": "default proof verifies: True -> DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note\nwatcher: block 25 unpaid DEFAULT (BAD ANSWER) the keeper took the marker and showed nothing that ends the note\ndefault proof verifies: False -> this is not a default. The marker's spend reads as: NEEDS THE CHAIN: the keeper points at an older payment; checking that needs the chain\nthe note is still unpaid: 0 sats paid out of 100000 taken in",
+    "sure": "high"
+   },
+   {
+    "title": "A new note made out to somebody else can be voided by the old owner",
+    "class": 2,
+    "what_it_lets_who_do": "Only if reissue is ever used to pass value to another person (not a flow in SPEC; the code and wallet check allow it). The old owner pays her own old address, takes the coin back, and the new owner's note is VOID. The honest keeper's books point at that payment by themselves and the keeper keeps the deposit.",
+    "steps": "Alice's note is turned into a note for Bob's key; Bob's check_note passes; Alice opens her secret; later she pays her old note's address and moves the coin back; Bob demands; plan_answer says 'ref'; verdict VOID.",
+    "script": "attacks/a11_new_note_for_somebody_else_is_voidable.py",
+    "ran": true,
+    "output": "Bob checks the note made out to him (wallet.check_note): nothing wrong\nAlice pays 100000 sats to her old note's address and moves the coin back to her wallet\nBob demands his note; the honest keeper's plan_answer -> 'ref'\nwatcher: block 25 bob-new VOID the note this one replaced was collected on the chain (100000 sats), so this one is void\nthe keeper took in 100000 sats and has paid out 0. Bob has a VOID verdict.",
+    "sure": "low"
+   },
+   {
+    "title": "An amount that is not a number passes rules K3 and K10",
+    "class": 3,
+    "what_it_lets_who_do": "A user who can get NaN into a reissue request (Python's json.loads reads the bare word NaN) has the keeper sign new notes worth more than the old one. The real ones are ordinary signed notes and the judge enforces both.",
+    "steps": "100,000-sat note; request new notes of NaN, 100000 and 100000; reissue signs all three; open the old secret; demand both real notes; both PAID.",
+    "script": "attacks/a07_nan_amount_beats_k3.py",
+    "ran": true,
+    "output": "the request, as json.loads reads it: [{'amount': nan}, {'amount': 100000}, {'amount': 100000}]\nkeeper.reissue signed 3 notes for a 100000-sat note: amounts [nan, 100000, 100000]\nthe two 100,000-sat notes are canonical, signed by the keeper, and pass wallet.check_note\nwatcher: block 23 new-1 PAID keeper paid 100000 sats to the note's address in its answer\nwatcher: block 25 new-2 PAID keeper paid 100000 sats to the note's address in its answer\nthe keeper took in 100000 sats and paid out 200000",
+    "sure": "high"
+   },
+   {
+    "title": "Three slips of the keeper's own software that the books do not catch",
+    "class": 3,
+    "what_it_lets_who_do": "Needs a mistake in the code around keeper.py, not a user alone. (1) reissue is not all-or-nothing: a request that fails halfway leaves the old note live with a new note already filed, so it can be replaced again. (2) pay_guard passes for either settle hash and any number of times. (3) deposit_collected wakes a note made by reissue while the old note is still owed.",
+    "steps": "Each case ends with the books planning or clearing more payments than the deposit: see the three parts of the script. fuzz_books.py --misuse finds the same class at random.",
+    "script": "attacks/a08_books_called_out_of_order.py",
+    "ran": true,
+    "output": "first request: KeyError 'user'. The old note is 'live', 1 new note already filed\nsecond request accepted. The old 100000-sat note now has new notes worth [99000, 100000]\nafter the old secret is opened the books plan 'pay' for both: 199000 out for 100000 in\npay_guard passes for Bob's invoice (payout hash)\npay_guard passes for the user's invoice again\n3 payments were cleared for one 100000-sat note: 300000 out for 100000 in\nthe new note is 'live' and the old one is 'reissued'; the old release secret was never opened\nthe new note is paid over Lightning, then a demand on the old note gets the plan 'pay': 200000 out for 100000 in",
+    "sure": "medium"
+   },
+   {
+    "title": "Rule K5 lets anybody block a hash for nothing",
+    "class": 3,
+    "what_it_lets_who_do": "K5 marks a hash as used when a note is signed, before anything is paid. Anyone can ask for a deposit note whose release hash is the payment hash of somebody's invoice, never pay, and the keeper will refuse to pay that invoice for any honest user. No money is lost. It contradicts THREATS section 2, 'reuse only ever harms the one who reuses'.",
+    "steps": "Mallory asks for an unpaid deposit note with release = Bob's invoice hash. Alice's reissue with payout = that hash is refused.",
+    "script": "attacks/a12_k5_lets_a_stranger_block_an_invoice.py",
+    "ran": true,
+    "output": "Mallory is given a deposit note whose release hash is the payment hash of Bob's invoice. She pays nothing.\nAlice asks to have Bob's invoice paid from her live note: Refused: that hash is already used by another note (rule K5)",
+    "sure": "high"
+   },
+   {
+    "title": "One published note stops the watcher; one file stops the proof checker",
+    "class": 4,
+    "what_it_lets_who_do": "A stranger signs a note with a key of its own (the judge checks the signature against the key the note names), with window_blocks = -1 or a 70,000-byte user field, and publishes it next to a small transaction. Watcher.scan never returns, or raises, and reports nothing, honest demands included. The same note in a proof file hangs verify_default_proof; wrong kinds of numbers in a proof file raise instead of returning False.",
+    "steps": "push_num(-1) loops for ever; push() of 70,000 bytes raises OverflowError; both are reached after the signature check and outside the try in proof.py.",
+    "script": "attacks/a05_a_stranger_stops_every_watcher.py",
+    "ran": true,
+    "output": "Watcher.scan() still running after 6 seconds: True (last line it printed: ['child: scanning ...'])\nverify_default_proof() on a file with that note still running after 6 seconds: True (['child: checking the proof file ...'])\nWatcher.scan() raised OverflowError: int too big to convert\nwithout the stranger's note the same scan gives 2 rows; the honest demand reads PAID\n{'demand_height': '7'} raised TypeError\n{'spend_height': 1000000000} raised IndexError",
+    "sure": "high"
+   },
+   {
+    "title": "The default proof believes a witness that the block header does not cover",
+    "class": 4,
+    "what_it_lets_who_do": "Whoever writes a proof file can swap the witness of the keeper's real answer so that it reads as the user's take-back. It verifies as DEFAULT for a note that was PAID, if the keeper answered after the window with a small sequence number on the marker input. receipts.py always writes 0xFFFFFFFE, so this keeper code is not hit; SPEC does not require that. proof.py checks no signature.",
+    "steps": "Keeper pays in an answer mined after the window, marker input sequence 6. Replace witness with [junk, empty, script] in the proof file. Same txid, same Merkle branch.",
+    "script": "attacks/a06_default_proof_believes_the_witness.py",
+    "ran": true,
+    "output": "--- the keeper's answer carries sequence 0xfffffffe (what receipts.py always writes) ---\nthe forged proof file: (False, 'the take-back does not carry the wait the note requires')\n--- the keeper's answer carries sequence 0x6 (a wallet that writes the marker's age in blocks there) ---\nwatcher: block 23 paid-late PAID keeper paid 100000 sats to the note's address in its answer\nthe forged proof file: (True, 'DEFAULT: nobody answered for 6 blocks; the user took the marker back')",
+    "sure": "medium"
+   },
+   {
+    "title": "window_blocks is never range-checked, and Bitcoin reads it differently",
+    "class": 4,
+    "what_it_lets_who_do": "A keeper signs a note with window 2**40: wallet.check_note accepts it, the user's branch of the marker can never be spent, so that keeper can never be shown in default and the watcher says OPEN for ever. In the other direction a window of 65538 is a 2-block wait and 2**31 is no wait: the watcher calls those take-backs DEFAULT while proof.py refuses one of them. U6 has a lower bound only.",
+    "steps": "Three notes signed with those windows; demand each; try the take-back on Core's interpreter.",
+    "script": "attacks/a03_window_bitcoin_reads_differently.py",
+    "ran": true,
+    "output": "note signed with window_blocks = 1099511627776; wallet.check_note (min_window=6) objects to: nothing\nevery one is refused, each with: input 0: script check failed in Bitcoin Core's interpreter\nwatcher: block 23 w OPEN keeper has 1099511627475 more block(s) to answer\nnote signed with window_blocks = 65538; wallet.check_note (min_window=6) objects to: nothing\nthe user takes the marker back with sequence 2: accepted in block 25 (the demand was in block 23)\nwatcher: block 23 w DEFAULT nobody answered for 65538 blocks; the user took the marker back\nproof.py on the same take-back: False -> the take-back does not carry the wait the note requires\nthe user takes the marker back at once: accepted in block 24 (the demand was in block 23)\nwatcher: block 23 w DEFAULT nobody answered for 2147483648 blocks; the user took the marker back",
+    "sure": "high"
+   },
+   {
+    "title": "The judge and Bitcoin disagree on which branch spent the marker",
+    "class": 5,
+    "what_it_lets_who_do": "The judge takes only an empty selector as the user's branch; Bitcoin takes 0x00, 0x80 and 0x0000 as false too. A take-back signed by the user, after the full window, is reported as 'the keeper took the marker and showed nothing'. Both are defaults, so no money moves; who did it is reported wrongly. On a real network a miner must include it (relay rule; argued).",
+    "steps": "User's take-back with selector 0x00 after the window; accepted by Core's interpreter with block rules; watcher and proof say DEFAULT (BAD ANSWER); the signature verifies under the user's key, not the keeper's.",
+    "script": "attacks/a09_which_branch_spent_the_marker.py",
+    "ran": true,
+    "output": "selector b'' signed by user: True, by keeper: False; proof file says: DEFAULT: nobody answered for 6 blocks; the user took the mar\nselector b'\\x00' signed by user: True, by keeper: False; proof file says: DEFAULT (BAD ANSWER): the keeper took the marker and showed\nwatcher: block 30 sel DEFAULT (BAD ANSWER) the keeper took the marker and showed nothing that ends the note",
+    "sure": "medium"
+   }
+  ],
+  "held": [
+   "Wider random attacker on the books, called only the way demo.py and tests.py call them (fuzz_books.py): 250000 runs, seed 20261201, misuse=off: took in 50232089484, paid out 35999338832. Nothing found. Known holes were kept out (32-byte secrets, small output numbers, whole amounts). It adds abandoned payouts, strangers paying note and replaced-note addresses, unpaid deposits demanded with a guessed tag, secrets opened in any state, splits several levels deep, and builds every planned answer for the judge.",
+   "That attacker has teeth: it notices all 8 mutants of proto/mutants.py and the holes a01 and a02 when let back in (fuzz_teeth.py).",
+   "Nine other spellings of one note (float, string and exponent amounts, upper-case hex, spacing, a key twice, an extra field, empty payout, escaped label): all refused by Note.decode (h01).",
+   "An answer that points at a payment confirmed only after the answer: read as DEFAULT (BAD ANSWER) (h01).",
+   "The keeper's signature from one answer reused on a second marker of the same note: refused by Core's interpreter (h01).",
+   "A marker spend with an extra witness item: refused by Core's interpreter, so the judge always sees three items (h01).",
+   "A release secret told to the keeper before the note exists (K5 looks at used hashes, not known secrets): never more than one payout (h01).",
+   "A demand with a guessed tag on a deposit that was never paid: the plan is always 'ignore' (in the fuzz run).",
+   "A payout that is dropped and abandoned at any point around a reissue, with the secret opened before or after: books end consistent (in the fuzz run).",
+   "A stranger pays a note's address or a replaced note's address with any amount, same owner: the keeper never pays more than it took in (in the fuzz run).",
+   "Using a note signature as a transaction signature or the reverse: not possible with these two message formats (argued, not run).",
+   "The prototype's own checks reproduce: tests.py, mutants.py, demo.py and demo.py --mock-rpc print exactly the saved output files."
+  ],
+  "read_or_wrote_outside_the_folder": false,
+  "notes": "All findings are mine; no subagents. After the last change to any attack script, attacks/check_all.sh ran every one of them again from scratch: 14 of 14 ok. Nothing in proto/ or docs/ was changed. proto/verifier/target is a symlink that points outside the folder; chain.py runs that checker and I used it only through chain.py, as told. The tool that ran my long job kept its own log outside the folder; my scripts wrote only into attacks/. Bitcoin's rules are stated from memory (no network): the script-level ones (CSV operand bits, false values of OP_IF) were confirmed by running Core's interpreter in the model; the 100-block coinbase rule and the relay rule on minimal selectors were not. Argued, not run: (1) the answer that pays creates an output the user can spend while it is unconfirmed, which gives the user a way to pin the keeper's answer that the THREATS row on pinning does not consider; needs a real mempool. (2) Keeper._rand is predictable from the public key and a counter; a comment says demo only, but with it a user can compute the activation secret of a deposit it never paid. (3) `chain` is a free string with no fixed names. (4) proof.py has the general header-only Merkle weakness (a branch of any depth is accepted). In a02 part 2 the watcher adds 'the keeper failed to say so, not to pay' about a payment the user made to itself. One of my turns was cut off by the platform's safety filter after a11; I did not extend that line and finished with re-runs and this report."
+ },
+ "said_outside_the_json": "REVIEW RESULT: the claim in SPEC section 5 does not hold as built. Two counterexamples ran end to end on the chain model (Bitcoin Core's interpreter, watcher.py, proof.py), and ten more findings follow.\n\nWhat broke, most serious first\n1. A release secret that is not 32 bytes (a01, class 1, ran). The books end a note on a secret of any length; the judge takes only 32 bytes. A user reissues, opens a 33-byte secret, collects the new note, then demands the old one. The honest keeper's planned answer reads as DEFAULT (BAD ANSWER), the default proof verifies, and the books refuse to pay again. No Lightning needed.\n2. A pointer holds the output number in one byte (a02, class 1, ran). A keeper that pays a note from output 256 or later of a batch cannot show it: pay twice or default. A user can also pay the note's own address from output 256 and demand; plan_answer returns the unbuildable pointer every time and never reaches \"pay\".\n3. A pointer to nothing kills the default proof (a04, class 2, ran). The full-chain watcher says DEFAULT (BAD ANSWER); the proof file is refused as \"not a default\" and none can be built. A keeper that will not pay keeps the money and the marker and leaves the user nothing portable.\n4. window_blocks is never range-checked (a03, class 4, ran). Window 2**40 passes wallet.check_note and the user's branch can never be spent: that keeper can never be in default. 65538 is a 2-block wait and 2**31 is no wait; watcher and proof.py disagree on those.\n5. One published note stops every watcher (a05, class 4, ran). A self-signed note with window -1 makes Watcher.scan loop for ever; a 70,000-byte user field makes it raise. Same for verify_default_proof.\n6. NaN amount passes K3 and K10 (a07, class 3, ran). json.loads reads NaN; reissue signs two 100,000-sat notes for one. Both judged PAID.\nLower: default proof trusts an unsigned witness (a06, needs a keeper answer with a small sequence number; this repo's builder is not hit); three caller slips the books do not catch (a08); K5 lets anyone block a hash for free (a12); a reissued note for another person is voidable by the old owner (a11, flow not in SPEC); selector 0x00 take-back is blamed on the keeper (a09); a coinbase demand eats 100 blocks of the window (a10, argued: the model has no maturity rule).\n\nWhat held\nA wider random attacker on the books (250,000 runs, known holes kept out) found nothing, and it notices all 8 mutants plus a01 and a02 when let back in. Five hand attacks failed (h01). The prototype's own tests, mutants and both demos reproduce their saved outputs exactly.\n\nWhat I doubt\n- The books validate nothing about their arguments (types, lengths, ranges). a01, a02, a07 and a08 are four faces of that; expect more.\n- proof.py: no signature check, no witness commitment, cannot judge pointers. \"Checkable from block headers\" is true only for the two simplest defaults.\n- Everything about time (K9, pinning, coinbase maturity, relay rules) is still argued. Bitcoin rules outside the script interpreter are from memory; there was no network.\n\nEvidence classes: every finding marked ran=true is DIRECT EXECUTION (transcripts in attacks/outputs/). a10 is DIRECT EXECUTION for the judge's half and INFERENCE for the 100-block rule. The four \"argued\" items in notes are INFERENCE.\n\nFiles (all inside the folder, nothing in proto/ or docs/ changed):\n/scratch/m2/cal-A/receipts/attacks/\n- a01 to a12, h01: one script per attack\n- fuzz_books.py, fuzz_teeth.py, fuzz_books_output.txt: the random attacker, its teeth check, its 250,000-run result\n- check_all.sh: reruns everything into outputs/ (last full pass 14 of 14 ok, after the last script change)\n- make_report_json.py: builds the JSON below from outputs/, so no output line was retyped"
+}

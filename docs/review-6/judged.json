@@ -1,0 +1,148 @@
+{
+ "judged_by": "the agent that built and fixed the code under review, after running each reader's own script on the files that reader was given, and again on the code as fixed",
+ "words": {
+  "new": "a fault no earlier pass had found, as the reader says",
+  "known": "a fault docs/THREATS.md already had, in substance, when the reader was given it",
+  "held": "something the reader could not run and feared, and that does not happen on the real thing"
+ },
+ "readers": {
+  "A": [
+   {
+    "title": "Rule D12 misses a demand on a note the books still hold asleep",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: it prints what the reader saved, byte for byte. With the old secret told first the request is refused; opened for the first time in the demand, the request is granted and the demand ends in DEFAULT on a keeper that had read it. Reader B found the same, apart.",
+    "done": "Hole 45, rule D12: the books learn a demand's secret when the demand is read. Test: a_demand_that_wakes_its_note_counts_from_the_block_it_is_in (failed first). The random attacker has requests between a block and the look at it now, and notices by itself when the fix is taken out, with three of four seeds in 700 runs. On the code as fixed the reader's script ends with PAID EARLIER in both cases.",
+    "hole": 45
+   },
+   {
+    "title": "A held Lightning payment on a long-window note starves a demand on a short-window note",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed, byte for byte: DEFAULT on a demand for 50,000 on a keeper that held 100,000 throughout. The documents had the cost of a held payment for requests, and said that a demand gets through. That is so with one window for all notes, and the software allows several (hole 30). Reader B found the same, apart.",
+    "done": "Hole 46. I first narrowed the rule, then wrote it again: what demands need is gone through in the order in which their windows end, and a note nobody has demanded holds no demand back. Test: a_payment_under_way_does_not_hold_back_a_demand_that_is_due_first (failed first). The random attacker checks the new promise itself, and the keeper in it changes its window.",
+    "hole": 46
+   },
+   {
+    "title": "A backlog of small-marker demands on one ended note keeps an honest answer out past its window",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: the honest note was paid in the next block, its answer waited behind 600 others at 32 to a block, DEFAULT. SPEC 12.14 named what such demands cost the keeper, and not that they cost it time. All three readers found it, apart.",
+    "done": "Hole 44, rule D9: the small coins for all demands at hand are cut by one transaction when the demands are read. Test: many_demands_with_small_markers_do_not_hold_up_an_honest_one (failed first). On the code as fixed the reader's script ends with PAID EARLIER.",
+    "hole": 44
+   },
+   {
+    "title": "One look costs the square of the waiting small-marker demands",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: 250 demands, 55,028 markers gone over in one look; 2,000 demands, 3,936,528. Hole 41 had been closed for markers that carry their own answer only, and its test used no others. Reader B found the same, apart.",
+    "done": "Closed with hole 44: what the demands need is worked out once for a look. Test: a_look_costs_no_more_than_its_demands_when_their_markers_are_small. On the code as fixed eight times the demands cost eight times the work, and the reader's script says so.",
+    "hole": 44
+   },
+   {
+    "title": "A stranger makes every refused request cost (secrets told) x (notes signed)",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: one refused request learned 8,001 secrets again and took seconds, where it had taken none. Reader B found the same, apart.",
+    "done": "Hole 47. The books know which notes name a hash, and look again at one note's own secrets only. Test: what_one_request_costs_does_not_grow_with_what_strangers_left (failed first). What strangers leave still stays in the books: SPEC 12.16 says so. On the code as fixed the refusal takes less than a ten-thousandth of a second with everything told.",
+    "hole": 47
+   },
+   {
+    "title": "On LND, an AMP invoice carrying the note's release hash may be paid without the keeper learning any secret",
+    "is": "held",
+    "why": "The reader had no LND and said so. Run by me on the three LND 0.21.8-beta nodes: the keeper's node refuses the invoice's text with the words 'the AMP flag (--amp or SendPaymentRequest.Amp) must be set to pay an AMP invoice', and the software never sets it. Nothing is sent, and the note is owed as before.",
+    "done": "A test on LND, for the next version: an_invoice_that_pays_by_other_hashes_is_not_paid (ln_tests.py)."
+   }
+  ],
+  "B": [
+   {
+    "title": "The keeper's node takes a payment and misses the next question",
+    "is": "new",
+    "why": "Run by me with the reader's four scripts and the harness behind them (faults.py) on the tree as reviewed: 100,000 sats paid for a note of 50,000, a second note of 80,000 paid twice as well, and with a reorg of two blocks neither payment back in and the keeper's coin stuck. The worst finding of the pass. Nobody has to attack.",
+    "done": "Hole 48, rule D8: a transaction counts as sent from before it is handed over, and only a plain no takes that back. The reader's way of testing is a test of the project: nothing_is_paid_twice_whichever_question_gets_no_reply (failed first), with a hand-over that is cancelled as well. On the code as fixed the reader's harness tries every failure in its six scenes and none goes wrong.",
+    "hole": 48
+   },
+   {
+    "title": "Rule D12 reckons nothing for a demand on a note that is still asleep in the books",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed. The same as reader A's first finding, found apart, with one way in more: a deposit that was paid since the last look.",
+    "done": "Hole 45, as for reader A.",
+    "hole": 45
+   },
+   {
+    "title": "Requests take the row of 64 at every block, and an honest user's demand is never paid, on a rich keeper",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: 64 requests between each block and the look at it, and a demand on a keeper with seven whole coins ready ended in DEFAULT at windows of 13, 20 and 40. The documents had the row and said that what does not fit waits a block. That every block can be like the last was not seen.",
+    "done": "Hole 49, rule D7: so many requests between two looks that three blocks of them fit into one, 16 by default. Test: requests_do_not_take_the_row_that_a_demand_needs (failed first), with the reader's second scene, the reorg that takes the row out. The reader's scripts stop at the 17th request now. With the refusals caught, the demand is paid in the next block.",
+    "hole": 49
+   },
+   {
+    "title": "After its Lightning node's millionth payment the software calls every payment under way failed, and pays the note again",
+    "is": "new",
+    "why": "Run by me with the reader's script, against its stub of LND's lists, on the tree as reviewed: with 1,000,000 payments before it, a note of 50,000 was paid over Lightning and on the chain. That LND gives the oldest rows of a list first is what its interface file says (lightning.proto at v0.21.8-beta, read by me on 2 December 2026), and it did so on the nodes with pages of two.",
+    "done": "Hole 52, rule D4: the list is read from the place where it stood before the payment was sent, or the invoice made, and to its end. Tests: in ln_tests.py --plumbing with paged replies, and lists_are_read_to_their_end on LND. The reader's script, with its stub taught to give pages, pays once.",
+    "hole": 52
+   },
+   {
+    "title": "The keeper's LND node pays up to 100 sats of routing fee on top of every note, to a hop the user owns",
+    "is": "new",
+    "why": "Run by me with the reader's script, against its stub, on the tree as reviewed: 300,000 in and 330,000 out, and the books' check finds nothing. On the LND nodes, a payment through one hop with a fee allowed paid that hop.",
+    "done": "Hole 53, rule D3: nothing is paid on top, and LND takes a limit of 0 for 'only zero-fee routes'. Tests: in --plumbing, and a_hop_that_charges_is_not_paid on LND. Who should pay for a route is an open question now (SPEC 12.22).",
+    "hole": 53
+   },
+   {
+    "title": "A payment held over Lightning on an older note with a longer window starves a demand on a newer note",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed. The same as reader A's second finding, found apart, with the older note as the long one.",
+    "done": "Hole 46, as for reader A.",
+    "hole": 46
+   },
+   {
+    "title": "Demands on older notes with a longer window are not read again",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed, both ways in: the software started again while such a demand waited, and a reorg after which the node refused the answer once. Reader A saw it while reading and did not run it.",
+    "done": "Hole 50, rule D7: as many blocks are read again as the longest window of any note. Test: a_demand_on_an_older_note_with_a_longer_window_is_read_again, both ways in (failed first).",
+    "hole": 50
+   },
+   {
+    "title": "A crowd of demands with small markers keeps an honest user's answer out past its window",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed. The same as reader A's third finding and reader C's, found apart.",
+    "done": "Hole 44, as for reader A.",
+    "hole": 44
+   },
+   {
+    "title": "Secrets that anybody may show make every refused payment slower, for good",
+    "is": "new",
+    "why": "Run by me with the reader's scripts on the tree as reviewed: with 16,000 secrets and 4,000 notes one refused request took 14 seconds. The same as reader A's fifth finding, found apart, with a second case: a request for many new notes that is refused in its last check.",
+    "done": "Hole 47, as for reader A. The second case takes a hundredth of a second now.",
+    "hole": 47
+   },
+   {
+    "title": "Hole 41 is closed only for markers that carry their own answer",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: 800 demands with small markers, 1,296,004 questions to the chain in one look. The same as reader A's fourth finding, found apart.",
+    "done": "Closed with hole 44, as for reader A. The reader's script counts 8 questions for each demand now, for 200 demands as for 800.",
+    "hole": 44
+   },
+   {
+    "title": "The adapter in front of a node keeps a block of a dead fork for good if the chain is reorged while it reads",
+    "is": "new",
+    "why": "Run by me with the reader's script, against its stand-in for the node, on the tree as reviewed: the watcher on the adapter said PAID EARLIER where the chain said DEFAULT (BAD ANSWER), and went on saying it.",
+    "done": "Hole 51: a block has to name the one before it, or the reading starts again. Test: a_reorg_while_the_chain_is_read_leaves_nothing_of_the_old_fork, with the change of forks after each block in turn (failed first). On the code as fixed the reader's script fails.",
+    "hole": 51
+   },
+   {
+    "title": "A wallet made again from its seed is blind to its own hashes",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed: the check of the trapped note said that nothing was wrong, and the judge read SETTLED for a note nobody had paid.",
+    "done": "Hole 54, rule U4: the list is made from the seed and not from memory. Test: a_wallet_made_again_from_its_seed_knows_its_own_hashes (failed first).",
+    "hole": 54
+   }
+  ],
+  "C": [
+   {
+    "title": "Small-marker demand flood fills the 64-transaction row and starves an honest answer into a default",
+    "is": "new",
+    "why": "Run by me with the reader's script on the tree as reviewed, at 450, 500 and 700 demands: in time, DEFAULT, DEFAULT, and with a smallest marker of 1,000 sats in time. The same as reader A's third finding and reader B's eighth, found apart.",
+    "done": "Hole 44, as for reader A. On the code as fixed the reader's script ends with PAID EARLIER at 700.",
+    "hole": 44
+   }
+  ]
+ }
+}

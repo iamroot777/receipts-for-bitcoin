@@ -1,0 +1,201 @@
+RECEIPTS FOR BITCOIN: what only a real node can show
+node /Satoshi:32.1.0/ on regtest, relay fee floor 0.1 sat per vbyte
+
+1. The window, to the block
+---------------------------
+  [no] take the marker back in the block after the demand
+         rejected: node: non-BIP68-final
+  [no] the same, one block before the window ends
+         rejected: node: non-BIP68-final
+  [ok] the same, for the first block after the window
+       The take-back confirmed 6 blocks after the demand and could not enter the mempool sooner.
+       The default proof checks against the node's own block headers.
+
+2. The keeper raises the fee on its answer
+------------------------------------------
+  [ok] keeper answers with a payment, fee 260 sats (about 1 sat per vbyte)
+  [ok] fees rise; keeper replaces its answer with one that pays 5,060 sats
+
+3. Pinning: a user hangs a big cheap transaction on the keeper's payment
+------------------------------------------------------------------------
+       First with the note's address as it was at the start of this session: the user can spend at once.
+  [ok] keeper answers with a payment, fee 260 sats
+  [ok] user spends the unconfirmed payment into 2,200 outputs: 94,758 vbytes, fee 96,000 sats
+  [ok] user spends 86 of those outputs again: 5,933 vbytes more, which leaves 56 of the 101,000 vbytes a node keeps connected
+  [no] fees rise; keeper tries to replace its answer with one that pays 5,060 sats
+         rejected: node: insufficient fee, rejecting replacement 674620788c6ca1859971ecd38d8e2005dd37cc753b715120678f037a44f5a01c, less fees than conflicting txs; 0.0000506 < 0.0010276
+  [no] keeper tries to pay for its answer through a child of its own change instead
+         rejected: node: too-large-cluster
+  [no] keeper offers 102,759 sats, one sat less than all it would throw out
+         rejected: node: insufficient fee, rejecting replacement 3cf0ff9d6a9b022d15ac3ffa28cead026e1477ecab29964593750a344db3251d, less fees than conflicting txs; 0.00102759 < 0.0010276
+  [ok] keeper pays 103,760 sats: only now is its answer replaced
+       The user's transactions were thrown out with the old answer, so the pin cost the user nothing.
+       The keeper could not raise its fee for less than 102,760 sats, where 5,060 would have done,
+       on a note of 100,000 sats. A keeper that would not pay that had no answer in time.
+
+       Now with the note's address as it is: the user must wait for one confirmation.
+  [ok] keeper answers with a payment, fee 260 sats
+  [no] user tries the same, claiming no wait
+         rejected: node: mempool-script-verify-flag-failed (Locktime requirement not satisfied)
+  [no] user tries a wait of zero blocks
+         rejected: node: mempool-script-verify-flag-failed (Locktime requirement not satisfied)
+  [no] user states the one-block wait, on a coin that has no confirmation
+         rejected: node: non-BIP68-final
+  [ok] fees rise; keeper replaces its answer with one that pays 5,060 sats
+  [ok] one block later the user moves its payment as usual
+
+4. The first block after the window is an auction
+-------------------------------------------------
+  [ok] the keeper's answer arrives only now, paying 260 sats
+  [no] user's take-back paying 200 sats, less than the answer already waiting
+         rejected: node: insufficient fee, rejecting replacement 6fb6717906826a90c61c58b259bca8655a059aa7a056e73fb6a0786cc9c1cf5b, less fees than conflicting txs; 0.000002 < 0.0000026
+  [ok] user's take-back paying 600 sats: it replaces the keeper's answer in the mempool
+  [ok] keeper's answer paying 2,000 sats: it replaces the take-back
+       Before the window ends only the keeper can spend the marker. After it, the marker goes to
+       whoever pays the miner more, and each side must outbid what the other has waiting.
+
+5. Demands and answers still in the mempool (rule K9)
+-----------------------------------------------------
+  [ok] first demand, not yet confirmed
+  [ok] keeper answers at once, spending the marker of a demand that has no confirmation
+  [ok] second demand on the same note, before the payment has confirmed
+  [--] keeper's books say wait: my on-chain payout of this note is not buried yet
+  [ok] all three confirm in one block; keeper answers the second demand by pointing at the payment
+
+6. A reorg under a verdict
+--------------------------
+  [ok] keeper pays the note the ordinary way
+  [ok] the user demands anyway; keeper points at the payment
+       Watcher: PAID EARLIER. Now the block that holds the payment is reorganised away.
+  [ok] the keeper spends the paying coin back to itself, replacing the payment
+       Watcher on the new chain: DEFAULT (BAD ANSWER). The answer survived; the payment it points at did not.
+  [ok] another note: the keeper is silent, the user takes the marker back
+       Watcher: DEFAULT, and the proof file checks. Now that last block is reorganised away.
+  [ok] the keeper answers after all, outbidding the take-back
+       Watcher on the new chain: PAID. The old proof file now fails: the spend is not in block 312.
+
+7. What nodes refuse to pass on, and what the model refuses
+-----------------------------------------------------------
+       Each line is tried on the node and on the chain model (chain.py).
+  [no] a transaction that pays no fee
+         rejected: node: min relay fee not met, 0 < 13
+         the model refuses it from the keeper's software, and takes it from a miner, as Bitcoin does
+  [no] a demand whose marker holds 200 sats
+         rejected: node: dust, tx with dust output must be 0-fee
+         the model takes it: whoever makes a demand there is in league with a miner
+  [no] an answer that leaves the keeper a coin of 329 sats
+         rejected: node: dust, tx with dust output must be 0-fee
+  [ok] an answer that leaves the keeper a coin of 330 sats
+         the node passes on a coin of 330 sats to the keeper's kind of script, and not one of 329
+  [no] a take-back whose 'no' is a zero byte and not an empty item
+         rejected: node: mempool-script-verify-flag-failed (OP_IF/NOTIF argument must be minimal)
+         a block may still hold it: the node took a block with it, and the watcher reads DEFAULT
+         the model accepts it too: it applies the rules for blocks, not the rules for relay
+  [ok] a transaction with a lock time, as wallets set against fee sniping
+         the model takes it as well, and no transaction before the block that its lock time allows
+  [ok] one transaction that answers two demands, with two data outputs
+         this node passes on more than one data output; nodes older than version 30 did not
+
+8. A window Bitcoin cannot enforce
+----------------------------------
+  [no] a note that says 65,542 blocks: take the marker back at once
+         rejected: node: non-BIP68-final
+  [ok] the same after 6 blocks: Bitcoin read only the low 16 bits of the wait
+  [ok] a note whose window has the 'off' bit set: the marker comes back in the very next block
+       So a window outside 1 to 65,535 is refused: by the keeper (K11), the wallet (U1) and the watcher.
+
+9. A demand in a miner's own coinbase transaction
+-------------------------------------------------
+  [ok] a miner mines a block whose coinbase holds a marker and a tag for a live note
+  [--] the keeper's books now say ignore. What follows is a keeper that tries all the same,
+       to show what the node says to it.
+  [no] the keeper answers at once, by paying
+         rejected: node: bad-txns-premature-spend-of-coinbase, tried to spend coinbase at depth 1
+  [no] the keeper tries again when the window of 6 blocks is over
+         rejected: node: bad-txns-premature-spend-of-coinbase, tried to spend coinbase at depth 6
+       By the rules as they were, the watcher called this OVERDUE: the keeper silent for the whole window.
+       It was never able to speak. Nobody can spend a coinbase output for 100 blocks.
+  [no] one block before the 100 are up: the keeper's answer
+         rejected: node: bad-txns-premature-spend-of-coinbase, tried to spend coinbase at depth 99
+  [no] and the user's take-back
+         rejected: node: bad-txns-premature-spend-of-coinbase, tried to spend coinbase at depth 99
+  [ok] 100 blocks after the coinbase the keeper's answer is accepted at last
+  [ok] and so is the user's take-back, for the same block: it pays 900 sats and outbids the answer
+       By the rules as they were: DEFAULT, with a proof file that checked. The keeper never had a block
+       of its own. Now a coinbase is not a demand: no verdict, no proof, and the keeper may ignore it.
+
+10. A row of the keeper's own transactions, and one block
+---------------------------------------------------------
+       The keeper's software pays with the change of its last payment, and cuts a small coin for an answer
+       whose marker is small. The chain model once took a block for each. What does a node do?
+  [ok] a payment of the keeper's
+  [ok] another, which spends the change of the one before
+  [ok] another, which spends the change of the one before
+  [ok] a small coin of 430 sats, cut off the last change
+  [ok] an answer to a demand with a marker of 500 sats, which spends that small coin
+       One block took all five. Watcher: SETTLED. Now that block is reorganised away.
+  [ok] the node put all five back in its mempool, and the next block took them again
+  [ok] 64 transactions of the keeper's in a row, each spending the output of the one before, none in a block
+  [no] one more
+         rejected: node: too-large-cluster
+       One block took the 64. What is refused has to wait for it.
+
+11. One payment for many notes, and the node's fee floor
+--------------------------------------------------------
+       The keeper's software pays every note that is due with one transaction. Asked of the node, and not sent:
+  [ok] a payment that pays 600 sats and 136 notes: 5,970 vbytes
+  [no] the same fee, and one note more
+         rejected: node: min relay fee not met
+  [ok] a payment for 256 notes that pays for its size: 41,400 sats for 11,132 vbytes
+       At 1 sat per vbyte, the floor that was the default before version 29.1, the flat fee would do for 11 notes.
+
+12. One demand for many people (a proposal, docs/GROUP_DEMAND.md)
+-----------------------------------------------------------------
+       The judge is the one in group_demand.py. No watcher, wallet or keeper's software knows such a demand.
+  [ok] the poster makes a coin whose script is a list of 88
+  [ok] the demand spends it: the list is in the witness, there is no data output, and it has 1,012 vbytes
+  [ok] the keeper could answer with 88 secrets
+  [ok] it pays two of the notes with one transaction
+  [ok] it points at that for both, and leaves a new marker for the third: 242 vbytes
+  [no] somebody takes the new marker before the deadline
+         rejected: node: non-final
+  [no] the same for the block of the deadline, which is still the keeper's
+         rejected: node: non-final
+  [ok] the same for the first block after it, with no signature
+       One file shows the default on the third note, checked against the node's own block headers.
+  [ok] the poster makes a coin whose script is a list of 1
+  [ok] the demand spends it: the list is in the witness, there is no data output, and it has 135 vbytes
+  [ok] a keeper answers with a pointer at a payment that does not exist
+       One file shows that as well: the pointer names a block and a place there, and something else stands at it.
+
+13. One payment from many coins (hole 43)
+-----------------------------------------
+       A keeper may hold its money in many small coins. Asked of the node, and not sent:
+  [ok] a payment of one note that spends 1,461 coins
+  [no] the same with one coin more
+         rejected: node: tx-size
+  [ok] the largest payment the keeper's software makes, 256 notes from 1,200 coins: 93,116 vbytes
+  [no] another that spends its change, of 27,518 vbytes, before a block
+         rejected: node: too-large-cluster
+  [ok] the same after a block
+
+WHAT THE NODE SHOWED
+--------------------
+  - Before the window ends, the user's take-back cannot even wait in a mempool, so it cannot get in the keeper's way.
+  - A user could pin the keeper's paying answer through the payment output: no fee bump under 102,760 sats was accepted, where 5,060 would have done. With a one-block wait on the note's address the user's transaction is refused and the bump goes through.
+  - Once the window is over, answer and take-back replace each other by fee. An answer has to be confirmed before the window ends, not merely sent.
+  - A verdict is only as final as its block. Reorganised, PAID EARLIER became DEFAULT (BAD ANSWER) and a DEFAULT became PAID, and a proof file made before the reorg stopped checking.
+  - Where the node and the model were seen to disagree, the model had said so. What a miner puts into a block needs no fee there and may be dust, as on Bitcoin. Lock times, and the stricter forms that relay asks for, are not modelled.
+  - Bitcoin enforces only 16 bits of a wait: a note that said 65,542 blocks was taken back after 6.
+  - A miner could post a demand in its own coinbase. The keeper cannot spend that marker for 100 blocks, so with a window of 100 or less it never had a block of its own. A coinbase is no longer a demand.
+  - A node takes a row of the keeper's own transactions into one block, a small coin and the answer that spends it among them, and takes them back after a reorg. The chain model once took a block for each. The node took a row of 64 that were in no block yet and refused one more.
+  - A payment of 600 sats for any number of notes is refused from 137 notes on, and at 1 sat per vbyte from 12 on. The keeper's software paid like that until it was run on a node.
+  - A node passes on one demand for 88 people with the list in its witness, an answer in two steps, and the take-back that needs no signature, and none before its time. Its block headers are enough to refute a pointer at a payment that does not exist. It is a proposal: no keeper's software answers such a demand.
+  - A payment that spends more than 1,461 coins is refused as too large, at every block. The keeper's software spends 1,200 at most: with 256 notes in it as well that is 93,116 vbytes. It had no such limit until somebody asked.
+
+SUMMARY
+-------
+  node /Satoshi:32.1.0/
+  112 transactions accepted by the node, 24 rejected for the expected reason
+  pin: no fee bump under 102760 sats was accepted, where 5060 would have done, on a note of 100000 sats
+  Every check passed.

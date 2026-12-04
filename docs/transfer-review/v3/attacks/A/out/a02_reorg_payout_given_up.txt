@@ -1,0 +1,37 @@
+Part 1. The proposal: Alice is paid on the chain for her pay note, and Bob's note wakes as well.
+  1. Alice demands her pay note. The keeper pays 50000 sats to its address in its answer.
+  2. Alice asks the keeper to pay Bob's invoice. Refused, as the proposal says: this note is paying on chain, not live
+  3. A reorg takes the demand and the answer out of the chain. The keeper's software sends its answer
+     again, the chain will not have it (the marker is gone), and it tells the books: a payout of note 'pay-note' can no longer confirm
+     The pay note is live again: awake, not replaced, no payment under way.
+  4. Alice asks again. Every condition of the proposal holds. The keeper opens k: the pay note ends,
+     Bob's note is awake.
+  5. The demand and the keeper's old answer are mined together. 50000 sats sit at the pay note's
+     address, and Alice moves them: the coin is hers.
+  6. Bob demands his note. The keeper pays 50000 sats: it is a deposit note, awake, with no `voids`.
+  RESULT: 50000 sats came in for Alice's deposit. 100000 sats went out for it, on the chain.
+          The books' own audit: nothing wrong. Verdicts: PAID and PAID.
+
+Part 2. The code as it is today, with no proposal: the same reorg.
+  The user is paid again over Lightning, then has the old demand and the old answer mined: 50000 sats in, 100000 out. Audit: nothing wrong.
+  The user is paid again by a second demand, then has the old demand and the old answer mined: 50000 sats in, 100000 out. Audit: nothing wrong.
+
+Part 3. What stops it on the model: the keeper sees the demand alone in a block before its old answer.
+  The keeper answers the demand with k. Its old answer can no longer be mined: the marker is spent.
+  So the attack needs both in one block, or the old answer in mempools before the keeper's new one.
+
+Part 4. The same with the keeper awake at every block, and nothing mined together.
+  It needs a keeper whose payout takes several coins. Here its coins are 12,000 sats each, as in
+  driver_tests.py, a_note_bigger_than_any_one_coin_is_still_paid, where they are 30,000.
+  1. Alice demands her old, ended note with a marker of 13,000 sats. The keeper shows its secret.
+     The marker, less the fee, is now a coin of the keeper's: 12400 sats, its largest.
+  2. Alice asks for her pay note on the chain. The payout takes 5 coins. One is that coin.
+  3. A reorg takes out the demand, the answer and the payout. The payout cannot be sent again: one of
+     its coins is gone. The books are told it can never confirm. The pay note is live.
+  4. Alice has Bob's invoice paid from her pay note. The keeper opens k. Bob's note is awake.
+  5. Alice sends the same demand again. The keeper, awake, answers it again. An answer that shows a
+     secret is the same transaction every time, so the coin the old payout needs is back.
+  6. Alice sends the keeper's old payout again. It is mined: 50000 sats at the pay note's address.
+  7. Bob demands his note and is paid 50000 sats.
+  RESULT: 50000 sats came in. 100000 went out for it. The marker cost Alice 13,000; the keeper is down 37600 sats and fees.
+          Audit: nothing wrong. Broke: nothing.

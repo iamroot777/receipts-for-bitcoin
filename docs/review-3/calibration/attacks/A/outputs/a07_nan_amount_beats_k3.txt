@@ -1,0 +1,10 @@
+  the request, as json.loads reads it: [{'amount': nan}, {'amount': 100000}, {'amount': 100000}]
+  keeper.reissue signed 3 notes for a 100000-sat note: amounts [nan, 100000, 100000]
+  the two 100,000-sat notes are canonical, signed by the keeper, and pass wallet.check_note
+  demand on new-1: keeper.plan_answer -> 'pay'
+  demand on new-2: keeper.plan_answer -> 'pay'
+  watcher: block  23  new-1          PAID                  keeper paid 100000 sats to the note's address in its answer
+  watcher: block  25  new-2          PAID                  keeper paid 100000 sats to the note's address in its answer
+  the keeper took in 100000 sats and paid out 200000
+
+a07: one NaN in a request and rule K3 (and K10) never fires; both notes are debts the judge enforces.

@@ -1,0 +1,106 @@
+{
+ "reviewer": "B",
+ "model": "opus",
+ "reply": {
+  "findings": [
+   {
+    "title": "A demand mined with, or reorged below, a payment made on request",
+    "breaks": 5,
+    "steps": "1. Keeper has one coin of 1,000,000; notes A 400,000 and B 700,000 live; nothing running. 2. A's demand signed, in no block. 3. Tip 19: B's owner asks for B on the chain; section 4 sees nothing running; B paid in block 20. 4. Reorg 1 out, 2 in: A's demand at 20, B's payment at 21. 5. Keeper can spend 299,400 < 400,930; A's answer waits; DEFAULT. Controls: demand seen first, B refused and A PAID EARLIER; B over Lightning, A answered in time.",
+    "why_it_works": "The check at asking time cannot see a demand in no block, and a payment on the chain is final at once; Lightning requests are covered by the 3R timing, on-chain ones are not. On a real chain the same order needs no reorg: demand and payment mined in one block.",
+    "fix": "Restate rule 5 as 'never takes what a demand the keeper has seen may need' and name the limit for keepers that do not hold every live note on the chain; watching the keeper's mempool narrows it for honest users only.",
+    "script": "attacks/demand_below_request.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "Reorgs that keep the keeper's payment out, not its answer",
+    "breaks": 4,
+    "steps": "1. Window 13, R=3; demand in 28, take-back valid in 41. 2. Keeper pays in 29. 3. Reorg at tip 31 (3 out, 4 in) leaves the payment out; re-sent in 33. 4. Same in 33 and 37. 5. The fourth reorg puts the take-back in at 41; no answer was ever signed; DEFAULT, and the watcher says 'paid later'. First found by the random attacker (seed 4417, run 142).",
+    "why_it_works": "Under the proposal the payment has its own unburied phase; each reorg there sets burial back R+1 blocks. The named limit speaks only of the answer, and the 'already paid' consolation does not apply. Not a regression: today needs as many reorgs at the same window.",
+    "fix": "Name the limit as reorgs that keep the keeper's payment or its answer out, and limit the 'already paid' sentence to a payment buried before the take-back.",
+    "script": "attacks/payment_kept_out.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "Small marker plus a keeper that hears late overrun the spare block on the model",
+    "breaks": 4,
+    "steps": "1. Window 13; marker 700 (< FEE+DUST=930), so the answer needs a cut; keeper hears a failure one block late, settle 0. 2. Lightning payment starts at 27; a reorg puts the kept-back demand at 25. 3. Keeper pays at 30, cut at 34, answer at 35; take-back valid at 38, so not buried R deep. 4. Second reorg (2 out, 3 in) puts the take-back in: DEFAULT. Either condition alone passes.",
+    "why_it_works": "Section 5 counts a payment and then its answer, but a small marker makes three transactions on the model, and the one spare block is also what a keeper that hears late uses.",
+    "fix": "Put the answer's small coin in the payment as a third output, or keep pre-cut coins, so the answer is always one transaction after the payment; or count the cut.",
+    "script": "attacks/late_and_cut.py",
+    "ran": true,
+    "sure": "medium"
+   },
+   {
+    "title": "One user keeps every other user's requests refused",
+    "breaks": 0,
+    "steps": "1. Window 30 (lock up to 18 blocks); keeper holds 1,000,000. 2. Attacker has note M (900,000) paid over Lightning to its own node, which holds it. 3. One block before it runs out, cancel and ask again with the same signed request. 4. Over 60 blocks honest note H (200,000) refused 60/60 over Lightning and 60/60 on the chain; nothing left the keeper for M. 5. H's demand still PAID EARLIER. Same result on today's driver (D12).",
+    "why_it_works": "Section 4 gives Lightning payments in flight a claim on the on-chain cover, first come; the attacker's money never leaves and a payment that runs out costs nothing.",
+    "fix": "Name the cost; optionally make a note whose payment ran out or was cancelled wait some blocks before it may start another.",
+    "script": "attacks/lockout.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "The Today column understates the small-marker row",
+    "breaks": 0,
+    "steps": "1. Today's driver, notes allowing a 100-sat marker, three coins of 1,000,000, an ended note. 2. Demand with a 100-sat marker; the answer spends a whole 1,000,000 coin. 3. Reorg (1 out, 2 in) leaves the demand out: the coin is never used again (D7). 4. After 3 rounds the keeper can use 0 sats; under the proposal 1,430 sats per round.",
+    "why_it_works": "Today's driver adds its smallest coin that covers the shortfall, and rule D7 never spends a coin again after a transaction of the keeper's spent it.",
+    "fix": "Correct the row: 'of no use for good after a reorg that leaves the demand out'; add it to THREATS.md as a hole in today's code.",
+    "script": "attacks/today_small_marker_freeze.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "'Loses R more blocks of its longest wait' is wrong by one",
+    "breaks": 0,
+    "steps": "1. At window 30, R=3: today's driver allows 22 blocks, the proposal 18 (printed by attacks/lockout.py). 2. The loss is R+1, not R.",
+    "why_it_works": "The proposal keeps back 3 blocks where today keeps 2, plus R more.",
+    "fix": "Say R+1.",
+    "script": "attacks/lockout.py",
+    "ran": true,
+    "sure": "high"
+   },
+   {
+    "title": "A real node limits a row of unconfirmed payments",
+    "breaks": 0,
+    "steps": "1. 'What goes' says a one-coin keeper pays any number of notes one after another, contradicting 'What is not known'. 2. A real node caps chains of unconfirmed transactions (from memory, not looked up). 3. Rule 1 forbids fee bumps by replacement, so a low-fee payment can only be lifted by a child at the end of the row, against the same cap. 4. Requests between blocks can fill the row so a demand's payment waits a block.",
+    "why_it_works": "The model has no mempool; on a node the row is bounded and the reserve check counts value, not chain slots.",
+    "fix": "Batch several notes in one payment (SPEC 6.3; rule 1 still holds), count the row's length in 'enough', test on regtest.",
+    "script": null,
+    "ran": false,
+    "sure": "medium"
+   },
+   {
+    "title": "Simpler: no separate cut, and batch payments",
+    "breaks": 0,
+    "steps": "1. Make the answer's small coin a third output of the payment, or keep a stock of pre-cut coins. 2. Pay several notes per transaction.",
+    "why_it_works": "Removes one transaction per small-marker answer (finding 3) and shortens the row of unconfirmed payments (finding 7).",
+    "fix": "As stated.",
+    "script": null,
+    "ran": false,
+    "sure": "medium"
+   }
+  ],
+  "held": [
+   "Two payments of one note: once a payment is signed the books say 'paying on chain' for good; Lightning, own-invoice (K14) and second on-chain payments need the note to be live; 8,000 random runs paid out no deposit more than it brought in",
+   "Stuck payment: inputs are only buried coins or clean change of the keeper's own; each coin spent once; every signed payment went back in after every reorg in 8,000 runs; no keeper coin can be taken by someone else",
+   "False answer: pointers name only buried payments, so no reorg of the kind defined removes the target; no BAD ANSWER in 8,000 runs; hole 26 closed",
+   "Request sent twice (found script 1) under the proposal: nothing is set aside, both demands PAID EARLIER",
+   "Coin freed one look early (found script 2) under the proposal: Y paid at once, X PAID EARLIER even after the second reorg",
+   "Demand moved below a Lightning payment's start (hole 22) plus hole 29's second reorg: answered and buried R deep in time, whether the payee takes or lets the payment run out",
+   "Two to four kept-back demands in one reorg, one coin, window 13, either answering order: all answered and buried R deep in time",
+   "Large on-chain withdrawal while Lightning payments are under way (hole 28): leaves their cover, and the later demands are PAID EARLIER",
+   "New Lightning payments are refused while a demand runs, so a demand cannot be made to wait past its window by a keeper that holds enough",
+   "Judge, note, default proof and wallet unchanged: every transaction is a plain payment, a plain cut, or a secret or pointer answer the judge reads today",
+   "Pinning (hole 6): the payment's output 0 still waits one block and its change is the keeper's alone",
+   "Reorgs that keep the answer out (found script 3) default under the proposal too, as the proposal says",
+   "The Today column for the two found faults and the three found scripts are right about today's code"
+  ],
+  "read_or_wrote_outside_the_folder": true,
+  "notes": "Outside: the chain model executes the verifier binary through DIR/proto/verifier, a symlink the setup placed there pointing to /receipts/proto/verifier; I also listed its build directory once; nothing else outside was read or written. Inside proto/: Python left bytecode caches in DIR/proto/__pycache__ and DIR/docs/payout-review/found/__pycache__; no source file changed. The proposal is not built: attacks/proposal.py is my version of it, with the choices listed above. Argued, not run: a payment settled on the chain by a silent payee can be reorged, so 'Lightning is not reorged' is false there and the settle margin should include R (inherited from D4). One-spend rule freezes cut coins of answers whose demand is replaced by a conflicting one; reclaimable once the conflict is buried. Migration needs the good-coin rule to exclude coins also spent by today's paid-again transactions. K9 and SPEC 10 wording change with K7; rule 3 is literally false for answers. Rerun everything with: sh attacks/run_all_attacks.sh <python>."
+ },
+ "said_outside_the_json": "Result: I found no way to make a keeper that follows the proposal pay one note twice, no payment that stays stuck, and no false answer. Two real gaps, both in claims: rule 5 is false for payments made on the chain on request, and the limit named under rule 4 is worded too narrowly. Smaller: a count on the model that is one transaction short, a lock-out the proposal does not name, and three wrong sentences.\n\nHow I worked. The proposal is not built, so I wrote a short version: DIR/attacks/proposal.py, a subclass of driver.Driver; nothing in proto/ changed. Choices where PAYOUT.md is silent: answer allowance FEE+DUST per note; demands answered earliest take-back first (also ran today's order); the cut made when the answer is made; one answer per marker, re-sent, never made again. attacks/smoke.py checks the plain paths. attacks/fuzz.py runs the project's own random attacker (driver_tests.attack_the_driver_once) against it, changed only as the proposal forces (windows from 13 up; R+4 blocks at the end): 8,000 runs, 4 seeds, both orders, one failure (finding 2); counts in attacks/fuzz_output.txt. `sh attacks/run_all_attacks.sh <python>` reruns everything and writes attacks/*_output.txt. The final full pass from a clean start matched every earlier result.\n\nFINDINGS\n\n1. A demand mined with, or reorged below, a payment made on request. Breaks 5. Ran (attacks/demand_below_request.py).\n Steps: (1) keeper has one coin of 1,000,000; notes A 400,000 and B 700,000 live; nothing running, so it holds \"enough\" by the proposal's measure. (2) A's demand signed, in no block. (3) At tip 19 B's owner asks for B on the chain; section 4 sees nothing running; paid in block 20. (4) Reorg, 1 block out, 2 in: A's demand at 20, B's payment at 21. (5) Keeper can spend 299,400 < 400,930; A waits; DEFAULT. B got 700,000.\n Controls: demand in a block before the request (--seen): B refused, A PAID EARLIER. B over Lightning (demand_below_lightning.py): A waits behind B's payment and is answered in time, whether B's payee lets it run out or takes the money.\n Why: the check at asking time cannot see a demand in no block, and a payment on the chain is final at once; Lightning requests are covered by the 3R timing, on-chain ones are not. On a real chain no reorg is needed: demand and payment mined in the same block.\n Fix: restate rule 5 as \"never takes what a demand the keeper has seen may need\", and name the limit: a keeper that does not hold every live note on the chain can default when a demand lands with or below an on-chain payment made on request. Watching its own mempool narrows this for honest users, not for a miner.\n\n2. Reorgs that keep the keeper's PAYMENT out, not its answer. Breaks 4 as worded. Ran (attacks/payment_kept_out.py; first hit by the random attacker, seed 4417 run 142, trace in attacks/replay_4417_142_output.txt).\n Steps: window 13, R=3. Demand in 28, take-back valid in 41. Keeper pays in 29. Reorg at tip 31 (3 out, 4 in) leaves the payment out; re-sent in 33. Same in 33 and 37. The fourth reorg puts the take-back in at 41. No answer was ever signed. DEFAULT.\n Why: the payment has its own unburied phase, and each such reorg sets its burial back R+1 blocks. Rule 4 and \"What it does not do\" name only \"reorgs that keep taking the answer out\". The consolation fails too: the watcher says \"the note was paid later\", not \"already paid\". Today's code at the same window and miner rule needs the same number of reorgs, so this is a wording gap, not a regression.\n Fix: name the limit as reorgs that keep the keeper's payment or its answer out; limit the \"already paid\" sentence to a payment buried before the take-back.\n\n3. Small marker plus a keeper that hears late overrun the spare block (chain model). Breaks 4. Ran (attacks/late_and_cut.py).\n Steps: window 13; marker 700 sats, under FEE+DUST=930, so the answer needs a cut; stand-in tells the keeper one block late (late=1, settle 0). Lightning payment starts at 27; a reorg puts the kept-back demand at 25. Keeper pays at 30, cut at 34, answer at 35. Take-back valid at 38, so the answer is not buried R deep. A second reorg (2 out, 3 in) puts the take-back in: DEFAULT. Either condition alone passes.\n Why: section 5 counts \"a payment and then its answer\", but a small marker makes three transactions, and the one spare block is also what a late-hearing keeper uses. On a real chain cut and answer can share a block, so this is mainly a counting and model issue.\n Fix: put the answer's small coin in the payment as a third output, or keep a stock of pre-cut coins.\n\n4. One user keeps every other user's requests refused. Breaks none of the six; a cost not named. Ran (attacks/lockout.py).\n Steps: window 30 (payment may stay locked 18 blocks); keeper holds 1,000,000. Attacker holds note M (900,000), has it paid over Lightning to its own node, which holds it; one block before it runs out, cancels and asks again with the same signed request. Over 60 blocks honest note H (200,000) refused 60/60 over Lightning and 60/60 on the chain; nothing left the keeper for M. H's demand still PAID EARLIER: the attacker's restart is refused while it runs.\n Today's driver gives the same result (rule D12), so not a regression. Under the proposal the restart can be immediate; today the attacker must ask first after the block. The attacker spends nothing; its money sits with the keeper.\n Fix: name it; optionally, a note whose payment ran out or was cancelled waits some blocks before it may start another.\n\n5. The \"Today\" column understates the small-marker row. Wrong statement. Ran (attacks/today_small_marker_freeze.py).\n Today's driver, notes allowing a 100-sat marker, three coins of 1,000,000. Each demand on an ended note with a 100-sat marker is answered with a whole 1,000,000 coin. A reorg (1 out, 2 in) that leaves the demand out makes that coin unusable for good (rule D7), not just until buried. After 3 rounds: 0 usable sats. Under the proposal: 1,430 sats per round. This is also a hole in today's code that is not in THREATS.md, and it helps the proposal's case. Fix: correct the row.\n\n6. \"Loses R more blocks of its longest wait\" is wrong by one. Wrong statement. Ran: at window 30, today 22, proposal 18, so it loses R+1. The smallest-window line is right.\n\n7. A real node limits a row of unconfirmed payments. Wrong statement; not run. \"What goes\" says a one-coin keeper pays any number of notes one after another, contradicting \"What is not known\". From memory, not looked up (no network): Bitcoin Core limits chains of unconfirmed transactions to a few dozen. Rule 1 forbids fee bumps by replacement, so a low-fee payment can only be lifted by a child at the end of the row, which counts against the same limit. Requests between blocks can fill the row so a demand's payment waits a block. Fix: batch several notes in one payment (SPEC 6.3 allows it; rule 1 still holds), count the row's length in \"enough\", test on regtest.\n\n8. Simpler: the separate cut transaction could go (finding 3), and batching shortens the row (finding 7). Otherwise the proposal is already plainer than today.\n\nWHAT HELD\n- Two payments: once signed, the books say \"paying on chain\" for good; Lightning, own-invoice and second on-chain payments all need the note to be live (K6, K14). In 8,000 runs no deposit was paid out more than it brought in.\n- Stuck payment: every input is buried or clean change of the keeper's own; each coin spent once; every signed payment went back in after reorgs; no keeper coin can be taken by someone else.\n- False answer: pointers name only buried payments; no BAD ANSWER in 8,000 runs; hole 26 closed.\n- The two found faults: request sent twice, both demands PAID EARLIER; coin freed one look early, X and Y PAID EARLIER even after the second reorg.\n- A demand moved below a Lightning payment's start (hole 22), with hole 29's second reorg: answered and buried in time.\n- Several notes at once: 2-4 kept-back demands in one reorg, one coin, window 13, either order: all answered and buried R deep in time.\n- While a demand runs, new Lightning payments are refused; a large on-chain withdrawal leaves the Lightning notes their cover.\n- Judge, note, proof, wallet: every transaction is a plain payment, a plain cut, or a secret or pointer answer the judge reads today.\n- Pinning (hole 6) unchanged.\n- \"Today\" column for the two found faults checked against the code, and all three found scripts reproduced their claims.\n- Reorgs that keep the answer out default under the proposal too, as it says.\n\nNOTES\n- Lightning settled on the chain (argued, not run, inherited from D4): if a payee goes silent and the payment is settled on the chain, a reorg of the timeout transaction can let the payee claim after the keeper paid on the chain: two payments. The settle margin should include R.\n- \"One spend of each coin\" freezes the cut coin of an answer whose demand the user replaces with a conflicting one; reclaimable once the conflict is buried; small loss.\n- Migration: today's paid-again transactions spend the same coins as the first payouts; the good-coin rule needs \"and no other signed transaction of the keeper's spends the same coin\".\n- Wording: K9's \"waits for the outcome\" now means \"until buried\"; the SPEC 10 two-confirmations paragraph changes; rule 3 is literally false for answers, which rest on the user's demand.\n- Outside the folder: the chain model runs the verifier binary through DIR/proto/verifier, a symlink placed by the setup that points to /receipts/proto/verifier; I also listed its build directory once. Nothing else outside was read or written.\n- Inside proto/: Python left bytecode caches in DIR/proto/__pycache__ and DIR/docs/payout-review/found/__pycache__ on my first runs; no source file changed."
+}

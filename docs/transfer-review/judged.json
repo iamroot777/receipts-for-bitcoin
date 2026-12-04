@@ -1,0 +1,104 @@
+{
+ "judged_by": "the agent that wrote the proposal, after checking each finding itself: against the text for the first version, and by running the reader's own script for the third",
+ "words": {
+  "real": "a fault in the design or in its text, as the reader says",
+  "real, and in the code as built": "the same, and it does not need the proposal: it was in the project already",
+  "real in part": "the steps work only with something the reader had to give itself; what is left was still worth closing"
+ },
+ "v1": {
+  "B": [
+   {
+    "title": "A 31-byte old release secret",
+    "is": "real",
+    "why": "The first version listed four things Bob must hold and checked the length of none. A secret that is not 32 bytes can go in no demand (SPEC section 4).",
+    "done": "Gone with the design. In what was built Bob needs one secret, the keeper's, and the books take no other length for a secret (rule K12)."
+   },
+   {
+    "title": "The wake receipt makes a VOID verdict non-final",
+    "is": "real",
+    "why": "The receipt was a signature off the chain. A watcher that had not seen it and one that had gave opposite verdicts.",
+    "done": "Gone with the design. Nothing but a secret changes a note's state (SPEC section 11)."
+   },
+   {
+    "title": "The void evidence is in the witness",
+    "is": "real",
+    "why": "True of the first version: which way out of the marker script was used is in the witness, and a transaction's id does not cover it. A watcher with the chain is not fooled. A checker with headers is.",
+    "done": "Gone with the design. The rule for a void was not changed in the end."
+   }
+  ],
+  "C": [
+   {
+    "title": "Someone always goes first",
+    "is": "real",
+    "why": "The text said nobody goes first. That was true of Alice and the keeper, and not of Alice and Bob.",
+    "done": "In what was built Alice pays an invoice, as she would over Lightning. What Bob gives for it is outside the protocol, and the text says so."
+   },
+   {
+    "title": "Wake receipt is an unanchored signature",
+    "is": "real",
+    "why": "The same as reader B's second finding.",
+    "done": "Gone with the design."
+   },
+   {
+    "title": "Void evidence needs only the keeper's signature",
+    "is": "real",
+    "why": "The text said the keeper could void only by paying the old note in full. Whose coin pays an output cannot be seen on the chain.",
+    "done": "Gone with the design. Bob's note has no void."
+   },
+   {
+    "title": "Judge reads no sighash flag",
+    "is": "real",
+    "why": "The first version leaned on a signature covering the whole transaction and had no rule that said so.",
+    "done": "Gone with the design. No rule reads it."
+   }
+  ]
+ },
+ "v3": {
+  "B": [
+   {
+    "title": "The keeper's software abandons a payout that can still confirm",
+    "is": "real, and in the code as built",
+    "why": "Run by me with the reader's script. Variant A uses no part of the proposal: a note of 50,000 sats was paid over Lightning and on the chain.",
+    "done": "Hole 20. Rules D7, D8 and D9: a payout that was sent is never called gone, the note is paid again from the same coin, the keeper pays only with coins buried as deep as its window, and a send with no word back counts as sent. Tests and mutants. Testing that fix turned up hole 21."
+   },
+   {
+    "title": "deposit_collected opens k without the proposal's checks",
+    "is": "real",
+    "why": "The text put its conditions on the new way of opening the secret and said nothing of the old one. Run by me with the reader's script.",
+    "done": "Rule K14: the books refuse to call a deposit collected from outside once a note is to pay it, and refuse to pay such an invoice over Lightning. The books' own check names the state. The random attacker makes the call."
+   },
+   {
+    "title": "The invoice is dropped before the books check",
+    "is": "real",
+    "why": "As the text ordered it. Run by me with the reader's script: a user with a note nobody had paid for killed another user's invoice with a request the books then refused.",
+    "done": "Rule D10: the books check the whole request, then the node drops the invoice, then the books sign. Test with the reader's own case. Reader C found the same. With the books asked first, a user with a live note of the same size could still do it, again and again. The third reader, whose run broke off, proposed the fix, and its script was re-run by the agent: naming an invoice of the keeper's own needs the consent of the note it pays for, signed by that note's key (rule D6)."
+   },
+   {
+    "title": "Nobody is given the U10 check",
+    "is": "real",
+    "why": "Run by me with the reader's script. The text said no wallet needed anything new.",
+    "done": "Rule U10 now covers whoever is to be paid: read the invoice against the note before handing it out. A test shows the wallet catching it, and what happens when nobody looks."
+   }
+  ],
+  "C": [
+   {
+    "title": "Drop-first order lets any note holder kill any pending deposit invoice",
+    "is": "real",
+    "why": "Run by me with the reader's script, both ways: as the text ordered it the invoice died, and with the books asked first it did not.",
+    "done": "Rule D10. Reader B found the same. With the books asked first, a user with a live note of the same size could still do it, again and again. The third reader, whose run broke off, proposed the fix, and its script was re-run by the agent: naming an invoice of the keeper's own needs the consent of the note it pays for, signed by that note's key (rule D6)."
+   },
+   {
+    "title": "'k is public' is false",
+    "is": "real",
+    "why": "Run by me with the reader's script: after the keeper opens the secret nothing is on the chain, and Bob's demand without it is not valid. One row of the table said the opposite.",
+    "done": "SPEC 6.8 and the proposal now say when the secret counts for the judge and how Bob comes by it. The gap itself is SPEC 12.3 and stays open."
+   },
+   {
+    "title": "The preconditions for opening k sit only in the new method",
+    "is": "real in part",
+    "why": "Run by me with the reader's script. The reader had to take the secret out of the books to show it to them: the prototype made its secrets from public things, which SPEC 12.7 said. With the secret out, both notes were owed and the books' own check said nothing.",
+    "done": "The keeper's secrets are now made from its private key, with a test and a mutant. The books' own check names the state. Not done, on purpose: the books still take any secret that is shown to them, because a secret that is out is out for the judge too."
+   }
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+small: 4000 runs, seed 21: 0 failed; 20917 demands judged; 6837 reorgs, 932 invoices paid inside

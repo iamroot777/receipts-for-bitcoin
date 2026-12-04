@@ -1,0 +1,2 @@
+run 1604 seed 254990000: FAIL [step 27 demand] honest keeper got OVERDUE: the window has passed with no answer; the user can take the marker back
+3000 runs, 1 failures

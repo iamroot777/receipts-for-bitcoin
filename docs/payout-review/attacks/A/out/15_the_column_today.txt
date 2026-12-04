@@ -1,0 +1,7 @@
+ok  today, one coin: the second request in a row is refused (no coin of the keeper's is buried deep enough to pay with ye...), and paid 3 blocks later
+ok  today, a marker of 500 sats on an ended note: the answer takes a coin of 1,000,000 sats, and what it leaves (999,900 sats) pays nothing for 3 blocks
+ok  today, a demand on a large note in place of the request: the two coins set aside are not taken, and both notes are paid in their answers, buried in time
+    window 13: longest wait today 5, under the proposal 1: 4 blocks less, and R + 1 = 4
+    window 20: longest wait today 12, under the proposal 8: 4 blocks less, and R + 1 = 4
+    window 30: longest wait today 22, under the proposal 18: 4 blocks less, and R + 1 = 4
+ok  a payment over Lightning loses R + 1 blocks of its longest wait, not R

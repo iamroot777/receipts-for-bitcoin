@@ -1,0 +1,8 @@
+driver: Driver | usable at the start: 3000000
+round 1: the answer spent [100, 1000000]; reorg; the demand kept back; 5 blocks later the keeper can use 2000000 sats
+round 2: the answer spent [100, 1000000]; reorg; the demand kept back; 5 blocks later the keeper can use 1000000 sats
+round 3: the answer spent [100, 1000000]; reorg; the demand kept back; 5 blocks later the keeper can use 0 sats
+driver: Proposed | usable at the start: 3000000
+round 1: the answer spent [100, 830]; reorg; the demand kept back; 5 blocks later the keeper can use 2998570 sats
+round 2: the answer spent [100, 830]; reorg; the demand kept back; 5 blocks later the keeper can use 2997140 sats
+round 3: the answer spent [100, 830]; reorg; the demand kept back; 5 blocks later the keeper can use 2995710 sats

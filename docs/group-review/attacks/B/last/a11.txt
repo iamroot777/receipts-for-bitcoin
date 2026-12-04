@@ -1,0 +1,12 @@
+| People | On the page: demand, take-back | each | List in a witness: the carrier's transaction, demand, take-back | each | 12 + 4 bytes in a witness (deposits only), each | Answer with a secret for each: on the page; in a witness, with the carrier's transaction |
+| --: | --: | --: | --: | --: | --: | --: |
+| 1 | 251, 143 | 394 | 165, 156, 144 | 465 | 461 | 191; 387 |
+| 2 | 288, 143 | 216 | 165, 166, 144 | 238 | 232 | 224; 395 |
+| 5 | 396, 143 | 108 | 165, 193, 144 | 100 | 95 | 324; 420 |
+| 10 | 579, 143 | 72 | 165, 239, 144 | 55 | 50 | 492; 462 |
+| 25 | 1,119, 143 | 50 | 165, 375, 144 | 27 | 22 | 987; 587 |
+| 50 | 2,019, 143 | 43 | 165, 601, 144 | 18 | 13 | 1,812; 795 |
+| 100 | 3,819, 143 | 40 | 208, 1,124, 144 | 15 | 9 | 3,462; 1,210 |
+| 250 | 9,219, 143 | 37 | 251, 2,553, 144 | 12 | 6 | 8,412; 2,682 |
+
+Every transaction was taken by the chain model. The list was read off the witness by the keeper, and off a file by a checker with headers only. A file with one byte of the list changed has the same transaction id, and is not believed.

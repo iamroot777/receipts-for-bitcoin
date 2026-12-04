@@ -1,0 +1,175 @@
+[
+ {
+  "id": "bolt4",
+  "title": "BOLT 4, onion routing: what a final node must do, in lightning/bolts at commit 191462825ae3",
+  "url": "https://raw.githubusercontent.com/lightning/bolts/191462825ae341f0a27098765c075f01ca9bc6c2/04-onion-routing.md",
+  "file": "bolts-04-onion-routing.md.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026",
+  "read": "part: the passages quoted",
+  "by": "fetched and read by me",
+  "supports": "An honest payee's node refuses a payment for less than its invoice asks, should refuse one for more than twice as much, and refuses one whose height is too near. Rule D1 and the stand-in's honest node rest on this. A node also refuses a payment for a hash it does not know, which is what a dropped invoice is to it.",
+  "quotes": [
+   "if the amount paid is less than the amount expected:",
+   "MUST fail the HTLC.",
+   "if the amount paid is more than twice the amount expected:",
+   "if the `cltv_expiry` value is unreasonably near the present:",
+   "if the payment hash has already been paid:",
+   "if the payment hash is unknown:"
+  ]
+ },
+ {
+  "id": "bolt11",
+  "title": "BOLT 11, the invoice, in lightning/bolts at commit 191462825ae3",
+  "url": "https://raw.githubusercontent.com/lightning/bolts/191462825ae341f0a27098765c075f01ca9bc6c2/11-payment-encoding.md",
+  "file": "bolts-11-payment-encoding.md.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026",
+  "read": "part: the passages quoted",
+  "by": "fetched and read by me",
+  "supports": "An invoice may state no amount. It asks for a wait at its last hop, 18 blocks if it does not say. A description holds at most 639 bytes.",
+  "quotes": [
+   "`amount`: optional number in that currency",
+   "`min_final_cltv_expiry_delta` to use for the last HTLC in the route. Default is 18 if not specified.",
+   "This is 1023 x 5 bits, or 639 bytes."
+  ]
+ },
+ {
+  "id": "bolt3",
+  "title": "BOLT 3, the transactions, in lightning/bolts at commit 191462825ae3",
+  "url": "https://raw.githubusercontent.com/lightning/bolts/191462825ae341f0a27098765c075f01ca9bc6c2/03-transactions.md",
+  "file": "bolts-03-transactions.md.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026",
+  "read": "part: the passages quoted",
+  "by": "fetched and read by me",
+  "supports": "The scripts that pay on a secret check that it is 32 bytes.",
+  "quotes": [
+   "<remote_htlcpubkey> OP_SWAP OP_SIZE 32 OP_EQUAL"
+  ]
+ },
+ {
+  "id": "bolt2",
+  "title": "BOLT 2, the peer protocol, in lightning/bolts at commit 191462825ae3",
+  "url": "https://raw.githubusercontent.com/lightning/bolts/191462825ae341f0a27098765c075f01ca9bc6c2/02-peer-protocol.md",
+  "file": "bolts-02-peer-protocol.md.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026",
+  "read": "part: the passages quoted",
+  "by": "fetched and read by me",
+  "supports": "A payment nobody took fails at its height. The secret is 32 bytes. Whoever passes a payment on learns the secret when it is taken.",
+  "quotes": [
+   "once the `cltv_expiry` of an incoming HTLC has been reached",
+   "MUST fail that incoming HTLC (`update_fail_htlc`).",
+   "[`32*byte`:`payment_preimage`]",
+   "upon receiving an `update_fulfill_htlc` for an outgoing HTLC, OR upon discovering the `payment_preimage` from an on-chain HTLC spend:"
+  ]
+ },
+ {
+  "id": "lnd-conf",
+  "title": "LND's sample settings file, sample-lnd.conf, at the tag v0.21.8-beta",
+  "url": "https://raw.githubusercontent.com/lightningnetwork/lnd/v0.21.8-beta/sample-lnd.conf",
+  "file": "lnd-sample-lnd.conf.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026",
+  "read": "part: the settings for a bitcoind node, the seed, and held invoices",
+  "by": "fetched and read by me",
+  "supports": "LND can follow a Bitcoin Core node by asking it over its ordinary interface, with a cookie file for the password. Not tried: running LND was refused. A node can be made without a seed, for testing only, which proto/ln.sh does. LND cancels a held invoice some blocks before its height, 18 by default.",
+  "quotes": [
+   "Use bitcoind's rpc interface to get block and transaction notifications",
+   "; bitcoind.rpcpolling=false",
+   "; Authentication cookie file for RPC connections.",
+   "; If true, NO SEED WILL BE EXPOSED -- EVER, AND THE WALLET WILL BE ENCRYPTED",
+   "; Hold expiry delta describes the number of blocks before expiry that these",
+   "; invoices.holdexpirydelta=18",
+   ";   bitcoin.node=bitcoind"
+  ]
+ },
+ {
+  "id": "lnd-invoices",
+  "title": "LND's interface for invoices, lnrpc/invoicesrpc/invoices.proto, at the tag v0.21.8-beta",
+  "url": "https://raw.githubusercontent.com/lightningnetwork/lnd/v0.21.8-beta/lnrpc/invoicesrpc/invoices.proto",
+  "file": "lnd-invoices.proto.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026",
+  "read": "part: the comments on CancelInvoice, AddHoldInvoice and SettleInvoice",
+  "by": "fetched and read by me",
+  "supports": "A real node lets its owner cancel an invoice that is still open, and says no if the invoice was paid already. The stand-in's way of dropping an invoice, and rule D10, rest on this. Not tried: running LND was refused.",
+  "quotes": [
+   "CancelInvoice cancels a currently open invoice. If the invoice is already canceled, this call will succeed. If the invoice is already settled, it will fail.",
+   "AddHoldInvoice creates a hold invoice. It ties the invoice to the hash supplied in the request.",
+   "SettleInvoice settles an accepted invoice."
+  ]
+ },
+ {
+  "id": "lnd-router",
+  "title": "LND's router interface, lnrpc/routerrpc/router.proto, at the tag v0.21.8-beta",
+  "url": "https://raw.githubusercontent.com/lightningnetwork/lnd/v0.21.8-beta/lnrpc/routerrpc/router.proto",
+  "file": "lnd-router.proto.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026; read again on 2 December 2026",
+  "read": "part: SendPaymentRequest and TrackPaymentRequest",
+  "by": "fetched and read by me",
+  "supports": "A payment can be given a limit on its total time lock, which is rule D5's longest wait kept by LND itself. A payment cannot be interrupted once sent unless it was sent as cancelable, so hanging up on the call that sent it does not end it. A payment request carries everything a payment needs, payee, payment hash and amount, so LND pays what the request's text says, and the fields beside it are needed only where there is no request (rule D11). A fee limit left at 0 allows only routes that cost nothing (rule D3, hole 53).",
+  "quotes": [
+   "An optional maximum total time lock for the route.",
+   "If set, the payment loop can be interrupted by manually canceling the payment context, even before the payment timeout is reached.",
+   "With the details of the invoice, the sender has all the data necessary to send a payment to the recipient.",
+   "If no payment request is specified, the following fields are required: dest, amt and payment_hash.",
+   "If this field is left to the default value of 0, only zero-fee routes will be considered."
+  ]
+ },
+ {
+  "id": "lnd-lightning",
+  "title": "LND's main interface, lnrpc/lightning.proto, at the tag v0.21.8-beta",
+  "url": "https://raw.githubusercontent.com/lightningnetwork/lnd/v0.21.8-beta/lnrpc/lightning.proto",
+  "file": "lnd-lightning.proto.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026; read again on 2 December 2026",
+  "read": "part: Invoice, Payment, ListPaymentsRequest, ListPaymentsResponse, ListInvoiceRequest, ListInvoiceResponse, PayReq, GetInfoResponse, OpenChannelRequest",
+  "by": "fetched and read by me",
+  "supports": "How proto/lnd_node.py makes an invoice with a chosen secret, reads an invoice's state, and follows a payment: its states, and the order of the list of payments. A decoded invoice states its amount in thousandths of a sat as well as in sats (PayReq, num_msat; rule D11). LND gives only so many rows of a list at a time, and a place in the list from which to go on (rule D4, hole 52).",
+  "quotes": [
+   "The hex-encoded preimage (32 byte) which will allow settling an incoming HTLC payable to this preimage. When using REST, this field must be encoded as base64.",
+   "ACCEPTED = 3;",
+   "Payment is created and has not attempted any HTLCs.",
+   "The order of the returned payments is always oldest first (ascending index order).",
+   "bytes payment_addr = 11; int64 num_msat = 12;",
+   "The maximal number of payments returned in the response to this query.",
+   "This can be used as the index_offset to continue seeking forwards in the next request.",
+   "The index of an invoice that will be used as either the start or end of a query to determine which invoices should be returned in the response.",
+   "This can be used to seek further, pagination style."
+  ]
+ },
+ {
+  "id": "lnd-websockets",
+  "title": "LND's page on streaming over REST, docs/rest/websockets.md, at the tag v0.21.8-beta",
+  "url": "https://raw.githubusercontent.com/lightningnetwork/lnd/v0.21.8-beta/docs/rest/websockets.md",
+  "file": "lnd-websockets.md.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026",
+  "read": "read",
+  "by": "fetched and read by me",
+  "supports": "The macaroon goes in a header, every bytes field is base64, and each message of a stream carries a result field. proto/lnd_node.py talks to LND this way.",
+  "quotes": [
+   "the macaroon cannot just be added as a `Grpc-Metadata-Macaroon` header field as it would work with normal REST calls.",
+   "Just some example to show that all `byte` fields always have to be base64 encoded in the REST API.",
+   "that needs to be parsed as JSON and always contains a \"result\" field:"
+  ]
+ },
+ {
+  "id": "lnd-config",
+  "title": "LND's settings in its source, config.go, at the tag v0.21.8-beta",
+  "url": "https://raw.githubusercontent.com/lightningnetwork/lnd/v0.21.8-beta/config.go",
+  "file": "lnd-config.go.txt",
+  "kind": "text",
+  "retrieved": "1 December 2026",
+  "read": "part: the flags proto/ln.sh uses",
+  "by": "fetched and read by me",
+  "supports": "proto/ln.sh puts each node in a folder of its own with --lnddir and names its settings file with --configfile.",
+  "quotes": [
+   "long:\"lnddir\" description:\"The base directory that contains lnd's data, logs, configuration file, etc.",
+   "short:\"C\" long:\"configfile\" description:\"Path to configuration file\""
+  ]
+ }
+]

@@ -1,0 +1,2 @@
+  ["note 'note-1' is under 5000 sats (rule K10)"]
+  after the note has ended: ["note 'note-1' is under 5000 sats (rule K10)"]

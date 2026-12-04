@@ -1,0 +1,12 @@
+one pointer, for the 249 others: an answer of 192 vbytes
+  a watcher with the chain: X reads DEFAULT (BAD ANSWER); the 249 others {'PAID EARLIER'}
+  X's file as SPEC 14 has it, 20,615 bytes: False: not a default as far as this file shows: NEEDS THE CHAIN: a pointer that block headers cannot follow
+  X's file with the payment in it, 42,519 bytes: True: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note
+the same, and 33 bytes more: a pointer at nothing: an answer of 225 vbytes
+  a watcher with the chain: X reads DEFAULT (BAD ANSWER); the 249 others {'PAID EARLIER'}
+  X's file as SPEC 14 has it, 20,681 bytes: False: not a default as far as this file shows: NEEDS THE CHAIN: a pointer that block headers cannot follow
+  X's file with the payment in it, 42,585 bytes: False: not a default as far as this file shows: NEEDS THE CHAIN: a pointer that block headers cannot follow
+
+The fix that is proposed: a pointer says for which entries of the list it is, with one byte for each: 0x04, the payment's id, how many, their numbers.
+  an answer of 446 vbytes for 250 people. X with headers only: DEFAULT (BAD ANSWER). The others, with the chain: {'PAID EARLIER'}
+  A keeper that wants to spoil X's file has to name X's entry next to a pointer at nothing: a lie about X, as with a single demand today (SPEC 12.13).

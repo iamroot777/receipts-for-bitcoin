@@ -1,0 +1,3 @@
+a01's sibling. The hand-over is interrupted by something that is no `Exception`: a cancelled task, Ctrl-C.
+  the request was cancelled; the chain holds 50,000 sats at the note's address; the books say 'live'; watched by the software: 0
+  the same request once more: 100,000 sats paid for a note of 50,000; audit []

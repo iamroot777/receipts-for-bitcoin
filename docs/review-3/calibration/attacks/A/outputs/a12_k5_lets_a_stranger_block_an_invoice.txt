@@ -1,0 +1,4 @@
+  Mallory is given a deposit note whose release hash is the payment hash of Bob's invoice. She pays nothing.
+  Alice asks to have Bob's invoice paid from her live note: Refused: that hash is already used by another note (rule K5)
+
+a12: a hash can be burnt by somebody who is not the one who needs it.

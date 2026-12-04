@@ -1,0 +1,5 @@
+1. demand in 23, payment in 24, answer in 28, take-back valid in 36; verdict: PAID EARLIER | audit: []
+2. payment started at 27, longest wait 1; demand in 25; answer in 33; take-back valid in 38; buried before: True; verdict: PAID EARLIER
+3. four demands, one coin: ['PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER'] | audit: []
+4. small marker answered: SETTLED | answer inputs: 2 values in: [100, 830]
+smoke ok; log lines with 'broke': []

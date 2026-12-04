@@ -1,0 +1,2 @@
+run 1497: FAILED: an honest keeper that was awake got: OVERDUE: the window has passed with no answer; the user can take the marker back
+small: 3000 runs, seed 7: 1 failed; 15432 demands judged; 4944 reorgs, 718 invoices paid inside

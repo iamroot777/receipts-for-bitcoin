@@ -1,0 +1,4 @@
+B's payment started at 26, may stay locked 8; A's demand in block 24; take-back valid in 44; the keeper can spend 1000000
+B's payment let run out; A's answer in block 39; buried R deep before the take-back: True; verdict on A: PAID EARLIER; audit: []
+B's payment started at 26, may stay locked 8; A's demand in block 24; take-back valid in 44; the keeper can spend 1000000
+B's payment taken; A's answer in block 39; buried R deep before the take-back: True; verdict on A: PAID EARLIER; audit: []

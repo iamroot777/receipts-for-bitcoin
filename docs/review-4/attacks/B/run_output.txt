@@ -1,0 +1,55 @@
+===== stale_ride_after_reorg.py
+payout P of note 'note-1' (50000 sats to its address) in block 22
+demand d1 in block 23: PAID EARLIER; its answer, in block 24, spends [('6529fea6', 0), ('46b334d3', 1)]
+rides[P] is now ('85c11acd', 0): the answer's output 0
+reorg back to block 21 (21): P, d1 and its answer in the chain? [False, False, False]
+new demand d2 in block 22; the chain takes the user's take-back from block 34
+the keeper sent P again: now in block 23; paid to the note's address: 50000 sats
+keeper's log: 12 answers refused by the chain, e.g. "an answer on note 'note-1' was not accepted: REJECTED: input is missing or already spent"
+user took the marker back: True, in block 34
+verdict on d2: DEFAULT: nobody answered for 12 blocks; the user took the marker back. Note: 50000 sats had already been paid to this note's address in block 23, so the keeper failed to say so, not to pay
+default proof file checks: True: DEFAULT: no answer in the window of 12 blocks; the marker was spent 12 blocks af...
+keeper's audit: []
+control, no reorg: d1 PAID EARLIER, d2 PAID EARLIER
+RESULT: an honest keeper that paid the note, and looked at every block, has a DEFAULT on it
+exit=0
+===== ride_too_small.py
+A: payout in block 22: 999400 sats to the note's address, change 0 sats
+A: demand in block 23, marker 500 sats; an answer must be in block 34 or earlier; the take-back is valid from block 35
+A: at height 33, the keeper has looked at every block and not answered; it broke 11 times: "broke on a demand on note 'note-1': OverflowError: can't convert negative int to unsigned"
+A: block 34 arrives; marker unspent: True
+A1, the take-back is mined first: accepted True, block 35: DEFAULT: nobody answered for 12 blocks; the user took the marker back. Note: 999400 sats had already been paid to this note's address in block 22, so the keepe
+A1: default proof file checks: True
+A2, the keeper goes first: its answer is in block 35, after the window (last block inside: 34); the watcher reads PAID EARLIER only because no rule reads the heights (SPEC 12.15)
+B: demand in block 22, payout (change 0) in block 23; take-back valid from block 34
+B: the keeper broke 11 times; take-back accepted True in block 34: DEFAULT: nobody answered for 12 blocks; the user took the marker back. Note: 999400 sats had already been paid to this note's address in block 23, so the keepe
+B: default proof file checks: True; books' audit: []
+control (amount 50,000, same marker, same timing): PAID EARLIER, broke 0 times
+RESULT: a note paid on the chain, demanded with the note's own smallest marker, cannot be answered in time
+exit=0
+===== reorg_demand_before_payment.py
+the user lets its withdrawal run out; the keeper looks at every block before the user acts
+  depth 1: payment started at height 22 (expires 32); the new chain has the demand in block 22; take-back valid from block 34; verdict OPEN
+  depth 1: marker spent in block 33 by the keeper: PAID
+  depth 2: payment started at height 23 (expires 33); the new chain has the demand in block 22; take-back valid from block 34; verdict OPEN
+  depth 2: marker spent in block 34 by the keeper: PAID
+  depth 3: payment started at height 24 (expires 34); the new chain has the demand in block 22; take-back valid from block 34; verdict OPEN
+  depth 3: marker spent in block 34 by the take-back: DEFAULT
+depth 2: the keeper's answer is in block 34; the last block inside the window was 33
+RESULT: with a reorg of 3 blocks the honest keeper defaults while it waits for its own payment, as K9 tells it
+exit=0
+===== pointer_steered_to_users_own_payment.py
+S (the user's own payment) in block 23, the keeper's payout P in block 24; the answer points at S, and spends 1 input(s): PAID EARLIER
+after a reorg of 4 blocks: P in chain again: True, paid to the note: 50000; S in chain: False
+verdict: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 26
+keeper's audit: []; its log: ["answered a demand on note 'note-1': ref", 'sent a transaction again after it dropped out of the chain']
+RESULT: a bad answer signed by an honest keeper that paid the note; its own payout was there to point at
+exit=0
+===== invalid_demand_blocks_lightning.py
+1: watcher on the junk transaction: INVALID DEMAND; the books: ignore
+1: the holder's Lightning withdrawal was refused 12 times, once at every block, always: {'a demand on this note is waiting for its answer; no payment starts until it has one (rule D5)'}
+1: allowed at height 34, 12 blocks after the junk; note now dead
+2: Alice recovers 2 candidate keys from Bob's consent; Bob's key among them: True; the real marker script among her guesses: True
+2: Bob's Lightning withdrawal refused 12 times: {'a demand on this note is waiting for its answer; no payment starts until it has one (rule D5)'}
+RESULT: a transaction the judge calls no demand at all held a note's Lightning withdrawals for a window
+exit=0

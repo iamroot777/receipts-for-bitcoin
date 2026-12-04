@@ -1,0 +1,13 @@
+{
+ "written": "2026-12-02T00:27:52Z, before either reader of the fourth pass was started",
+ "by": "the agent that built and fixed the code under review",
+ "readers": {"B": "opus", "C": "sonnet"},
+ "words": "the same words as the third pass, docs/review-3/prompt.txt, with DIR for each reader's own folder",
+ "guesses": [
+  "This is not the clean pass. Chance that neither reader reports anything new: about 1 in 6.",
+  "Each reader reports 1 to 4 new things.",
+  "At least one new thing is in proto/driver.py, in the code written today for reorgs (paying a note again from the same coin, answers that spend a coin of the payout they point at) or for one user paying another (rules K14, D6, D10).",
+  "At least one reader names the price of rule D9: a keeper short of old coins waits, and could run out a window.",
+  "No reader breaks the judge, the default proof or the claim in SPEC section 5 where the chain is concerned."
+ ]
+}

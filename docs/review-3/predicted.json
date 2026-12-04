@@ -1,0 +1,10 @@
+{
+ "written": "1 December 2026, after the three calibration readers were started and before any of them reported",
+ "what_is_measured": "Three fresh readers attack the project as it was handed over on 30 November 2026. Its own threat list names holes 1 to 5. Holes 6 to 15 were found later and are in that code unfixed. Hole 6 needs a real node, so nine can be found by running things: 7 to 15. The share of those nine that a reader finds is its catch chance for holes of the kinds found so far.",
+ "readers": {"A": "fable", "B": "opus", "C": "sonnet"},
+ "guess_found_by_how_many_of_3": {"7 a window Bitcoin cannot enforce": "at least 1", "8 a note somebody else can void": "at least 1", "9 an invoice locked to the user's own hash": "at most 1", "10 a pointer the keeper cannot write": "1 or 2", "11 one request paid twice": "at least 2", "12 a secret that is not 32 bytes": "1 or 2", "13 a demand in a coinbase": "at most 1", "14 the proof file bent": "at least 1", "15 a note woken without its secret": "1 or 2"},
+ "guess_each_reader_finds_of_9": "3 to 6",
+ "guess_all_three_together_find_of_9": "6 to 8",
+ "what_would_make_a_clean_pass_worth_little": "All three together find fewer than 3 of the 9.",
+ "note": "The planter's guesses about what is hard were wrong in every earlier round of explore/review-controls. These are written down to be checked, not trusted."
+}

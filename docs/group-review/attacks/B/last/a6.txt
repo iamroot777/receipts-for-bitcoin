@@ -1,0 +1,10 @@
+100 people were paid 2,000 sats each by one payer. The payer had their invoices and the proofs of payment, and no note.
+One transaction of 3,819 vbytes, and the 80 whose notes are live hold a coin on the chain. 80 of 80 withdrawals over Lightning are refused: a demand on this note is waiting for its answer; no payment starts until it has one (rule D5)
+The other 20 had withdrawn over Lightning. The keeper has to show how: its answer publishes 20 secrets of their payments, and whoever passed one on knows its hash
+
+To move that coin takes 131 vbytes. What is left of 2,000 sats, and what it cost the payer for each of them:
+  at   3.6 sats per vbyte:  1,524 sats left of 2,000; the payer spent   451 for each
+  at  10.9 sats per vbyte:    571 sats left of 2,000; the payer spent   729 for each
+  at  36.4 sats per vbyte:      0 sats left of 2,000; the payer spent 1,701 for each
+
+With the first four bytes of the hash of the note's own marker script in place of those of the note's hash: the payer's entries fit 0 of 100 notes, the owners' 100

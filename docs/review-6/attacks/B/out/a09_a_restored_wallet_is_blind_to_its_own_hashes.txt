@@ -1,0 +1,4 @@
+Hole 9 is open again for a wallet that was restored from its seed, and for hashes it took by the other door.
+  wallet as it was: the check of the pay note says ['U4: `payout` is one of my own hashes; opening that secret later would end this note unpaid']
+  wallet made again from its seed: the check of the pay note says nothing is wrong
+  when Alice is paid for x over Lightning, that secret answers her demand on the 60,000 as well: SETTLED. Nobody was paid the 60,000

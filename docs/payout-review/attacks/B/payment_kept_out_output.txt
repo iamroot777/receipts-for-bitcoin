@@ -1,0 +1,16 @@
+today     window  9: demand in 24, take-back valid in 33; reorgs (3): paying answer@25, paying answer@29, paying answer@33; verdict: DEFAULT; audit: []
+          the watcher says: nobody answered for 9 blocks; the user took the marker back. The note was paid later, in block 37
+today     window 13: demand in 28, take-back valid in 41; reorgs (4): paying answer@29, paying answer@33, paying answer@37, paying answer@41; verdict: DEFAULT; audit: []
+          the watcher says: nobody answered for 13 blocks; the user took the marker back. The note was paid later, in block 45
+today     window 14: demand in 29, take-back valid in 43; reorgs (4): paying answer@30, paying answer@34, paying answer@38, paying answer@42; verdict: DEFAULT; audit: []
+          the watcher says: nobody answered for 14 blocks; the user took the marker back. The note was paid later, in block 46
+today     window 17: demand in 32, take-back valid in 49; reorgs (5): paying answer@33, paying answer@37, paying answer@41, paying answer@45, paying answer@49; verdict: DEFAULT; audit: []
+          the watcher says: nobody answered for 17 blocks; the user took the marker back. The note was paid later, in block 53
+proposal  window 13: demand in 28, take-back valid in 41; reorgs (4): payment@29, payment@33, payment@37, payment@41; verdict: DEFAULT; audit: []
+          the watcher says: nobody answered for 13 blocks; the user took the marker back. The note was paid later, in block 45
+proposal  window 14: demand in 29, take-back valid in 43; reorgs (4): payment@30, payment@34, payment@38, payment@42; verdict: DEFAULT; audit: []
+          the watcher says: nobody answered for 14 blocks; the user took the marker back. The note was paid later, in block 46
+proposal  window 17: demand in 32, take-back valid in 49; reorgs (5): payment@33, payment@37, payment@41, payment@45, payment@49; verdict: DEFAULT; audit: []
+          the watcher says: nobody answered for 17 blocks; the user took the marker back. The note was paid later, in block 53
+proposal  window 18: demand in 33, take-back valid in 51; reorgs (5): payment@34, payment@38, payment@42, payment@46, payment@50; verdict: DEFAULT; audit: []
+          the watcher says: nobody answered for 18 blocks; the user took the marker back. The note was paid later, in block 54

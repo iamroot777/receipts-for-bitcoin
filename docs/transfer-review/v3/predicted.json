@@ -1,0 +1,11 @@
+{
+ "written": "2026-12-01T18:33:16Z, before any reader of the third version was started",
+ "by": "the agent that wrote the proposal",
+ "guesses": [
+  "No reader breaks one of the seven at the level of the judge: Bob's note cannot be undone, and one secret moves the claim.",
+  "One to three real findings, all about the two new rules: a state or an order of events that the conditions on the books do not cover, or the time between the node dropping the invoice and the books hearing of the pay note.",
+  "At least one reader names the dead invoice (a stranger names Bob's invoice and leaves) or sleeping notes that never expire. Both are written down already.",
+  "At least one reader names a reorg after the keeper's software said a payout could no longer confirm.",
+  "At least one reader says that a pay note can be ended by its payout secret without the keeper having paid (SPEC 12.19), now with the keeper as the one who always knows that secret."
+ ]
+}

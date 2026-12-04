@@ -1,0 +1,5 @@
+A request for many new notes that is refused in its last check costs (entries) x (notes in the books), as often as it is sent.
+   1,000 entries,  1,000 notes in the books: refused after   0.08 s; the note is still live
+   2,000 entries,  1,000 notes in the books: refused after   0.14 s; the note is still live
+   4,000 entries,  1,000 notes in the books: refused after   0.29 s; the note is still live
+   4,000 entries,  4,000 notes in the books: refused after   1.19 s; the note is still live

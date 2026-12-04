@@ -1,0 +1,9 @@
+base: 60000 runs over seeds 11, 12, 13, 31, 32, 33, 34, 35, 36, 37, 38: 0 failed; 309321 demands judged; 100697 reorgs
+late: 3000 runs over seeds 7: 0 failed; 15737 demands judged; 5097 reorgs
+reorgs with a taller new fork, manycoins: 9000 runs over seeds 41, 42, 43, 44, 45, 46: 0 failed; 46664 demands judged; 16342 reorgs
+the project's reorgs, manycoins-projectreorgs: 6000 runs over seeds 51, 52, 53, 54: 0 failed; 31007 demands judged; 9809 reorgs
+marker: 3000 runs over seeds 7: 0 failed; 15114 demands judged; 5033 reorgs
+small: 11000 runs over seeds 21, 22, 7: 1 failed; 57287 demands judged; 18560 reorgs
+     fuzz_small_7.txt: run 1497: FAILED: an honest keeper that was awake got: OVERDUE: the window has passed with no answer; the user can take the marker back
+reorgs with a taller new fork, base: 3000 runs over seeds 5: 0 failed; 15663 demands judged; 5239 reorgs
+reorgs with a taller new fork, small: 3000 runs over seeds 5: 0 failed; 15910 demands judged; 5281 reorgs

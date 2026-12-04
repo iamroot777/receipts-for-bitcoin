@@ -1,0 +1,26 @@
+Part 1. A keeper that leaves the invoice payable, and stalls.
+1. Alice has her pay note for Bob's invoice and has opened her old secret. The keeper does not open k.
+2. Bob has seen no money. He pays his own deposit invoice. His wallet's rule U10 says it buys his note.
+   The keeper's node takes his payment.
+   The keeper's software sees its node was paid and tells the books. They open k.
+   Alice's pay note is dead. Bob's note is live.
+   Alice asks to have the invoice paid from her pay note. Refused: this note is dead, not live
+   Alice demands her pay note. The keeper shows k. Verdict: SETTLED. She is paid nothing for it.
+   As a default proof her demand fails: this is not a default. The marker's spend reads as: SETTLED: keeper showed the secret of the invoice it was asked to pay
+   Everything else is demanded and paid. Came in over Lightning: 130000 sats. Went out: 80000.
+   The keeper holds 50000 sats that nobody can claim. Audit: nothing wrong. Defaults: none.
+   Bob paid 50000 sats and holds a note for 50000. Alice's 50000 sats reached nobody.
+
+Part 2. An honest keeper, and a node that looks first and drops second, with a payment in between (assumed).
+1. Alice asks for a pay note. The node says the invoice is unpaid. Carol's payment arrives and is taken.
+   The node is told to drop the invoice. The books sign. Alice checks her notes and opens her old secret.
+   The keeper's software sees its node was paid and tells the books. They open k.
+   Alice's pay note is dead. Bob's note is live.
+   Alice asks to have the invoice paid from her pay note. Refused: this note is dead, not live
+   Alice demands her pay note. The keeper shows k. Verdict: SETTLED. She is paid nothing for it.
+   As a default proof her demand fails: this is not a default. The marker's spend reads as: SETTLED: keeper showed the secret of the invoice it was asked to pay
+   Everything else is demanded and paid. Came in over Lightning: 130000 sats. Went out: 80000.
+   The keeper holds 50000 sats that nobody can claim. Audit: nothing wrong. Defaults: none.
+
+Part 3. The proposal as written, and a node that looks and drops in one step.
+   Bob's payment of his own invoice fails: the payee knows no such invoice. Alice's pay note is still hers. Held.

@@ -1,0 +1,236 @@
+RECEIPTS FOR BITCOIN, prototype 2
+You cannot pay a keeper without getting its signed promise,
+and a broken promise proves itself on the chain.
+
+1. Pay for a promise
+--------------------
+  [ok] note-1: Alice locks 100000 sats to the note's activation hash  (block 143)
+  [ok] note-1: keeper collects, which opens the hash: the note is live  (block 144)
+       The note is 882 bytes. Alice holds it, the keeper's signature, and the opened secret.
+  [ok] note-0: Alice locks a deposit for a second note  (block 145)
+       This time the keeper never collects.
+  [no] Alice tries to take the deposit back at once
+         rejected: node: non-BIP68-final
+  [ok] after 12 blocks Alice takes it back; note-0 never went live  (block 158)
+
+2. Paid over Lightning, then a false demand
+-------------------------------------------
+  [ok] keeper pays Alice's own invoice (payment hash = the note's release hash)  (block 159)
+  [ok] Alice takes the payment, which opens her release secret  (block 160)
+       Later Alice claims she was never paid.
+  [ok] Alice posts a demand on note-1  (block 161)
+  [ok] answer: keeper shows a secret  (block 162)
+
+3. Paid on the chain the ordinary way, then a false demand
+----------------------------------------------------------
+  [ok] note-2: Alice locks 100000 sats to the note's activation hash  (block 163)
+  [ok] note-2: keeper collects, which opens the hash: the note is live  (block 164)
+  [ok] keeper pays note-2 with a plain payment to the note's own address  (block 165)
+  [no] a stranger tries to move that coin
+         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of 6b439730d5ed64fa63b9a16b2e8c1e003bdc173cb111ad661fd9331931f0701b (wtxid c5957e18e4e37f49f64f3e3ee8343b43eebacd7b755ecdbdf1d78558714d9868), spending 4418cbc38ef4c326b2590abcc2295c338c1dc51c5bfe9d1a84ea70ae4f704ba7:0
+  [ok] Alice moves it: the note's address is hers alone  (block 166)
+  [ok] Alice posts a demand on note-2 anyway  (block 167)
+  [ok] answer: keeper points at a payment already on the chain  (block 168)
+
+4. The keeper stalls, the user demands, the keeper pays
+-------------------------------------------------------
+  [ok] note-3: Alice locks 100000 sats to the note's activation hash  (block 169)
+  [ok] note-3: keeper collects, which opens the hash: the note is live  (block 170)
+  [ok] Alice posts a demand on note-3  (block 171)
+  [no] Alice tries to call it a default straight away
+         rejected: node: non-BIP68-final
+  [ok] answer: keeper pays 100000 sats to the note's address  (block 172)
+  [ok] Alice demands note-3 a second time  (block 173)
+  [ok] answer: keeper points at a payment already on the chain  (block 174)
+
+5. The keeper stays silent: default
+-----------------------------------
+  [ok] note-4: Alice locks 100000 sats to the note's activation hash  (block 175)
+  [ok] note-4: keeper collects, which opens the hash: the note is live  (block 176)
+  [ok] Alice posts a demand on note-4  (block 177)
+  [no] take the marker back before the window has passed
+         rejected: node: non-BIP68-final
+  [no] the same, claiming no wait is needed
+         rejected: node: mempool-script-verify-flag-failed (Locktime requirement not satisfied), input 0 of ebf1b64a3d519fd147c5d1e5b1779ddab9248825f84881a6fa653c3db891e5ab (wtxid 4056dcf671a84c02471975aca28608ae5c0df997ed5ee472b2d4466e10c66a6e), spending 8676075653563bdcf6cfda23e8c5fb73ea2b0a090d25d7e3c958fd964c8ca944:0
+  [no] a stranger takes the marker after the window
+         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of 84a3ffeac67c7bd654c7d0fcc3c09c71818b96d2980cdb3a90de279ddc02a595 (wtxid 9c2f593c69ab4554fd1c5d6d6a47a5dd393098b93bdb3d5b476d207d9286c399), spending 8676075653563bdcf6cfda23e8c5fb73ea2b0a090d25d7e3c958fd964c8ca944:0
+  [no] the keeper's key on the user's path
+         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of 9f1b7b9f6673a73366567c9be6514b919e23f39339211a970a8717350048361f (wtxid a93869a0bc3959b04d91f5ac4d758bf9df3e0f57958deef498bad707084c86f5), spending 8676075653563bdcf6cfda23e8c5fb73ea2b0a090d25d7e3c958fd964c8ca944:0
+  [ok] after 6 blocks of silence Alice takes the marker back  (block 183)
+       A 2521-byte file now proves this default to anyone who has block headers.
+
+6. Cheating answers are defaults the keeper signs itself
+--------------------------------------------------------
+  [ok] note-5: Alice locks 100000 sats to the note's activation hash  (block 184)
+  [ok] note-5: keeper collects, which opens the hash: the note is live  (block 185)
+       The chain accepts each of these: the marker only checks who spends it.
+       The watcher reads what the answer shows. See the report at the end.
+  [ok] demand A on note-5  (block 186)
+  [ok] keeper takes the marker and shows nothing  (block 187)
+  [ok] demand B on note-5  (block 188)
+  [ok] keeper shows a made-up secret  (block 189)
+  [ok] demand C on note-5  (block 190)
+  [ok] keeper pays one sat short  (block 191)
+  [ok] demand D on note-5  (block 192)
+  [ok] keeper pays the full amount to itself  (block 193)
+  [ok] demand E on note-5  (block 194)
+  [ok] keeper points at the payment it made for a different note  (block 195)
+  [ok] demand F on note-5  (block 196)
+  [ok] keeper points at a payment that does not exist  (block 197)
+  [ok] demand G on note-5  (block 198)
+  [ok] answer: keeper pays 100000 sats to the note's address  (block 199)
+
+7. Paying somebody else through the keeper
+------------------------------------------
+  [ok] note-6: Alice locks 100000 sats to the note's activation hash  (block 200)
+  [ok] note-6: keeper collects, which opens the hash: the note is live  (block 201)
+       Alice wants 30,000 sats of note-6 paid to Bob's invoice. The keeper signs two new notes:
+       one that only ends when the keeper shows the preimage of Bob's invoice, and one for the change.
+       Alice checks both, then opens note-6's release secret to the keeper. In that one step
+       note-6 ends and both new notes go live. Nobody has to go first.
+  [ok] keeper pays Bob's invoice  (block 202)
+  [ok] Bob takes the payment, which opens his secret  (block 203)
+       The keeper keeps Bob's secret to itself. Alice wants her proof of payment.
+  [ok] Alice posts a demand on note-6-pay  (block 204)
+  [ok] answer: keeper shows a secret  (block 205)
+       Bob's secret is now on the chain. Alice has her proof of payment.
+  [ok] Alice tries the old note-6 as well  (block 206)
+  [ok] answer: keeper shows a secret  (block 207)
+  [ok] Alice demands the change note  (block 208)
+  [ok] answer: keeper pays 70000 sats to the note's address  (block 209)
+
+8. Collect the old note on the chain, then try the new ones
+-----------------------------------------------------------
+  [ok] note-7: Alice locks 100000 sats to the note's activation hash  (block 210)
+  [ok] note-7: keeper collects, which opens the hash: the note is live  (block 211)
+       Alice has two new notes signed but never opens note-7's release secret.
+  [ok] Alice demands the old note-7  (block 212)
+  [ok] answer: keeper pays 100000 sats to the note's address  (block 213)
+       Now she opens the secret and demands the new notes too.
+  [ok] Alice demands note-7-a  (block 214)
+  [ok] answer: keeper points at a payment already on the chain  (block 215)
+  [ok] Alice demands note-7-b  (block 216)
+  [ok] answer: keeper points at a payment already on the chain  (block 217)
+
+9. A payment that fails is rolled into a new note
+-------------------------------------------------
+  [ok] note-8: Alice locks 100000 sats to the note's activation hash  (block 218)
+  [ok] note-8: keeper collects, which opens the hash: the note is live  (block 219)
+  [ok] keeper tries to pay the invoice  (block 220)
+  [ok] nobody claims it; the keeper takes its coin back  (block 233)
+       Alice opens the failed note's release secret: it ends, and a fresh note for the same money goes live.
+  [ok] Alice demands the fresh note  (block 234)
+  [ok] answer: keeper pays 100000 sats to the note's address  (block 235)
+  [ok] Alice tries the failed note too  (block 236)
+  [ok] answer: keeper shows a secret  (block 237)
+
+10. Being paid by somebody else while offline
+---------------------------------------------
+       Alice gave the keeper a release hash and a key in advance. Carol pays her through the keeper.
+  [ok] Carol pays the keeper's invoice for Alice  (block 238)
+  [ok] keeper collects; Carol's proof of payment is the secret that wakes Alice's note  (block 239)
+       Carol passes the note and the secret to Alice. The keeper says nothing arrived.
+  [ok] Alice posts a demand on note-9  (block 240)
+  [ok] answer: keeper pays 50000 sats to the note's address  (block 241)
+
+11. Demands that prove nothing
+------------------------------
+       Each of these is a real transaction on the chain. None of them can hurt the keeper.
+  [ok] a demand on note-0, which never went live  (block 242)
+  [ok] Alice even takes that marker back after the window  (block 248)
+       As a proof it fails: the note was never activated: the tag does not open `activate`, so nothing is owed yet
+  [ok] a demand on a note the keeper never signed  (block 249)
+  [ok] a demand on note-4 with the amount changed  (block 250)
+  [ok] note-10: Alice locks 100000 sats to the note's activation hash  (block 251)
+  [ok] note-10: keeper collects, which opens the hash: the note is live  (block 252)
+  [ok] a demand whose marker the keeper cannot spend  (block 253)
+  [ok] a demand with a marker below the agreed size  (block 254)
+  [ok] a demand whose note nobody publishes  (block 255)
+  [ok] and a proper demand on note-10, to show it was owed  (block 256)
+  [ok] answer: keeper pays 100000 sats to the note's address  (block 257)
+
+12. What the keeper refuses to sign
+-----------------------------------
+       The chain can only punish a keeper for what it signed. These refusals are what keep it safe.
+  [ok] note-11: Alice locks 100000 sats to the note's activation hash  (block 258)
+  [ok] note-11: keeper collects, which opens the hash: the note is live  (block 259)
+  [--] sign new notes worth more than the old one
+         refused: the new notes add up to more than the old one (rule K3)
+  [ok] note-11 is turned into two new notes, which sleep until Alice opens its release secret
+  [--] turn note-11 into new notes a second time
+         refused: this note was already turned into new notes (rule K2)
+  [--] also pay note-11 out over Lightning
+         refused: this note was turned into new notes; its release secret cannot also be paid out (rule K4)
+  [--] pay an invoice whose secret would wake those sleeping notes
+         refused: no single live note asked for this payment (rule K6)
+  [--] pay an invoice no live note asked for
+         refused: no single live note asked for this payment (rule K6)
+  [--] accept a release hash another note already uses
+         refused: that hash is already used by another note (rule K5)
+  [--] sign anything with a window longer than Bitcoin can enforce
+         refused: the window must be 1 to 65535 blocks; Bitcoin cannot enforce 70000 (rule K11)
+
+13. What the wallet refuses to take
+-----------------------------------
+       A watcher sees only what the keeper signed. Only the user's wallet knows what was agreed,
+       so these checks happen before a sat is paid or a secret is opened.
+  [ok] note-12: Alice locks 100000 sats to the note's activation hash  (block 260)
+  [ok] note-12: keeper collects, which opens the hash: the note is live  (block 261)
+  [--] Bob is handed a note made from Alice's note-12. Alice could void it by paying her own old address
+         refused: U5: `voids` names an address I do not hold the key to; whoever holds it could void this note
+  [--] a note to pay an invoice that is locked to the release hash of Alice's own note-10
+         refused: U4: `payout` is one of my own hashes; opening that secret later would end this note unpaid
+  [--] a note whose keeper may take 60,000 blocks, more than a year, to answer a demand
+         refused: U6: the window is 60000 blocks, I will wait at most 2016
+
+WATCHER REPORT: every demand on the chain, judged from the chain and the published notes
+----------------------------------------------------------------------------------------
+  block 161  note-1           SETTLED               keeper showed the user's release secret: paid over Lightning, or moved into new notes
+  block 167  note-2           PAID EARLIER          keeper pointed at an earlier payment of 100000 sats to the note's address
+  block 171  note-3           PAID                  keeper paid 100000 sats to the note's address in its answer
+  block 173  note-3           PAID EARLIER          keeper pointed at an earlier payment of 100000 sats to the note's address
+  block 177  note-4           DEFAULT               nobody answered for 6 blocks; the user took the marker back
+  block 186  note-5           DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 199
+  block 188  note-5           DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 199
+  block 190  note-5           DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 199
+  block 192  note-5           DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 199
+  block 194  note-5           DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 199
+  block 196  note-5           DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 199
+  block 198  note-5           PAID                  keeper paid 100000 sats to the note's address in its answer
+  block 204  note-6-pay       SETTLED               keeper showed the secret of the invoice it was asked to pay
+  block 206  note-6           SETTLED               keeper showed the user's release secret: paid over Lightning, or moved into new notes
+  block 208  note-6-change    PAID                  keeper paid 70000 sats to the note's address in its answer
+  block 212  note-7           PAID                  keeper paid 100000 sats to the note's address in its answer
+  block 214  note-7-a         VOID                  the note this one replaced was collected on the chain (100000 sats), so this one is void
+  block 216  note-7-b         VOID                  the note this one replaced was collected on the chain (100000 sats), so this one is void
+  block 234  note-8-again     PAID                  keeper paid 100000 sats to the note's address in its answer
+  block 236  note-8-pay       SETTLED               keeper showed the user's release secret: paid over Lightning, or moved into new notes
+  block 240  note-9           PAID                  keeper paid 50000 sats to the note's address in its answer
+  block 242  note-0           INVALID DEMAND        the note was never activated: the tag does not open `activate`, so nothing is owed yet
+  block 249  forged           INVALID DEMAND        the keeper never signed this note
+  block 250  note-4-inflated  INVALID DEMAND        the keeper never signed this note
+  block 253  note-10          INVALID DEMAND        the marker does not belong to this note, so the keeper could not have answered it
+  block 254  note-10          INVALID DEMAND        the marker holds 400 sats; the note asks for at least 1500
+  block 255  ?                UNKNOWN NOTE          nobody published a note for this demand, so it cannot be judged
+  block 256  note-10          PAID                  keeper paid 100000 sats to the note's address in its answer
+
+  The pointer at nothing (demand F on note-5) is a default to this watcher, which has the chain.
+  A checker with block headers only cannot tell: headers cannot show that a payment does not exist.
+
+SIZES
+-----
+  note                           882 bytes
+  demand                         212 vbytes
+  answer with a secret           190 vbytes
+  plain payment of one note      165 vbytes
+  answer with a pointer          191 vbytes
+  answer with a payment          253 vbytes
+  default                        141 vbytes
+  default proof                 2521 bytes
+  default proof, 12 levels      3995 bytes
+
+SUMMARY
+-------
+  85 transactions accepted, 7 rejected by the chain, chain height 261
+  28 demands judged: 1 DEFAULT, 6 DEFAULT (BAD ANSWER), 5 INVALID DEMAND, 7 PAID, 2 PAID EARLIER, 4 SETTLED, 1 UNKNOWN NOTE, 2 VOID
+  Every verdict matches what was expected.

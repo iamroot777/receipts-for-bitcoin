@@ -1,0 +1,8 @@
+  held: 9 other spellings of one note, all refused by Note.decode (one canonical form)
+  watcher: block  23  later          DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note. The note was paid later, in block 25
+  held: an answer that points at a payment confirmed only afterwards is a bad answer (watcher._lookup)
+  held: the keeper's signature on one answer does not open a second marker of the same note (Core's interpreter)
+  held: a marker spend with an extra witness item is refused, so the judge always sees three items (Core's interpreter)
+  held: a release secret given to the keeper before the note exists never makes it pay twice (most paid: 40000 of 40000)
+
+h01: five attacks tried, none worked.

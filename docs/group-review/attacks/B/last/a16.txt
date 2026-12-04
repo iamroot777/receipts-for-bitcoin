@@ -1,0 +1,2 @@
+5 blocks after the demand, with an answer of 321 vbytes: the 249 read {'PAID EARLIER'}, the one with a payment under way reads OPEN. Then its payment goes through, and the keeper shows the secret: {'PAID EARLIER'}, and SETTLED
+5 blocks after the demand, with an answer of 321 vbytes: the 249 read {'PAID EARLIER'}, the one with a payment under way reads OPEN. Then no miner takes the keeper's second answer, and the poster takes the marker back: {'PAID EARLIER'}, and DEFAULT

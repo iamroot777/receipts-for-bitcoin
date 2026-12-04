@@ -1,0 +1,14 @@
+run 4: deposit n16 brought in 8648 and had 10081 paid out
+run 11: deposit n12 brought in 58394 and had 67901 paid out
+run 17: deposit n1 brought in 56196 and had 112392 paid out
+run 24: deposit n20 brought in 33289 and had 66578 paid out
+run 25: deposit n11 brought in 42602 and had 85204 paid out
+run 29: deposit n22 brought in 17898 and had 35796 paid out
+run 61: deposit n8 brought in 25677 and had 51354 paid out
+run 85: deposit n7 brought in 14117 and had 17320 paid out
+run 96: deposit n14 brought in 17285 and had 34570 paid out
+   100 runs: 2419 demands judged, tightest 1; wrong so far: {'deposit n16 brought': 1, 'deposit n12 brought': 1, 'deposit n1 brought': 1, 'deposit n20 brought': 1, 'deposit n11 brought': 2, 'deposit n22 brought': 1, 'deposit n8 brought': 1, 'deposit n7 brought': 1, 'deposit n14 brought': 1}
+run 100: deposit n3 brought in 6446 and had 12892 paid out
+run 109: deposit n34 brought in 59984 and had 119968 paid out
+130 runs, seed 2, ['asis01']: 3096 demands judged, tightest -1; wrong: {'deposit n16 brought': 1, 'deposit n12 brought': 1, 'deposit n1 brought': 1, 'deposit n20 brought': 2, 'deposit n11 brought': 3, 'deposit n22 brought': 1, 'deposit n8 brought': 1, 'deposit n7 brought': 2, 'deposit n14 brought': 1, 'deposit n3 brought': 1, 'deposit n34 brought': 1}
+failed calls: {'chain.blocks_from': 3, 'chain.get_tx': 52, 'chain.height': 57, 'chain.outputs_to': 3, 'chain.spender': 75, 'chain.submit': 54, 'node.pay': 4, 'node.payments': 6, 'node.settled': 1}

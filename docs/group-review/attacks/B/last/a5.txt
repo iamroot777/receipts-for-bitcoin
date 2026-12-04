@@ -1,0 +1,15 @@
+what the keeper is left with after one group, at the fees the notes were signed for:
+   10 notes of 1,000, window 30, nothing in flight                            :   1 payments,  2,040 sats; answers    191 vbytes,    698; markers   4,200. The keeper:   +1,462. The attacker:   -6,305
+   10 notes of 1,000, window 30, each refused a block after the last          :  10 payments,  6,000 sats; answers    492 vbytes,  1,793; markers   4,200. The keeper:   -3,593. The attacker:   -6,305
+   10 notes of 1,000, window 30, each refused a block after the last, late ones paid together:   2 payments,  2,480 sats; answers    224 vbytes,    815; markers   4,200. The keeper:     +905. The attacker:   -6,305
+   50 notes of 1,000, window 80, nothing in flight                            :   1 payments,  8,440 sats; answers    191 vbytes,    698; markers  16,200. The keeper:   +7,062. The attacker:  -23,542
+   50 notes of 1,000, window 80, each refused a block after the last          :  50 payments, 30,000 sats; answers  1,812 vbytes,  6,593; markers  16,200. The keeper:  -20,393. The attacker:  -23,542
+   50 notes of 1,000, window 80, each refused a block after the last, late ones paid together:   2 payments,  8,880 sats; answers    225 vbytes,    815; markers  16,200. The keeper:   +6,505. The attacker:  -23,542
+  100 notes of 1,000, window 144, nothing in flight                            :   1 payments, 16,440 sats; answers    192 vbytes,    698; markers  31,200. The keeper:  +14,062. The attacker:  -45,087
+  100 notes of 1,000, window 144, each refused a block after the last          : 100 payments, 60,000 sats; answers  3,463 vbytes, 12,593; markers  31,200. The keeper:  -41,393. The attacker:  -45,087
+  100 notes of 1,000, window 144, each refused a block after the last, late ones paid together:   2 payments, 16,880 sats; answers    225 vbytes,    818; markers  31,200. The keeper:  +13,502. The attacker:  -45,087
+  250 notes of 1,000, window 288, nothing in flight                            :   1 payments, 40,440 sats; answers    192 vbytes,    698; markers  76,200. The keeper:  +35,062. The attacker: -109,724
+  250 notes of 1,000, window 288, each refused a block after the last          : 250 payments, 150,000 sats; answers  8,413 vbytes, 30,593; markers  76,200. The keeper: -104,393. The attacker: -109,724
+  250 notes of 1,000, window 288, each refused a block after the last, late ones paid together:   2 payments, 40,880 sats; answers    225 vbytes,    818; markers  76,200. The keeper:  +34,502. The attacker: -109,724
+the same notes, each demanded alone, for comparison:
+  100 notes of 1,000, window 144, alone, each refused a block after the last   :  68 payments, 45,920 sats; answers 19,100 vbytes, 60,000; markers 150,000. The keeper:  +44,080. The attacker: -227,091

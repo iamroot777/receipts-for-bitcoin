@@ -1,0 +1,13 @@
+Every call that the keeper's software makes to its chain or to its Lightning node fails, one at a time, in several scenes. (the hole of a01 is closed)
+  scene_demand: 24 calls, 48 failures tried, 0 went wrong
+  scene_demand + a reorg of 3 blocks: 24 calls, 48 failures tried, 0 went wrong
+  scene_small_marker: 19 calls, 38 failures tried, 0 went wrong
+  scene_small_marker + a reorg of 3 blocks: 19 calls, 38 failures tried, 0 went wrong
+  scene_request: 16 calls, 32 failures tried, 0 went wrong
+  scene_request + a reorg of 3 blocks: 16 calls, 32 failures tried, 0 went wrong
+  scene_lightning: 10 calls, 20 failures tried, 0 went wrong
+  scene_lightning + a reorg of 3 blocks: 10 calls, 20 failures tried, 0 went wrong
+  scene_lightning_look: 24 calls, 48 failures tried, 0 went wrong
+  scene_lightning_look + a reorg of 3 blocks: 24 calls, 48 failures tried, 0 went wrong
+  scene_inside: 2 calls, 4 failures tried, 0 went wrong
+  scene_inside + a reorg of 3 blocks: 2 calls, 4 failures tried, 0 went wrong

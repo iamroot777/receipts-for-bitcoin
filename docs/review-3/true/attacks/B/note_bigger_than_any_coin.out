@@ -1,0 +1,11 @@
+--- (a) the user asks for an on-chain withdrawal, then demands
+  keeper holds 8 coins, 8000000 sats on the chain; the note is for 2000000
+  withdraw_on_chain raised OverflowError: can't convert negative int to unsigned
+  books now: state='paying on chain' payout_at=None; audit=[]; coins left 7
+  books during the window: plans ['wait']; state='paying on chain' payout_at=None; audit=[]
+  user's take-back accepted: True; watcher: DEFAULT -- nobody answered for 12 blocks; the user took the marker back
+--- (b) the user only demands
+  keeper holds 8 coins, 8000000 sats on the chain; the note is for 2000000
+  the keeper's step raised 1 time(s): OverflowError: can't convert negative int to unsigned (in ser, btc.py)
+  books during the window: plans ['wait']; state='paying on chain' payout_at=None; audit=[]
+  user's take-back accepted: True; watcher: DEFAULT -- nobody answered for 12 blocks; the user took the marker back

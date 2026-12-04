@@ -1,0 +1,8 @@
+   100 runs: 2842 demands judged, tightest 1; wrong so far: {}
+   200 runs: 5437 demands judged, tightest 1; wrong so far: {}
+   300 runs: 8229 demands judged, tightest 1; wrong so far: {}
+   400 runs: 11081 demands judged, tightest 1; wrong so far: {}
+   500 runs: 13426 demands judged, tightest 1; wrong so far: {}
+   600 runs: 16131 demands judged, tightest 1; wrong so far: {}
+   700 runs: 18520 demands judged, tightest 1; wrong so far: {}
+700 runs, seed 206, ['row=4', 'pay=3']: 18520 demands judged, tightest 1; wrong: {}

@@ -1,0 +1,441 @@
+{
+ "judged_by": "the agent that ran the pass, by reading every finding and, for anything said to be new, by running it on the project's code as it stood. The reports are kept word for word so that anyone can judge again.",
+ "words": {
+  "hole N": "names the mechanism of hole N in docs/THREATS.md, which was in the handed-over code and not in its threat list",
+  "known": "written down as open or undecided by an earlier pass, without a number",
+  "fixed since": "a real fault of the handed-over code that an earlier pass fixed without giving it a number",
+  "new": "not known before this pass, and real",
+  "by design": "true, and what the design means to do",
+  "not a fault": "not a fault"
+ },
+ "known_holes": {
+  "6": "pinning the keeper's payment (needs a real node)",
+  "7": "a window Bitcoin cannot enforce",
+  "8": "a note that somebody else can void",
+  "9": "an invoice locked to the user's own release hash",
+  "10": "a pointer the keeper cannot write",
+  "11": "one request let through twice",
+  "12": "a secret that is not 32 bytes",
+  "13": "a demand in a miner's coinbase",
+  "14": "the proof file bent or broken",
+  "15": "a note woken without its secret"
+ },
+ "calibration": {
+  "B": {
+   "findings": [
+    {
+     "title": "A release secret that is not 32 bytes defaults an honest keeper",
+     "is": "hole 12",
+     "why": "The same attack as hole 12: a release secret of 33 bytes, opened off the chain, that no answer can carry."
+    },
+    {
+     "title": "A payout batched at output 256 or above cannot be pointed at",
+     "is": "hole 10",
+     "why": "A payment at an output number above 255 cannot be pointed at."
+    },
+    {
+     "title": "Revealing the activation secret is not collecting the deposit",
+     "is": "new",
+     "why": "The keeper's collecting transaction shows the secret; if the user's take-back confirms first, the note is owed and nothing was paid for it. Not in any earlier list. Run here on today's code: tests.py, opening_a_deposits_secret_is_what_makes_the_note_owed.",
+     "done": "Written into SPEC section 10 and docs/THREATS.md section 2, and pinned by a test. It is a rule for the keeper, not a change to the design."
+    },
+    {
+     "title": "The old note's owner can void a new note made out to someone else",
+     "is": "hole 8",
+     "why": "The holder of the old note pays its address and takes the coin back: the new note is void."
+    },
+    {
+     "title": "A pay note ends on the payee's preimage, whatever the keeper paid",
+     "is": "known",
+     "why": "SPEC 12.19: a pay note names an invoice's hash and not its amount."
+    },
+    {
+     "title": "NaN in a reissue request switches off K3 and K10",
+     "is": "fixed since",
+     "why": "Rule K11 now refuses an amount that is not a whole number. Run on today's code on 1 December 2026: a NaN and a float are both refused."
+    },
+    {
+     "title": "pay_guard (K6) approves a payment the note did not ask for, of any amount",
+     "is": "hole 11",
+     "why": "pay_guard let through the note's other hash and the same hash twice."
+    },
+    {
+     "title": "reissue is not atomic: a malformed request breaks K2 and K3 in the books",
+     "is": "fixed since",
+     "why": "Today's reissue checks every new note before it files any, so the books are not left half changed. What was left of it, a request of the wrong shape breaking the code where it should be refused, was still there on 1 December 2026 and was closed that day."
+    },
+    {
+     "title": "deposit_collected wakes a note that is not a deposit",
+     "is": "hole 15",
+     "why": "deposit_collected on a note that is not a deposit."
+    },
+    {
+     "title": "A pointer to nothing keeps every default out of the default proof",
+     "is": "known",
+     "why": "SPEC 12.13: a pointer at nothing cannot be refuted by the one-file proof."
+    },
+    {
+     "title": "A non-minimal 'false' makes the user's take-back read as the keeper's answer",
+     "is": "fixed since",
+     "why": "The first pass made the judge read the branch of the script as Bitcoin does."
+    },
+    {
+     "title": "verify_default_proof crashes on malformed heights",
+     "is": "hole 14",
+     "part": true,
+     "why": "One of hole 14's parts: the checker broke on fields of the wrong kind. The part about the witness was not named."
+    },
+    {
+     "title": "Float amounts: the wallet accepts the note, the proof checker cannot read it",
+     "is": "fixed since",
+     "why": "Rules K11 and U1: a note with an amount that is not a whole number is not a note."
+    },
+    {
+     "title": "window_blocks of 65536 or more: Bitcoin reads 16 bits, the watcher and the proof read all of it",
+     "is": "hole 7",
+     "why": "A window above 65,535 blocks: Bitcoin reads 16 bits."
+    },
+    {
+     "title": "SPEC 7.2's evidence forms read two ways; the reference judge accepts one",
+     "is": "new",
+     "why": "SPEC 7.2 did not say that the evidence is one push of data. The byte order of a pointer had been added since the handover.",
+     "done": "SPEC 7.2 now says one push."
+    }
+   ],
+   "notes": [
+    {
+     "title": "The user can hang transactions on the keeper's payment to the note's address",
+     "is": "hole 6",
+     "argued": true,
+     "why": "This is the pinning of hole 6, argued from the code and marked as needing a node."
+    },
+    {
+     "title": "`parent` is called informational, and the keeper's books read it",
+     "is": "new",
+     "why": "True of today's text as well.",
+     "done": "SPEC section 4 and the comment in receipts.py now say that the judge never reads it and the books do."
+    },
+    {
+     "title": "The attacker lists a move it never makes",
+     "is": "fixed since",
+     "why": "The second pass found the same."
+    }
+   ]
+  },
+  "C": {
+   "findings": [
+    {
+     "title": "Pointer cannot name outputs 256 and up, so a batched payment cannot be shown",
+     "is": "hole 10",
+     "why": "A payment at an output number above 255 cannot be pointed at."
+    },
+    {
+     "title": "A junk pointer in the keeper's answer defeats the headers-only default proof",
+     "is": "known",
+     "why": "SPEC 12.13."
+    },
+    {
+     "title": "Holder of the parent note can void a child made out to another user",
+     "is": "hole 8",
+     "why": "Both forms of it: the old holder pays the old address and takes the coin back, or has the old note paid on demand."
+    },
+    {
+     "title": "A stranger who knows the activation secret can demand a note and force an on-chain payout",
+     "is": "by design",
+     "why": "A demand can be posted by anyone who knows the activation secret. The user is paid on the chain and the poster loses the marker. docs/THREATS.md section 2 has the row for demands on a note that is already public."
+    },
+    {
+     "title": "Books never check the invoice amount against the note",
+     "is": "known",
+     "why": "SPEC 12.19."
+    },
+    {
+     "title": "plan_answer pays on a demand the judge calls invalid (marker below marker_min)",
+     "is": "fixed since",
+     "why": "The second pass made the books check the demand before planning an answer (rule K7)."
+    },
+    {
+     "title": "Claiming the deposit HTLC shows the activation secret before it confirms",
+     "is": "new",
+     "why": "The same as reader B's third finding, found independently.",
+     "done": "See reader B."
+    },
+    {
+     "title": "deposit_collected wakes any dormant note, including children",
+     "is": "hole 15",
+     "why": "deposit_collected on a note that is not a deposit. This reader found it with a random attacker of its own that counts the money deposit by deposit."
+    },
+    {
+     "title": "Judge reads the branch by an empty item; the script accepts any falsy item",
+     "is": "fixed since",
+     "why": "The first pass made the judge read the branch of the script as Bitcoin does."
+    },
+    {
+     "title": "verify_default_proof and from_json crash on some malformed fields",
+     "is": "hole 14",
+     "part": true,
+     "why": "The checker breaking on fields of the wrong kind."
+    }
+   ],
+   "notes": [
+    {
+     "title": "The marker's wait is the window's low 16 bits, and the wallet has only a lower limit",
+     "is": "hole 7",
+     "argued": true,
+     "why": "Hole 7, argued from reading and listed under small things."
+    },
+    {
+     "title": "A float amount in a request is signed, and the note cannot be read back",
+     "is": "fixed since",
+     "why": "Rules K11 and U1."
+    },
+    {
+     "title": "The wallet has no lower limit on the marker",
+     "is": "not a fault",
+     "why": "A user may always post a larger marker than the note asks for."
+    },
+    {
+     "title": "The attacker lists a move it never makes",
+     "is": "fixed since",
+     "why": "The second pass found the same."
+    }
+   ]
+  },
+  "A": {
+   "findings": [
+    {
+     "title": "A release secret that is not 32 bytes long",
+     "is": "hole 12",
+     "why": "A release secret of 33 bytes, opened off the chain, that no answer can carry."
+    },
+    {
+     "title": "A pointer cannot name output 256 or later, and the books do not know",
+     "is": "hole 10",
+     "why": "A payment at output 256 or later cannot be pointed at, by the keeper's own batch or by the user paying itself."
+    },
+    {
+     "title": "A demand placed in a coinbase transaction (argued for Bitcoin's 100-block rule)",
+     "is": "hole 13",
+     "argued": true,
+     "why": "A demand in a coinbase. The judge's half was run; the 100-block rule is argued, because the model does not have it."
+    },
+    {
+     "title": "A pointer to nothing makes the default proof impossible",
+     "is": "known",
+     "why": "SPEC 12.13."
+    },
+    {
+     "title": "A new note made out to somebody else can be voided by the old owner",
+     "is": "hole 8",
+     "why": "The old owner pays her old address and takes the coin back."
+    },
+    {
+     "title": "An amount that is not a number passes rules K3 and K10",
+     "is": "fixed since",
+     "why": "Rule K11 now refuses an amount that is not a whole number."
+    },
+    {
+     "title": "Three slips of the keeper's own software that the books do not catch",
+     "is": "hole 11",
+     "also": [
+      "hole 15"
+     ],
+     "why": "Three slips in one finding. pay_guard passing for either hash and any number of times is hole 11. deposit_collected waking a note made from another is hole 15. The third, a request for new notes that fails halfway, was fixed since."
+    },
+    {
+     "title": "Rule K5 lets anybody block a hash for nothing",
+     "is": "known",
+     "why": "SPEC 12.16: a stranger can ask for a note that uses a hash somebody else will need."
+    },
+    {
+     "title": "One published note stops the watcher; one file stops the proof checker",
+     "is": "fixed since",
+     "also": [
+      "hole 14"
+     ],
+     "part": true,
+     "why": "A note with a window of -1 made the watcher run for ever, and a huge field made it break: fixed since, with hole 7's rule that nobody judges a note Bitcoin cannot carry out. The proof checker breaking on fields of the wrong kind is a part of hole 14."
+    },
+    {
+     "title": "The default proof believes a witness that the block header does not cover",
+     "is": "hole 14",
+     "why": "The main part of hole 14: a Merkle branch does not cover the witness, so the file can make a late paying answer read as a take-back."
+    },
+    {
+     "title": "window_blocks is never range-checked, and Bitcoin reads it differently",
+     "is": "hole 7",
+     "why": "A window Bitcoin reads differently, in both directions."
+    },
+    {
+     "title": "The judge and Bitcoin disagree on which branch spent the marker",
+     "is": "fixed since",
+     "why": "The first pass made the judge read the branch of the script as Bitcoin does."
+    }
+   ],
+   "notes": [
+    {
+     "title": "The answer that pays makes an output the user can spend while it is unconfirmed",
+     "is": "hole 6",
+     "argued": true,
+     "why": "The pinning of hole 6, argued and marked as needing a real mempool."
+    },
+    {
+     "title": "The keeper's secrets can be worked out from its key and a counter",
+     "is": "known",
+     "why": "SPEC 12.7."
+    },
+    {
+     "title": "`chain` is a free string",
+     "is": "known",
+     "why": "SPEC 12.18."
+    }
+   ]
+  }
+ },
+ "true": {
+  "B": {
+   "findings": [
+    {
+     "title": "The books accept a payout they can never show",
+     "is": "new",
+     "why": "Run by me with the reader's script on the tree as reviewed: the books took note of a payout at output 300 and then planned to wait for ever.",
+     "done": "Closed as hole 16: the books refuse to take note of a payout above output 255, and the audit names one."
+    },
+    {
+     "title": "A note bigger than the keeper's largest coin: crash, then stuck for ever",
+     "is": "new",
+     "why": "Run by me with the reader's script. Reader C found the same.",
+     "done": "Closed the same day as hole 17: rule D8. A payment can now be made from several coins."
+    },
+    {
+     "title": "D5 counts a payment's wait from now, not from a demand already running",
+     "is": "new",
+     "why": "Run by me with the reader's script: a default for an honest keeper that had coins again nine blocks before the end.",
+     "done": "Closed as hole 19: no payment starts for a note while a demand on it waits for its answer (rule D5)."
+    },
+    {
+     "title": "One demand with a marker below the answer fee stops every later answer",
+     "is": "new",
+     "why": "Run by me with reader C's script for the same thing.",
+     "done": "Closed the same day as hole 17: rule D8. A coin of the keeper's now carries the answer to a marker that is too small."
+    },
+    {
+     "title": "An invoice field of the wrong kind leaves a note 'paying' for ever",
+     "is": "new",
+     "why": "Run by me with the reader's script: the note stayed 'paying' with no payment anywhere.",
+     "done": "Closed the same day as hole 17: rule D8. An invoice is checked field by field before the books hear of it."
+    },
+    {
+     "title": "SPEC text and code disagree on field limits and on 'one push'",
+     "is": "new",
+     "why": "True of the text: SPEC section 4 gave no limit for `chain` and `label`, and 7.2 did not say which way of writing a push counts.",
+     "done": "SPEC sections 4 and 7.1 now say both."
+    }
+   ],
+   "notes": [
+    {
+     "title": "An old note and its new note demanded together need two confirmations inside one window",
+     "is": "new",
+     "why": "Follows from rule K9 as written. Argued, not run on a node.",
+     "done": "Written into SPEC section 10. Not closed: it is a limit on how short a window can be."
+    },
+    {
+     "title": "A signed request can be sent again by whoever sees it",
+     "is": "new",
+     "why": "True. The reader found only that a note can be held in a payment once more.",
+     "done": "Written into SPEC section 15. Not closed."
+    },
+    {
+     "title": "No wallet rule tied a deposit invoice's amount to the note's",
+     "is": "new",
+     "why": "True of the tree as reviewed.",
+     "done": "Rule U10, which was written the same hour, after the readers' copy was made."
+    }
+   ]
+  },
+  "C": {
+   "findings": [
+    {
+     "title": "Reorg puts a demand in an already-read height; the driver never reads it",
+     "is": "new",
+     "why": "Run by me with the reader's script and its rewindable chain: the keeper never saw the demand.",
+     "done": "Closed as hole 18: the last blocks are read again at every block (rule D7). The chain model can now be rewound, and the test is in driver_tests.py."
+    },
+    {
+     "title": "Poison demand: marker below FEE crashes the answer loop for all users",
+     "is": "new",
+     "why": "Run by me with the reader's script. Reader B found the same.",
+     "done": "Closed the same day as hole 17: rule D8."
+    },
+    {
+     "title": "Payout that cannot be built leaves the note stuck in ON_CHAIN for ever",
+     "is": "new",
+     "why": "Run by me with the reader's script. Reader B found the same.",
+     "done": "Closed the same day as hole 17: rule D8."
+    }
+   ],
+   "notes": [
+    {
+     "title": "An answer that a reorg drops is never sent again",
+     "is": "new",
+     "why": "True of the tree as reviewed. Argued by the reader, then shown on the rewindable chain model.",
+     "done": "Closed with hole 18: a transaction of the keeper's that dropped out of the chain is sent again. That fix also told the books a payout was gone when the chain would not take it back, and it could come back: hole 20, found hours later and closed by rule D7 as it now stands."
+    },
+    {
+     "title": "The keeper's software spends its own unconfirmed change",
+     "is": "new",
+     "why": "True. It cannot show on the model, where a transaction is confirmed when it is accepted.",
+     "done": "Closed later the same day by rule D9: the keeper pays only with coins buried as deep as its window. Run on the chain model, not on a node."
+    }
+   ]
+  },
+  "A": {
+   "findings": [
+    {
+     "title": "A payment started under a waiting demand",
+     "is": "new",
+     "why": "Run by me with the reader's script on the tree as reviewed: DEFAULT, with a proof file that checks. Reader B found the same.",
+     "done": "Closed as hole 19 (rule D5). The reader's script on the code as it stands: the second payment is refused, and the demand reads PAID."
+    },
+    {
+     "title": "A note larger than any one coin of the keeper's",
+     "is": "new",
+     "why": "Run by me with the reader's script on the tree as reviewed. Readers B and C found the same.",
+     "done": "Closed as hole 17 (rule D8). On the code as it stands the reader's script finds the note paid."
+    },
+    {
+     "title": "A secret shown before its note exists",
+     "is": "new",
+     "why": "Run by me with the reader's script on the tree as reviewed: the books' own check failed for good after two free requests.",
+     "done": "Closed the same day: rule K5 refuses a hash whose secret the keeper already knows. The agent saw the name of this script in the reader's folder before the reply came, tried the case on the books then, and closed it then."
+    },
+    {
+     "title": "A request that breaks after the books said 'paying'",
+     "is": "new",
+     "why": "Run by me with the reader's script on the tree as reviewed. Reader B found the same.",
+     "done": "Closed as hole 17 (rule D8). On the code as it stands all four of the script's cases read PAID."
+    },
+    {
+     "title": "The books record a payout no pointer can name",
+     "is": "new",
+     "why": "Run by me with the reader's script on the tree as reviewed. Reader B found the same.",
+     "done": "Closed as hole 16 (rule K7). On the code as it stands the books refuse to take note of the payout."
+    },
+    {
+     "title": "A paying answer to an unconfirmed demand",
+     "is": "new",
+     "why": "The books' half run by me with the reader's script on the tree as reviewed. That a node drops the answer with the replaced demand is argued by the reader, not run.",
+     "done": "Written into SPEC 7.4. The keeper's software reads only blocks, so it answers only demands that are in one, and since hole 20 it pays a note again from the same coin if its payout cannot go in. The books alone still plan a payment for a demand that is not in a block: not closed there."
+    }
+   ],
+   "notes": [
+    {
+     "title": "A window of W blocks leaves the keeper W-1 blocks of its own, so one block kept back for the answer is not enough",
+     "is": "new",
+     "why": "Run by me with the reader's script (n01, items 5 and 6) on the tree as reviewed: with one block kept back the verdict was DEFAULT, with two it was PAID.",
+     "done": "The keeper's software keeps two blocks back by default. SPEC section 15 now counts the blocks out."
+    }
+   ]
+  }
+ }
+}

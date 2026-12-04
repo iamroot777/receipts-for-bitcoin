@@ -1,0 +1,5 @@
+A payment held over Lightning on a note with a long window keeps the keeper from paying a demand on a note with a short one.
+  the first note's window is 20, the honest user's 20: the payment on the first was held for 7 blocks of the demand's window; the demand on 50,000 reads PAID EARLIER; paid on the chain 50000; the keeper could spend 49,400 sats; audit []
+  the first note's window is 60, the honest user's 20: the payment on the first was held for 19 blocks of the demand's window; the demand on 50,000 reads DEFAULT; paid on the chain 0; the keeper could spend 100,000 sats; audit []
+     the keeper's log: could not pay a demand on note 'note-2': paying this now would take what notes with a payment under way, or a demand running, may need (rule D12)
+     afterwards the first user lets the payment go: its note is live, and it has lost nothing

@@ -1,0 +1,10 @@
+  watcher: block  23  sel            DEFAULT               nobody answered for 6 blocks; the user took the marker back
+  selector b''         signed by user: True, by keeper: False; proof file says: DEFAULT: nobody answered for 6 blocks; the user took the mar
+  watcher: block  30  sel            DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note
+  selector b'\x00'     signed by user: True, by keeper: False; proof file says: DEFAULT (BAD ANSWER): the keeper took the marker and showed 
+  watcher: block  37  sel            DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note
+  selector b'\x80'     signed by user: True, by keeper: False; proof file says: DEFAULT (BAD ANSWER): the keeper took the marker and showed 
+  watcher: block  44  sel            DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note
+  selector b'\x00\x00' signed by user: True, by keeper: False; proof file says: DEFAULT (BAD ANSWER): the keeper took the marker and showed 
+
+a09: a take-back signed by the user is reported as the keeper taking the marker.

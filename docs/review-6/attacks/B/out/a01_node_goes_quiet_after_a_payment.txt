@@ -1,0 +1,14 @@
+The keeper's node takes a payment and then goes quiet for a moment. The keeper pays the note a second time.
+  a demand, reply lost: after that look the chain holds [50000, 80000] sats for the two notes, and the books say ['live', 'live']
+     ["a transaction was handed to the chain, with no word back: ConnectionError: the connection broke before the node's reply", 'broke on paying what is due: ConnectionError: the node does not answer']
+     note-1: 50000 sats owed, 100000 paid on the chain, verdict PAID EARLIER; [('5f56041d8338', 0, 50000, 37, 'by the keeper'), ('f9df9a16757a', 0, 50000, 39, 'by the keeper')]
+     note-2: 80000 sats owed, 160000 paid on the chain, verdict PAID EARLIER; [('5f56041d8338', 1, 80000, 37, 'by the keeper'), ('f9df9a16757a', 1, 80000, 39, 'by the keeper')]
+     the books' own audit: []
+  a demand, reply given: after that look the chain holds [50000, 80000] sats for the two notes, and the books say ['live', 'live']
+     ['broke on paying what is due: ConnectionError: the node does not answer']
+     note-1: 50000 sats owed, 100000 paid on the chain, verdict PAID EARLIER; [('5f56041d8338', 0, 50000, 37, 'by the keeper'), ('f9df9a16757a', 0, 50000, 39, 'by the keeper')]
+     note-2: 80000 sats owed, 160000 paid on the chain, verdict PAID EARLIER; [('5f56041d8338', 1, 80000, 37, 'by the keeper'), ('f9df9a16757a', 1, 80000, 39, 'by the keeper')]
+     the books' own audit: []
+  a request: the user is told: ConnectionError: the node does not answer; the books say the note is live
+     paid on the chain 50000, and over Lightning 50000, for one note of 50000; audit []
+the keeper paid the same note twice in every one of these, and its own audit finds nothing wrong

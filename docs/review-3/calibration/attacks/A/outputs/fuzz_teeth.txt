@@ -1,0 +1,13 @@
+  unbroken keeper: no objection
+  caught  K2 off: a note can be turned into new notes twice   (run 56: endgame: the keeper paid out 469797 but only took in 402065)
+  caught  K3 off: new notes may add up to more than the old one   (run 2: after everything settled, note c6.1 (dormant) still gets the plan ('wait', 'my on-chain pa)
+  caught  K4 off: a release secret is paid out and also wakes new notes   (run 4831: demand: the keeper paid out 42344 but only took in 31127)
+  caught  K8 off: notes made from a collected note still wake   (run 4: endgame: the keeper paid out 543312 but only took in 524763)
+  caught  K9 off: a second demand is paid before the first payout confirms   (run 8: demand: the keeper paid out 184404 but only took in 92202)
+  caught  K9 off: a demand is paid on the chain while Lightning is in flight   (run 23: endgame: the keeper paid out 560252 but only took in 482661)
+  caught  payout guard off: any note can be paid on the chain, whatever its state   (run 0: payout: the keeper paid out 14233 but only took in 12265)
+  caught  secrets wake notes but end none   (run 19: endgame: the keeper paid out 247939 but only took in 241848)
+  caught  secrets of 33 bytes (a01)   (run 0: the keeper planned a secret the judge reads as DEFAULT (BAD ANSWER))
+  caught  payouts at output 256 (a02)   (run 0: ValueError: a pointer can name outputs 0 to 255 only)
+
+  every broken rule was noticed

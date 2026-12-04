@@ -1,0 +1,11 @@
+Hole 41 again, for demands with small markers: the work of one look still grows with the square of the demands.
+  markers of 1,500 sats, which pay for their answers:
+      100 demands in one block: the keeper's next look asks its node       401 things (    4 for each demand),   0.03 s, and answers 100
+      200 demands in one block: the keeper's next look asks its node       801 things (    4 for each demand),   0.06 s, and answers 200   x2.0
+      400 demands in one block: the keeper's next look asks its node     1,602 things (    4 for each demand),   0.13 s, and answers 400   x2.0
+      800 demands in one block: the keeper's next look asks its node     3,204 things (    4 for each demand),   0.26 s, and answers 800   x2.0
+  markers of 500 sats, which need a small coin each:
+      100 demands in one block: the keeper's next look asks its node    22,001 things (  220 for each demand),   0.04 s, and answers 32
+      200 demands in one block: the keeper's next look asks its node    84,001 things (  420 for each demand),   0.10 s, and answers 32   x3.8
+      400 demands in one block: the keeper's next look asks its node   328,002 things (  820 for each demand),   0.29 s, and answers 32   x3.9
+      800 demands in one block: the keeper's next look asks its node 1,296,004 things ( 1620 for each demand),   1.07 s, and answers 32   x4.0

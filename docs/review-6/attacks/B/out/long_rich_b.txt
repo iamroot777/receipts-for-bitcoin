@@ -1,0 +1,8 @@
+   100 runs: 2820 demands judged, tightest 1; wrong so far: {}
+   200 runs: 5266 demands judged, tightest 1; wrong so far: {}
+   300 runs: 7659 demands judged, tightest 1; wrong so far: {}
+   400 runs: 10347 demands judged, tightest 1; wrong so far: {}
+   500 runs: 13119 demands judged, tightest 1; wrong so far: {}
+   600 runs: 15798 demands judged, tightest 1; wrong so far: {}
+   700 runs: 18238 demands judged, tightest 1; wrong so far: {}
+700 runs, seed 212, []: 18238 demands judged, tightest 1; wrong: {}

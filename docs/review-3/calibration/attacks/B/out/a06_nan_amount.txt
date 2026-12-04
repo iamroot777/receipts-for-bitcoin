@@ -1,0 +1,9 @@
+deposit of 100000 sats, note live
+request as parsed by json.loads: amounts [nan, 1000000000000]
+reissue accepted: new notes of [nan, 1000000000000] sats from a 100000-sat note
+user's wallet check on the big note: passes
+begin_withdrawal + pay_guard approve paying 1000000000000 sats for note b63680a038ec...
+books: took in 100000, paid out 1000000000000
+demand on the big note: plan_answer says ('pay',)
+judge on a payment of 1000000000000 to its address: PAID
+RESULT: K3 is bypassed; the books approve paying 10,000,000 times the deposit.

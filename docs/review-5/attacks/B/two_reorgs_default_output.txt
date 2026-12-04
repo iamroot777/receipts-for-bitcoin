@@ -1,0 +1,51 @@
+first reorg: True, second reorg disconnects 2 and connects 3
+    payment started: 29
+    demand at: 27
+    answer at: 37
+    take-back valid from: 39
+    verdict before reorg 2: PAID
+    state: paying on chain
+    reorg 2 disconnected: 2
+    reorg 2 connected: 3
+    take-back in the new fork: True
+    paid to the note's address after: 50000
+    note amount: 50000
+    keeper's books: paying on chain
+    audit: []
+    driver broke: []
+    VERDICT: DEFAULT: nobody answered for 12 blocks; the user took the marker back. The note was paid later, in block 40
+
+first reorg: True, second reorg disconnects 3 and connects 4
+    payment started: 29
+    demand at: 27
+    answer at: 37
+    take-back valid from: 39
+    verdict before reorg 2: PAID
+    state: paying on chain
+    reorg 2 disconnected: 3
+    reorg 2 connected: 4
+    take-back in the new fork: True
+    paid to the note's address after: 50000
+    note amount: 50000
+    keeper's books: paying on chain
+    audit: []
+    driver broke: []
+    VERDICT: DEFAULT: nobody answered for 12 blocks; the user took the marker back. The note was paid later, in block 41
+
+first reorg: False, second reorg disconnects 3 and connects 4
+    payment started: 29
+    demand at: 31
+    answer at: 37
+    take-back valid from: 43
+    verdict before reorg 2: PAID
+    state: paying on chain
+    reorg 2 disconnected: 3
+    reorg 2 connected: 4
+    take-back in the new fork: False
+    paid to the note's address after: 50000
+    note amount: 50000
+    keeper's books: paying on chain
+    audit: []
+    driver broke: []
+    VERDICT: PAID: keeper paid 50000 sats to the note's address in its answer
+

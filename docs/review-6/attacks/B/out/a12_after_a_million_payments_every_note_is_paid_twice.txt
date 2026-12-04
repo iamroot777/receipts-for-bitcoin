@@ -1,0 +1,6 @@
+After its node's millionth payment the keeper's software calls every payment under way failed, and pays the note again.
+  payments the node had made before:         0: right after the request the books say 'paying'; paid over Lightning 50,000, on the chain 0, for one note of 50,000; the demand reads SETTLED; audit []
+  payments the node had made before:   999,999: right after the request the books say 'paying'; paid over Lightning 50,000, on the chain 0, for one note of 50,000; the demand reads SETTLED; audit []
+  payments the node had made before: 1,000,000: right after the request the books say 'live'; paid over Lightning 50,000, on the chain 50,000, for one note of 50,000; the demand reads PAID EARLIER; audit []
+  invoices the node had made before:   999,999: a deposit that was paid is 'live' in the books five blocks later
+  invoices the node had made before: 1,000,000: a deposit that was paid is 'dormant' in the books five blocks later

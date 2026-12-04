@@ -1,0 +1,22 @@
+=== a_request_sent_twice.py, under the proposal
+coins set aside once both payments have started: 0
+the second copy of a request was refused: this note is paying, not live
+the second copy of a request was refused: this note is paying, not live
+coins set aside now: 0, with 2 payments still under way
+the large withdrawal on the chain was paid
+verdicts on the two demands: ['PAID EARLIER', 'PAID EARLIER'] | the books' own check: []
+=== a_coin_freed_one_look_early.py, under the proposal
+X's payment starts at height 26. Y is demanded in block 27, and its answer waits:
+    signed the payment of note 'note-2'
+first reorg: 3 blocks out, 4 in. X's demand is in block 26, Y's in block 27, the tip is 29
+after the keeper looked: Y is open and X is open
+    signed the payment of note 'note-1'
+X's demand is in block 26 and its answer in block 35. The take-back is valid in block 40. Is the answer buried 3 deep before that: True
+second reorg: 2 blocks out, 3 in, the take-back among them
+verdict on X's demand: PAID EARLIER | on Y's: PAID EARLIER | the books' own check: []
+=== reorgs_that_keep_an_answer_out.py, under the proposal
+the demand is in block 28; the take-back is valid in block 41
+reorg 1: the answer was in block 33; 3 blocks out, 4 in; the tip is 36
+reorg 2: the answer was in block 37; 3 blocks out, 4 in; the tip is 40
+reorg 3: the answer was in block 41; 3 blocks out, 4 in; the tip is 44; the take-back is in
+verdict: DEFAULT | the books' own check: []

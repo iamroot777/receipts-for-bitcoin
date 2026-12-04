@@ -1,0 +1,5 @@
+first request fails with KeyError: KeyError('user') (not Refused)
+books after the failure: old note live, children filed 1, orphan state dormant, amount 60000
+second request accepted (K2 did not trip): a new note of 100000
+user opens the old release secret: 2 new notes live, owing 160000 sats on a 100000-sat deposit
+books approve withdrawing all of them: paid out 160000, took in 100000

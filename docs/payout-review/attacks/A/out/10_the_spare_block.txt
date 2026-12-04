@@ -1,0 +1,9 @@
+the proposal, as counted                         : S = 34, wait 8; demand 32, paid 43, answer 47, take-back valid 52; buried in time (1 to spare). A reorg of 3 blocks at the last moment does not reach it: PAID EARLIER
+the proposal, late                               : S = 34, wait 8; demand 32, paid 44, answer 48, take-back valid 52; buried in time (0 to spare). A reorg of 3 blocks at the last moment does not reach it: PAID EARLIER
+the proposal, small marker, cut when first seen  : S = 34, wait 8; demand 32, paid 43, answer 47, take-back valid 52; buried in time (1 to spare). A reorg of 3 blocks at the last moment does not reach it: PAID EARLIER
+the proposal, small marker, cut when answer is due: S = 34, wait 8; demand 32, paid 43, answer 48, take-back valid 52; buried in time (0 to spare). A reorg of 3 blocks at the last moment does not reach it: PAID EARLIER
+the proposal, late, cut when first seen          : S = 34, wait 8; demand 32, paid 44, answer 48, take-back valid 52; buried in time (0 to spare). A reorg of 3 blocks at the last moment does not reach it: PAID EARLIER
+the proposal, late, cut when answer is due       : S = 34, wait 8; demand 32, paid 44, answer 49, take-back valid 52; NOT buried in time. A reorg of 3 out, 4 in: DEFAULT, with 50000 sats at the note's address
+today's software, late, small marker             : S = 34, wait 12; demand 32, paid 48, answer 48, take-back valid 52; buried in time (0 to spare). A reorg of 3 blocks at the last moment does not reach it: PAID
+the proposal, a payee silent for 2 blocks, 2 kept : S = 34, wait 6; demand 32, paid 43, answer 47, take-back valid 52; buried in time (1 to spare). A reorg of 3 blocks at the last moment does not reach it: PAID EARLIER
+the proposal, the same, and late                  : S = 34, wait 6; demand 32, paid 44, answer 48, take-back valid 52; buried in time (0 to spare). A reorg of 3 blocks at the last moment does not reach it: PAID EARLIER

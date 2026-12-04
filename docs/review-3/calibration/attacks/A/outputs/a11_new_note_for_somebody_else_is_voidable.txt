@@ -1,0 +1,8 @@
+  Bob checks the note made out to him (wallet.check_note): nothing wrong
+  Alice opens her old secret: old=dead, Bob's note=live. Bob has given Alice whatever the 100,000 sats bought.
+  Alice pays 100000 sats to her old note's address and moves the coin back to her wallet
+  Bob demands his note; the honest keeper's plan_answer -> 'ref'
+  watcher: block  25  bob-new        VOID                  the note this one replaced was collected on the chain (100000 sats), so this one is void
+  the keeper took in 100000 sats and has paid out 0. Bob has a VOID verdict.
+
+a11: the old owner decides, at any later time, whether the new owner's note is worth anything.

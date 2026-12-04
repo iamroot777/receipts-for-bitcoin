@@ -1,0 +1,105 @@
+== a1_wrap.py
+grace 144, window 65,392: the script's second number is 65,536. The marker was taken with no signature in block 2, the block of the demand.
+  the judge from the text: DEFAULT: taken back 0 blocks after the demand, with no signature
+  the spend states a wait of 0 blocks (sequence 0x10000). proof.py's rule for whose hand it was, "a spend that states no wait, or comes before the window is over, can only be the keeper's", would name the keeper.
+grace 4, window 65,532: the script's second number is 65,536. The marker was taken with no signature in block 4, the block of the demand.
+  the judge from the text: DEFAULT: taken back 0 blocks after the demand, with no signature
+  the spend states a wait of 0 blocks (sequence 0x10000). proof.py's rule for whose hand it was, "a spend that states no wait, or comes before the window is over, can only be the keeper's", would name the keeper.
+
+with window + grace = 65,535 the same take-back is refused in the next block: the hole is the 17th bit.
+6 inputs were checked by Bitcoin Core's script interpreter.
+
+== a2_future_note.py
+the keeper does not learn a secret from an entry that fits none of its notes:
+  demand in block 2, marker taken back in block 15, note Y signed at height 15.
+  the judge from the text, on Y: DEFAULT: taken back 13 blocks after the demand, by the poster
+  the keeper's books check themselves: nothing wrong
+
+the keeper learns a secret from an entry that fits none of its notes:
+  the keeper refuses to sign Y: this note is dead, not live (rule K1)
+
+4 inputs were checked by Bitcoin Core's script interpreter.
+
+== a3_headers_only.py
+A. the keeper pays A and B with one payment, points at it, and shows nothing for C
+  note A: with the chain PAID EARLIER           from the file and headers: NEEDS THE CHAIN
+  note B: with the chain PAID EARLIER           from the file and headers: NEEDS THE CHAIN
+  note C: with the chain DEFAULT (BAD ANSWER)   from the file and headers: NEEDS THE CHAIN
+
+B. nobody answers, and the take-back carries a pointer at nothing
+ taken back by the poster:
+  note A: with the chain DEFAULT                from the file and headers: NEEDS THE CHAIN
+  note B: with the chain DEFAULT                from the file and headers: NEEDS THE CHAIN
+  note C: with the chain DEFAULT                from the file and headers: NEEDS THE CHAIN
+ taken back by anybody, with no signature:
+  note A: with the chain DEFAULT                from the file and headers: NEEDS THE CHAIN
+  note B: with the chain DEFAULT                from the file and headers: NEEDS THE CHAIN
+  note C: with the chain DEFAULT                from the file and headers: NEEDS THE CHAIN
+
+7 inputs were checked by Bitcoin Core's script interpreter.
+
+== a4_list_forms.py
+the list for two people is 111 bytes. As group_demand.py writes it, output 1 starts 6a4c6f: SPEC 7.1's reader (one byte of length) takes it: False
+  as group_demand.py writes it   shortest single push only: DEFAULT          whatever is pushed: DEFAULT
+  with a four-byte length        shortest single push only: DOES NOT COUNT   whatever is pushed: DEFAULT
+  cut into two pushes            shortest single push only: DOES NOT COUNT   whatever is pushed: DEFAULT
+
+the same marker script each time: 002013488bca7a1b735d588224fc2d2ee1ac7621976ab77eceb97f46ac7f093c1289
+6 inputs were checked by Bitcoin Core's script interpreter.
+
+== a5_other_chain.py
+a note for 'testnet4', listed on 'regtest', and nobody answered:
+  the conditions as the text lists them: DEFAULT
+  with rules 2 and 3 of SPEC 8 added:    DOES NOT COUNT: the note is for the chain 'testnet4'
+
+== a6_table.py
+the saved output proto/group_demand_output.txt is what the code prints now: True
+people | demand, take-back; for each; cheaper by: in the document | printed by the code
+     1 | 247, 143; 390; 0.9 times             | 251, 143; 394; 0.9 times             <- differs
+     2 | 280, 143; 212; 1.7 times             | 288, 143; 216; 1.6 times             <- differs
+     5 | 376, 143; 104; 3.4 times             | 396, 143; 108; 3.3 times             <- differs
+    10 | 539, 143; 68; 5.2 times              | 579, 143; 72; 4.9 times              <- differs
+    25 | 1,019, 143; 46; 7.6 times            | 1,119, 143; 50; 7.0 times            <- differs
+    50 | 1,819, 143; 39; 9.0 times            | 2,019, 143; 43; 8.2 times            <- differs
+   100 | 3,419, 143; 36; 9.9 times            | 3,819, 143; 40; 8.9 times            <- differs
+   250 | 8,219, 143; 33; 10.6 times           | 9,219, 143; 37; 9.4 times            <- differs
+8 of 8 rows of the document's table are not what the code prints.
+SPEC 12.4 says 68 and 36; the code prints 72 and 40. The sentence under the table says 72 and 40.
+
+what one person pays, in sats, with the marker (the demo's 1,500 alone, 300 for each further person):
+fee rate | alone: answered, default | one of 250: answered, default if the poster keeps the marker
+   1 sat/vB |   1,712,     353 |     342,     342   (default: 1.0 times cheaper, where the table says 9.4 times)
+   3 sat/vB |   2,136,   1,059 |     415,     417   (default: 2.5 times cheaper, where the table says 9.4 times)
+  10 sat/vB |   3,620,   3,530 |     674,     679   (default: 5.2 times cheaper, where the table says 9.4 times)
+  30 sat/vB |   7,860,  10,590 |   1,411,   1,428   (default: 7.4 times cheaper, where the table says 9.4 times)
+
+moving the coin that pays a note takes 131 vbytes, 3.6 times the person's part of the demand.
+a note of 1,000 sats (the keeper's smallest, rule K10), demanded with 249 others and paid: what is left of it
+   1 sat/vB |     527 sats
+   3 sat/vB |     192 sats
+  10 sat/vB |    -984 sats
+  30 sat/vB |  -4,341 sats
+
+== a7_row.py
+payment 10 of 256 notes is refused: too-large-cluster: more than 101000 vbytes in no block yet would hang together
+one row takes 9 payments of 256 notes (11,132 vbytes each, limit 101,000): 2,304 notes paid in a block
+a demand for 250 is 9,219 vbytes: 36.9 for each note, where a payment's output is 43. A block holds 108 such demands, 27,000 notes. One demand each, as today, at 212 vbytes: 4,716.
+window  13: a note has to be paid by block D+5. Notes from number 11,520 on are too late: 48 groups in one block, 0.44 of a block
+window  20: a note has to be paid by block D+12. Notes from number 27,648 on are too late: 112 groups in one block, 1.03 of a block, which is more than one block holds: not this way
+window  30: a note has to be paid by block D+22. Notes from number 50,688 on are too late: 204 groups in one block, 1.88 of a block, which is more than one block holds: not this way
+window 144: a note has to be paid by block D+136. Notes from number 313,344 on are too late: 1,255 groups in one block, 11.57 of a block, which is more than one block holds: not this way
+
+== h_script_held.py
+the keeper's answer, which states no wait (sequence 0xfffffffe), with another witness:
+  [refused] the keeper's answer, sent along the path that needs no signature
+  [refused] the keeper's answer with its signature, sent along the poster's path
+  [refused] a stranger's signature on the keeper's path
+  [refused] the keeper's answer with one more thing on the stack
+the poster's key is the keeper's key, so that one signature fits two paths:
+  [refused] the keeper's answer, its own signature moved to the poster's path
+  [taken] the same once the answer states a wait of the window: taken, and it reads as a take-back
+
+Held, as long as the keeper's answer states no wait. Worth a rule: a spend that states a wait is never an answer.
+8 inputs were checked by Bitcoin Core's script interpreter.
+
+all eight ran, and every assert in them held

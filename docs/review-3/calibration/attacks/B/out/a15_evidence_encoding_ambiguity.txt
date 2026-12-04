@@ -1,0 +1,2 @@
+three pushes    DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note
+internal order  DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note. Note: 100000 sats had already been paid to this note's address in block 17, so the keeper failed to say so, not to pay

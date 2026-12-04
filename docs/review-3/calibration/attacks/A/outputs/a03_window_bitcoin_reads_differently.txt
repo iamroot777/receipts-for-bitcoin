@@ -1,0 +1,18 @@
+--- case A: window = 2**40, a keeper that can never be in default ---
+  note signed with window_blocks = 1099511627776; wallet.check_note (min_window=6) objects to: nothing
+  the keeper stays silent. 300 blocks later the user tries to take the marker back with 16 different sequence/version settings:
+  every one is refused, each with: input 0: script check failed in Bitcoin Core's interpreter
+  watcher: block  23  w              OPEN                  keeper has 1099511627475 more block(s) to answer
+
+--- case B: window = 65536 + 2, read as 2 by Bitcoin ---
+  note signed with window_blocks = 65538; wallet.check_note (min_window=6) objects to: nothing
+  the user takes the marker back with sequence 2: accepted in block 25 (the demand was in block 23)
+  watcher: block  23  w              DEFAULT               nobody answered for 65538 blocks; the user took the marker back
+  proof.py on the same take-back: False -> the take-back does not carry the wait the note requires
+
+--- case C: window = 2**31, read as 'no wait' by Bitcoin ---
+  note signed with window_blocks = 2147483648; wallet.check_note (min_window=6) objects to: nothing
+  the user takes the marker back at once: accepted in block 24 (the demand was in block 23)
+  watcher: block  23  w              DEFAULT               nobody answered for 2147483648 blocks; the user took the marker back
+
+a03: the window in the note is not the window Bitcoin enforces, and no reader checks its range.

@@ -1,0 +1,3 @@
+the keeper's software: the payment could not be started: TimeoutError: no word back from the Lightning node
+the node listed no such payment, so the note is 'live' again and nothing is watched
+a deposit of 50000 sats: paid 50000 on the chain and 50000 over Lightning; books audit []

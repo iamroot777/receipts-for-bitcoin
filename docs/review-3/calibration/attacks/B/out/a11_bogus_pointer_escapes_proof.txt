@@ -1,0 +1,4 @@
+keeper answers with a pointer to a txid that does not exist: accepted in block 10
+watcher with the whole chain: DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note
+default proof: False: this is not a default. The marker's spend reads as: NEEDS THE CHAIN: the keeper points at an older payment; checking that needs the chain
+RESULT: the keeper paid nothing, answered nothing real, and no default proof exists.

@@ -1,0 +1,15 @@
+seed 500111: window 13; a reorg of 3 blocks from tip 31. The chain as it ended, blocks 22 to 35:
+    22: a coin from the faucet
+    23: DEMAND c9241d on note a565c3
+    24: PAYMENT of note a565c3
+    25: a coin from the faucet
+    26: DEMAND fadde8 on note a565c3
+    27: a coin from the faucet
+    28: DEMAND ea2104 on note a565c3
+    29: ANSWER (a pointer) to demand fadde8
+    30: empty
+    31: empty
+    32: empty
+    33: ANSWER (a pointer) to demand c9241d
+    34: ANSWER (a pointer) to demand ea2104
+    35: a coin from the faucet

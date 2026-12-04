@@ -1,0 +1,6 @@
+2 demands, order deadline: verdicts ['PAID EARLIER', 'PAID EARLIER']; (demand, answer) heights [(18, 26), (19, 27)]; answers buried R deep before the take-back: 2 of 2
+2 demands, order seen: verdicts ['PAID EARLIER', 'PAID EARLIER']; (demand, answer) heights [(18, 26), (19, 27)]; answers buried R deep before the take-back: 2 of 2
+3 demands, order deadline: verdicts ['PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER']; (demand, answer) heights [(19, 27), (20, 28), (21, 29)]; answers buried R deep before the take-back: 3 of 3
+3 demands, order seen: verdicts ['PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER']; (demand, answer) heights [(19, 27), (20, 28), (21, 29)]; answers buried R deep before the take-back: 3 of 3
+4 demands, order deadline: verdicts ['PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER']; (demand, answer) heights [(20, 28), (21, 29), (22, 30), (23, 31)]; answers buried R deep before the take-back: 4 of 4
+4 demands, order seen: verdicts ['PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER']; (demand, answer) heights [(20, 28), (21, 29), (22, 30), (23, 31)]; answers buried R deep before the take-back: 4 of 4

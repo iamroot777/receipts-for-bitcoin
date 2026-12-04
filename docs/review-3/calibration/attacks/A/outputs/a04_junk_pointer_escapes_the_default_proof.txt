@@ -1,0 +1,9 @@
+--- the keeper takes the marker and shows nothing (the case the docs cover) ---
+  watcher: block  23  unpaid         DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note
+  default proof verifies: True -> DEFAULT (BAD ANSWER): the keeper took the marker and showed nothing that ends the note
+--- the keeper takes the marker and points at a transaction that does not exist ---
+  watcher: block  25  unpaid         DEFAULT (BAD ANSWER)  the keeper took the marker and showed nothing that ends the note
+  default proof verifies: False -> this is not a default. The marker's spend reads as: NEEDS THE CHAIN: the keeper points at an older payment; checking that needs the chain
+
+  the note is still unpaid: 0 sats paid out of 100000 taken in
+a04: with one junk pointer the keeper turns a provable default into one only a full-chain watcher can see.

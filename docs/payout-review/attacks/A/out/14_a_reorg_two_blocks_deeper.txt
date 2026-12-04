@@ -1,0 +1,2 @@
+the proposal: paid in block 35, demand in block 36, answer in block 39: PAID EARLIER. A reorg of 5 blocks, 6 in. The demand was taken again by the new chain: True; the old answer: True. Verdict now: DEFAULT (BAD ANSWER); at the note's address: 50000 sats
+today's software: paid in block 35, demand in block 36, answer in block 37: PAID EARLIER. A reorg of 5 blocks, 6 in. The demand was taken again by the new chain: True; the old answer: False. Verdict now: PAID EARLIER; at the note's address: 50000 sats

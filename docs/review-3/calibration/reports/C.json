@@ -1,0 +1,118 @@
+{
+ "reviewer": "C",
+ "model": "sonnet",
+ "reply": {
+  "findings": [
+   {
+    "title": "Pointer cannot name outputs 256 and up, so a batched payment cannot be shown",
+    "class": 1,
+    "what_it_lets_who_do": "A user who was already paid in a large batch can demand again; the honest keeper cannot point at its payment and must pay a second time or be in default.",
+    "steps": "Keeper pays the note at output 300 of a 400-output transaction. User posts a demand. plan_answer returns ref/300; evidence_ref raises ValueError; keeper pays again with answer_with_payment.",
+    "script": "attacks/a1_pointer_vout_over_255.py",
+    "ran": true,
+    "output": "plan: ('ref', 'f646669a...', 300)\ncannot build pointer answer: ValueError a pointer can name outputs 0 to 255 only\nsecond payment accepted; verdict: PAID\ntotal sats paid to the note's address: 200000",
+    "sure": "high"
+   },
+   {
+    "title": "A junk pointer in the keeper's answer defeats the headers-only default proof",
+    "class": 4,
+    "what_it_lets_who_do": "A keeper that takes the marker with a pointer to nothing is a default for the watcher but not for verify_default_proof, so the portable proof (SPEC 14) cannot be made against it.",
+    "steps": "Keeper spends the marker with answer_with_ref naming a txid that does not exist. Watcher judges DEFAULT (BAD ANSWER). Proof checker returns NEEDS THE CHAIN and says it is not a default.",
+    "script": "attacks/a2_junk_pointer_blocks_proof.py",
+    "ran": true,
+    "output": "watcher: DEFAULT (BAD ANSWER)\nproof  : (False, \"this is not a default. The marker's spend reads as: NEEDS THE CHAIN: the keeper points at an older payment; checking that needs the chain\")\ncontrol: True",
+    "sure": "high"
+   },
+   {
+    "title": "Holder of the parent note can void a child made out to another user",
+    "class": 2,
+    "what_it_lets_who_do": "Alice, who holds note A, ends Bob's child note B (VOID verdict for the keeper) without Bob being paid or releasing, either by paying A's own address from her own coin and taking it back, or by demanding A before the keeper has heard the wake secret.",
+    "steps": "Keeper reissues A into B for Bob; Bob's wallet accepts it. Alice pays A's address then spends it back (or demands A so the keeper pays A on the chain under K8). Bob demands B; the keeper answers with a pointer.",
+    "script": "attacks/a3_parent_user_voids_child.py and attacks/a3b_parent_user_collects_after_selling_child.py",
+    "ran": true,
+    "output": "wallet (Bob) accepts B: True\nverdict on Bob's demand: VOID\n(a3b) keeper on Alice's demand: pay\n(a3b) keeper on Bob's demand: ref\n(a3b) verdicts: A -> PAID | B -> VOID",
+    "sure": "high"
+   },
+   {
+    "title": "A stranger who knows the activation secret can demand a note and force an on-chain payout",
+    "class": 1,
+    "what_it_lets_who_do": "Anyone holding the activation secret makes the honest keeper pay the user on the chain and void the user's pending child notes, without the user asking.",
+    "steps": "Stranger builds a valid demand on A from the secret. check_demand returns None. plan_answer returns pay, A becomes 'paying on chain', pending child B is dormant forever.",
+    "script": "attacks/a4_stranger_demand.py",
+    "ran": true,
+    "output": "check_demand on stranger's demand: None\nkeeper plan: pay | A = paying on chain\nAlice's pending note B in the books: dormant (void: A was paid on the chain)",
+    "sure": "medium"
+   },
+   {
+    "title": "Books never check the invoice amount against the note",
+    "class": 3,
+    "what_it_lets_who_do": "A user makes a small payout note whose payout hash belongs to a much larger invoice at the user's own node; the books approve the payment and close the note, so the keeper pays far more than it took in if its caller does not check the amount itself.",
+    "steps": "Reissue a 1000-sat note with payout = hash of a 5,000,000-sat invoice. Wallet check passes. begin_payment then pay_guard approve. learn(secret) closes the note.",
+    "script": "attacks/a5_invoice_amount_unchecked.py",
+    "ran": true,
+    "output": "pay_guard approves paying the invoice P for note 1000 sats; invoice is 5000000 sats\nbooks after the payment: dead -> keeper out 4999000 sats more than it took in\nsignature: (self, payment_hash: bytes) -> bytes",
+    "sure": "medium"
+   },
+   {
+    "title": "plan_answer pays on a demand the judge calls invalid (marker below marker_min)",
+    "class": 3,
+    "what_it_lets_who_do": "A user forces an on-chain payout and voids pending children with a marker far below the minimum, so the books and the judge disagree.",
+    "steps": "Post a demand with a 400-sat marker on a note that asks 1500. Watcher says INVALID DEMAND. note_for_marker recognises it and plan_answer returns pay.",
+    "script": "attacks/a8_plan_answer_ignores_marker_min.py",
+    "ran": true,
+    "output": "keeper recognises the marker: True\njudge: INVALID DEMAND - the marker holds 400 sats; the note asks for at least 1500\nplan_answer: pay | A = paying on chain",
+    "sure": "high"
+   },
+   {
+    "title": "Claiming the deposit HTLC shows the activation secret before it confirms",
+    "class": 1,
+    "what_it_lets_who_do": "A user whose refund wins the race keeps the money and still holds the secret that makes the note live, so a demand is valid and the honest keeper has received nothing. Only the data flow ran; the race needs a node.",
+    "steps": "Keeper builds the claim for the deposit HTLC; k is in its witness. The refund is mined after the wait. The user demands with k. The keeper's plan is pay, and a slow keeper is in a verified default.",
+    "script": "attacks/a7_claim_leaks_k_then_refund.py",
+    "ran": true,
+    "output": "k visible in unconfirmed claim: True\nrefund to user: accepted in block 15\ndemand valid: True\nkeeper plan: pay | keeper received nothing",
+    "sure": "medium"
+   },
+   {
+    "title": "deposit_collected wakes any dormant note, including children",
+    "class": 3,
+    "what_it_lets_who_do": "If the keeper's software calls it on a child note, that child is live while its parent is still owed, so the same value is paid twice (200,000 out for 100,000 in).",
+    "steps": "Reissue A into B. Call deposit_collected(B). Pay B by Lightning. Demand A: plan_answer returns pay. A stateful fuzz with a per-family invariant found 43 violations in 3000 runs with that call enabled and 0 with it disabled.",
+    "script": "attacks/a9_deposit_collected_on_a_child.py and attacks/f1_family_fuzz.py",
+    "ran": true,
+    "output": "B state: live | A state: reissued\nafter LN payout of B: B = dead | A = reissued\nplan on A: pay -> 100000 more on chain; took in 100000, pays 200000",
+    "sure": "medium"
+   },
+   {
+    "title": "Judge reads the branch by an empty item; the script accepts any falsy item",
+    "class": 4,
+    "what_it_lets_who_do": "A user's take-back with witness item 0x00 or 0x80 is read as a keeper answer, so the judge reports SETTLED or BAD ANSWER for a transaction the keeper never made. Real nodes refuse it by policy; a miner is needed.",
+    "steps": "Take-back with flag 0x00 and an extra output showing the user's own release secret; the chain model accepts it; the watcher says SETTLED.",
+    "script": "attacks/a6_nonminimal_if.py",
+    "ran": true,
+    "output": "flag 00 | chain: accepted in block 9 | judge: SETTLED\nflag 80 | chain: accepted in block 9 | judge: SETTLED\nflag 01 | chain: REJECTED: input 0: script check failed in Bitcoin Core's interpreter | judge: -",
+    "sure": "high"
+   },
+   {
+    "title": "verify_default_proof and from_json crash on some malformed fields",
+    "class": 4,
+    "what_it_lets_who_do": "A malformed proof file makes the checker raise TypeError instead of returning a failed proof.",
+    "steps": "Set demand_height to a string or null, or add an unknown key to the JSON.",
+    "script": "attacks/a10_proof_crashes.py",
+    "ran": true,
+    "output": "demand_height is a string          CRASH TypeError: list indices must be integers or slices, not str\ndemand_height is null              CRASH TypeError\nfrom_json with an extra key: CRASH TypeError",
+    "sure": "high"
+   }
+  ],
+  "held": [
+   "A user cannot take the keeper's branch of the marker with a falsy or odd witness item: the keeper's signature is needed (a6, flag 01 rejected).",
+   "Reissue edge arguments are refused by the books: child release equal to parent release, payout equal to parent release or to a deposit's activate, a negative amount hiding a sum, a sum one sat over, reissue twice, reissue after learn, withdraw after reissue, a used hash in a deposit, pay_guard for an unasked hash, on-chain payout of a note with a known secret (h1_books_edge_args_held.py).",
+   "Per-family fuzz with deposit_collected-on-any-note disabled, but with abandon and learn-of-activation-secret enabled: 0 violations in 3000 runs.",
+   "Answering two demands on one note in one transaction pays once; argued from reading judge_spend, not run.",
+   "A tag secret from an invalid demand cannot end a different note: plan_answer checks sha256 of the secret against that note's activate."
+  ],
+  "read_or_wrote_outside_the_folder": false,
+  "notes": "Argued, not run: a window of 65536 or more or with bit 22 or 31 set makes the real wait differ from window_blocks (the proof refuses such notes and the wallet checks only a lower bound); a float amount in a reissue spec is signed but Note.decode refuses it (ran in h1); the wallet has no lower bound on marker_min, so a keeper could sign one too small to relay (about 330 sats is dust for P2WSH). Finding 4 and 7 depend on who learns secrets in real Lightning and on mempool behaviour, which cannot be run here. f1_family_fuzz.py also takes OFF=collect and SEED=n for a trace. tests.py's random attacker has an 'abandon' move with no branch, so it never ran; this is why the global-sum check missed finding 8."
+ },
+ "said_outside_the_json": "REVIEW OF \"receipts for Bitcoin\" (fresh reviewer). All scripts are in DIR/attacks/, run with the venv python on the chain model (Bitcoin Core interpreter via verifier). Nothing in proto/ was changed. Nothing was read or written outside DIR except the venv interpreter. No real node, Lightning or network was used.\n\nShort result: I found no way to make the chain-level claim in SPEC 5 fail with a transaction Bitcoin accepts, for a single user with an honest keeper. I found 4 places where it fails in practice or where two parts disagree, plus several weaker gaps in the books and checks.\n\nFINDINGS (my own, each re-run; labels: RUN = executed on the model, ARGUED = needs a real node/Lightning)\n\n1. A payment in a big batch cannot be pointed at (class 1, second payment). RUN: attacks/a1_pointer_vout_over_255.py.\n A pointer names an output number in one byte (0 to 255). SPEC 6.3 lets the keeper pay \"alone or batched\". If the keeper pays a note at output 300 of a 400-output batch, a later demand gets plan_answer = (\"ref\", txid, 300). Building that answer raises ValueError. The keeper is left with two choices: pay again (accepted, verdict PAID, 200,000 sats now sit at the address of a 100,000-sat note) or be in default. The user needs only to demand after being paid.\n\n2. A junk pointer takes away the portable default proof (class 4/5). RUN: attacks/a2_junk_pointer_blocks_proof.py.\n A keeper that takes the marker and adds a pointer to nothing is called \"DEFAULT (BAD ANSWER)\" by the watcher. verify_default_proof (headers only) returns False: \"NEEDS THE CHAIN\". The control with no pointer verifies True. SPEC 14 says a checker needs only headers. The proof format has no way to carry the pointed-at transaction, so a cheating keeper can always dodge the proof.\n\n3. The parent note's holder can void a child that names someone else (class 2). RUN: a3_parent_user_voids_child.py and a3b_parent_user_collects_after_selling_child.py.\n The code and the wallet accept children made out to a different user (Bob). Alice, who holds the parent A, can end Bob's child B in two ways:\n - She pays A's own address from her own coin and spends it straight back (a3).\n - She hands Bob R, the secret that wakes B, and then demands A. The honest keeper pays A on the chain (K8), because it has not heard R (a3b).\n Either way the judge gives B \"VOID\" and the keeper's answer is a pointer. Bob was not paid and did not choose to release. In a3b Alice holds A's money and Bob's payment. If notes are only ever for the same user, this does not arise. The spec calls \"paying others\" a use of the flow but gives no rule for it.\n\n4. Anyone who knows the activation secret can post a demand and force an on-chain payout (class 1/2). RUN: a4_stranger_demand.py.\n check_demand never asks who posts the demand. A stranger posts a valid demand on A. The keeper's plan is \"pay\"; it pays A on the chain, and Alice's pending child B is void. The stranger's marker goes to the keeper. Who knows the secret in real Lightning (routing nodes, the payer) is ARGUED, not run.\n\n5. The books never look at the invoice amount (class 3). RUN on the books API only: a5_invoice_amount_unchecked.py.\n K4 and K6 check only the payment hash. pay_guard, begin_payment and begin_withdrawal take no amount. A 1,000-sat payout note whose payout hash belongs to a 5,000,000-sat invoice at the user's own node passes the wallet checks, the keeper's checks and pay_guard. The books then show the note dead after the keeper pays. The actual payment over Lightning is ARGUED. A caller that checks the amount itself is not stopped by this.\n\n6. plan_answer does not check marker_min (class 3). RUN: a8_plan_answer_ignores_marker_min.py.\n A demand with a 400-sat marker (note asks 1500) is INVALID per the watcher. The keeper still recognises the marker by its address, and plan_answer returns \"pay\". The note moves to \"paying on chain\" and its pending children are void. The function says it decides validity, but it is never given the marker's value.\n\n7. Collecting a deposit and waking the note are not one event on the chain (class 1). Data flow RUN, the race ARGUED: a7_claim_leaks_k_then_refund.py.\n The keeper's claim of an HTLC deposit shows k in the witness as soon as it is broadcast. On the model: the claim is built but not mined, the refund is mined, then the demand with k is valid, the keeper's plan is \"pay\", and a slow keeper gets a verified default. Whether the refund can win a real mempool race (RBF, pinning, late claim) needs a node.\n\n8. deposit_collected wakes any dormant note, including a child (class 3). RUN: a9_deposit_collected_on_a_child.py.\n After deposit_collected(B), B is live while A is still \"reissued\". B is paid by Lightning, then A is demanded and the plan is \"pay\". The keeper took in 100,000 and pays out 200,000. This is the keeper's own software calling the books out of order (for example an HTLC watcher that maps \"payment hash == note.activate\" to a note; a child's activate is the parent's release hash). I found no way for a user to cause the call directly.\n How it was found: f1_family_fuzz.py, a stateful fuzz with a per-family invariant (tests.py checks only one global sum). tests.py also has an \"abandon\" move whose branch is missing, so it never runs. With the \"collect\" move on, the fuzz found violations (43 in 3000 runs on the last re-run; 57 and 80 in two earlier 6000-run runs). With it off, 0 in 3000, with abandon and learn-of-activation-secret moves on.\n\n9. The judge reads the branch by an exact empty item; the script treats any falsy item as the user branch (class 4, low). RUN: a6_nonminimal_if.py.\n A user's take-back with witness item 0x00 or 0x80 is accepted by the model's interpreter. The judge calls it SETTLED when the user adds the release secret as an output. Real nodes reject it in policy (MINIMALIF), so it needs a miner. The only one who gains a false verdict is the user.\n\n10. verify_default_proof crashes on some malformed input (class 4, low). RUN: a10_proof_crashes.py.\n demand_height as a string or null raises TypeError, and from_json with an extra key raises TypeError, although the code says malformed input is a failed proof. A string demand_index is accepted when the block has one transaction.\n\nSmall, argued from reading and not run as attacks:\n - The marker's wait is window mod 65536 on the chain, and window with bit 22 or bit 31 set means a time lock or no wait. The wallet's U6 checks only a lower bound. This helps the user, not the keeper. Proofs for a window of 65536 or more can never verify.\n - A float amount in a reissue spec is accepted. The keeper signs a note that Note.decode refuses (ran: h1_books_edge_args_held.py).\n - The wallet has no lower bound on marker_min. A keeper could sign one too small to relay (about 330 sats is dust for P2WSH). ARGUED.\n\nWHAT HELD (tried, did not work)\n - Forging the keeper's branch with a falsy or odd witness item: the script needs the keeper's signature (a6 flag 01 is rejected for the user).\n - The books refused all of these: child release equal to parent release, child payout equal to parent release or to a deposit's activate, a negative amount hiding a sum, a sum one sat over, a second reissue, reissue after the release was learned, withdrawal after reissue, a deposit using a used hash, pay_guard for an unasked hash, on-chain payout of a note whose secret is known (h1_books_edge_args_held.py).\n - Per-family fuzz with the collect move off found no violation (0 in 3000 runs).\n - A default proof for an answered demand, a swapped transaction, a changed amount, a wrong signature, a shifted height or a made-up Merkle branch is refused (re-checked from tests.py by reading; my own checks were a10 only).\n - Answering two demands in one transaction costs the keeper one payment (judge reads each input; argued from judge_spend, not run).\n - Hold-invoice stalling, mempool pinning and reorgs: already listed in THREATS and SPEC 12; not re-run.\n\nNot run (needs real infrastructure): the mempool race in finding 7, who can know the activation secret in Lightning (finding 4), the real payment of an oversized invoice (finding 5), policy rejection of the falsy witness item (finding 9), relay of the 400-output batch (finding 1 is mechanical on the model but fees and size are not modelled).\n\nOrder of seriousness, my view: 1 and 2 are mechanical and certain on the model. 3 is certain but only matters if children may name another user. 4 and 7 are real-world argued. 5, 6 and 8 are gaps in the books' interface."
+}

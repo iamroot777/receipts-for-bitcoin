@@ -1,0 +1,15 @@
+the same list, the same keeper, four graces:
+  grace        144: marker e7c1d53e0a42c6d7...
+  grace        143: marker e5748abb22ce9fe8...
+  grace       1008: marker 272445cf192a8bbe...
+  grace 2147483648: marker 542a79129a96bf20...
+
+  a list with a window of 144, and a marker with a grace of 143:
+      the honest keeper, which expects 144: 'the marker does not belong to that keeper and that list': it never saw a demand
+      anybody takes the marker 287 blocks after the demand; judge (b): DEFAULT
+
+  a list with a window of 144, and a marker with a grace of 2147483648:
+      the honest keeper, which expects 144: 'the marker does not belong to that keeper and that list': it never saw a demand
+      anybody takes the marker 1 blocks after the demand; judge (b): DEFAULT
+
+  2^31 is the bit that switches a relative wait off (BIP112): hole 7 again, through the second number.

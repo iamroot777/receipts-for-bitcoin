@@ -1,0 +1,82 @@
+{
+ "reviewer": "B",
+ "model": "opus",
+ "reply": {
+  "findings": [
+   {
+    "title": "The books accept a payout they can never show",
+    "class": 1,
+    "what_it_lets_who_do": "If the keeper's own software pays a note at output 300 of a batch, the books accept the record without complaint. They then plan 'wait' for every demand on that note, and on every note made from it, for ever. The user was paid in full and still gets a DEFAULT each time.",
+    "steps": "Pay a note in full at output 300 of a batch. record_on_chain_payment(h, txid, 300) is accepted and audit is []. The user demands. plan_answer says 'wait' at every block (keeper.py 420-424; 426-431 for a note made from it). The user takes the marker back: DEFAULT. The same flow at output 0 gives PAID EARLIER and VOID. The 255 limit itself is known (hole 10, K7). What is new is that keeper.py 303-308 stores the unshowable payout instead of refusing it, and audit does not see it. SPEC 5 line 139 and the TERMS inside every note put no output-number limit on 'ended by payment'.",
+    "script": "attacks/batched_payout_past_255.py",
+    "ran": true,
+    "output": "--- keeper's on-chain payout at output 300\n  record_on_chain_payment(..., vout=300): accepted; audit: []\n  the user can move the payout: True\n  A, the paid note demanded: plans over the window ['wait']; take-back accepted: True\n  A verdict: DEFAULT -- ... Note: 50000 sats had already been paid to this note's address in block 2, ...\n  B, the new note demanded after the old was paid: plans ['wait']; take-back accepted: True\n  B verdict: DEFAULT; audit at the end: []\n(control at output 0: A PAID EARLIER, B VOID)",
+    "sure": "high"
+   },
+   {
+    "title": "A note bigger than the keeper's largest coin: crash, then stuck for ever",
+    "class": 1,
+    "what_it_lets_who_do": "An honest user whose note is bigger than the keeper's largest single coin gets a DEFAULT from an honest keeper that holds four times the amount. The driver pays from one coin. The change comes out negative and raises OverflowError after the books were told 'paying on chain' and before they are told anything else. The coin it took is also lost from the driver's list.",
+    "steps": "The keeper has 8 coins of 1,000,000. A user deposits 2,000,000 over Lightning. (a) withdraw_on_chain, or (b) only a demand. pay_note / answer_with_payment (receipts.py 495 / 463) make a negative output, and btc.py 229 raises. driver.py 185 and 256 are outside the try that handles 'no coin'. The books stay ON_CHAIN with payout_at None, audit [], plan 'wait'. Take-back: DEFAULT. This breaks D7 as written: 'A payout that could not be sent is told to the books as never sent' (SPEC 617-619).",
+    "script": "attacks/note_bigger_than_any_coin.py",
+    "ran": true,
+    "output": "  keeper holds 8 coins, 8000000 sats on the chain; the note is for 2000000\n  withdraw_on_chain raised OverflowError: can't convert negative int to unsigned\n  books now: state='paying on chain' payout_at=None; audit=[]; coins left 7\n  books during the window: plans ['wait']; state='paying on chain' payout_at=None; audit=[]\n  user's take-back accepted: True; watcher: DEFAULT -- nobody answered for 12 blocks; the user took the marker back\n(b) the keeper's step raised 1 time(s): OverflowError ... then the same DEFAULT",
+    "sure": "high"
+   },
+   {
+    "title": "D5 counts a payment's wait from now, not from a demand already running",
+    "class": 1,
+    "what_it_lets_who_do": "If one paying answer could not be sent (no coin that block), the note is owed again while its demand keeps running. The note's user can then ask for a Lightning withdrawal to its own node with the longest wait D5 allows. It holds the payment until the block where the take-back opens: DEFAULT. Without that request the keeper, whose coins were back 9 blocks before the deadline, pays.",
+    "steps": "Window 12, answer_margin 2, so longest_wait is 10. Demand at block 6. The keeper has no coin for blocks 6 to 8, so the note is 'live' again (driver D7). At block 8 the user sends a signed withdraw with final_wait 10 to its own holding node. D5 (driver.py 166, longest_wait from line 91) accepts. The payment is locked until block 18. Coins are back at block 9. K9 makes the keeper wait for the payment. The take-back at block 18 is accepted. SPEC 612 says: 'Never start a payment that could still be open when an answer is due.'",
+    "script": "attacks/lightning_after_demand.py",
+    "ran": true,
+    "output": "--- control: no Lightning request\n  at block 10: user's take-back accepted: False; watcher: PAID; ...\n--- attack: ...\n  demand at block 6; at block 8 the books say the note is 'live'; log: \"could not pay a demand on note 'd5 note': the keeper has no coin left to pay with\"\n  user asks for a Lightning withdrawal with a wait of 10 (D5 allows 10): accepted; payment locked until block 18; the take-back opens at block 18\n  coins back at block 9\n  at block 18: user's take-back accepted: True; watcher: DEFAULT; books: 'paying'; audit []",
+    "sure": "high"
+   },
+   {
+    "title": "One demand with a marker below the answer fee stops every later answer",
+    "class": 1,
+    "what_it_lets_who_do": "This needs the keeper's own marker_min to be below the fee its answers pay (SPEC 12.14 says fees can rise past it). Then any user with a note can post a valid demand at marker_min. Building the answer raises OverflowError at every block. The demand is never dropped, and every demand read after it is never reached. Other users' notes, which the keeper would have paid, end in DEFAULT. What is new is the crash and the blocking, not the fee economics.",
+    "steps": "Keeper with marker_min 500 against the flat FEE of 600. User A's note is already ended. A demands at 500 sats. User B demands its owed note with a 5,000-sat marker. driver._answer_demands builds answer_with_secret (receipts.py 437), whose output is negative. step() raises 11 times over B's window. Both take-backs are accepted: A DEFAULT, B DEFAULT.",
+    "script": "attacks/small_marker_stops_all_answers.py",
+    "ran": true,
+    "output": "  keeper: marker_min 500, answer fee 600; A's note is 'dead', B's is 'live'\n  A's demand valid to the watcher: OPEN; B's: OPEN\n  the keeper's step raised 11 times over the window; first: OverflowError: can't convert negative int to unsigned\n  take-backs accepted: A True, B True\n  watcher: A DEFAULT (a note the keeper had ended), B DEFAULT (a note the keeper would have paid)",
+    "sure": "high"
+   },
+   {
+    "title": "An invoice field of the wrong kind leaves a note 'paying' for ever",
+    "class": 1,
+    "what_it_lets_who_do": "A note's own user, sending a correctly signed withdrawal whose invoice has final_wait None or '10', makes driver._pay raise TypeError after begin_withdrawal has set the note to 'paying'. Only Refused rolls back (driver.py 170). The books stay 'paying' with no payment sent or watched, so every demand waits (K9) and ends in DEFAULT. A user can buy a provable default with the smallest note.",
+    "steps": "Make a live note. Send withdraw with Invoice(final_wait=None), signed by the note's key, so D6 is met. TypeError comes from driver.py 166. The books say state 'paying', guarded False, 0 flights, audit []. Demand: plans ['wait'], take-back accepted, DEFAULT. Control: final_wait 11 is Refused and rolled back, and the demand is PAID.",
+    "script": "attacks/invoice_field_of_wrong_kind.py",
+    "ran": true,
+    "output": "--- invoice final_wait = None\n  withdraw with final_wait=None: TypeError: '>' not supported between instances of 'NoneType' and 'int'\n  books: state='paying' paying=release hash guarded=False; payments the driver watches: 0; keeper's payments sent: 0; audit []\n  demand: plans ['wait']; take-back accepted: True; watcher: DEFAULT\n(control final_wait=11: Refused (rule D5) ... watcher: PAID)",
+    "sure": "medium"
+   },
+   {
+    "title": "SPEC text and code disagree on field limits and on 'one push'",
+    "class": 5,
+    "what_it_lets_who_do": "SPEC 4 sets no length on chain or label, but note_problem refuses more than 32 or 80 characters. SPEC 7.1 and 7.2 say 'one push', but parse_tag and parse_evidence take only a push whose opcode is its own length. A demand tagged with OP_PUSHDATA1 is valid Bitcoin and invisible to this watcher and keeper. An answer showing the true release secret with OP_PUSHDATA1 (40 bytes, inside the 40-byte rule) is judged BAD ANSWER. A second implementation that follows the text would give different verdicts.",
+    "steps": "note_problem on a 33-character chain and an 81-character label. A demand and an answer written with OP_PUSHDATA1, both accepted by the chain model. parse_tag and parse_evidence return None; judge_spend gives BAD ANSWER.",
+    "script": "attacks/spec_text_vs_code.py",
+    "ran": true,
+    "output": "  chain of 33 characters: note_problem -> '`chain` is not one line of plain text of at most 32 characters'\n  tag script 39 bytes; chain model accepts the transaction: True\n  parse_tag -> None; watcher row -> None\n  evidence script 40 bytes (SPEC 7.1: at most 40); chain model accepts: True\n  parse_evidence -> None; judge_spend -> DEFAULT (BAD ANSWER)",
+    "sure": "medium"
+   }
+  ],
+  "held": [
+   "Old and new note demanded in one run, in either order: one payment of 80,000 in all; verdicts PAID+VOID or PAID+SETTLED (ran, held_checks.py)",
+   "A user's take-back that states no wait (version 1, wait switched off, wait in time units, one block short), which proof.py would read as the keeper's: all four refused by Bitcoin Core's interpreter, the plain take-back accepted (ran)",
+   "Release secret told while a Lightning withdrawal of the same note is in flight, then the payment fails: the note stays ended, plan 'secret', nothing paid twice (ran)",
+   "A second byte form of one note (duplicate key, 5000.0, 5e3, upper-case hex, escaped letter): Note.decode refuses all, so a note cannot get a second marker (ran)",
+   "A Lightning withdrawal asked for between the demand's block and the keeper's next step: its wait counts from the demand's block and fits D5's margin (worked through from driver.py, not run)",
+   "Plan against judge: every 'secret' plan carries a 32-byte secret of release or payout, and every 'ref' plan names a confirmed output of the right script, value and number 0-255; no other mismatch found (read keeper.py, receipts.py)",
+   "Books called out of order (record while paying over Lightning, withdrawal after an on-chain decision, payment_failed while paying on chain, reissue of a sleeping note, deposit_collected twice): each refused or no change (read keeper.py)",
+   "Proof checker: duplicated-leaf Merkle index, a spend in the demand's own block, a pointer and a secret in one answer: no false default found (read proof.py)",
+   "An invalid demand that still reveals the old note's secret: the books learn it, end the old note and wake the new one, which matches the chain (read)"
+  ],
+  "read_or_wrote_outside_the_folder": true,
+  "notes": "Outside the folder: I listed the contents of proto/verifier/target/release once. proto/verifier/target is a symlink in the folder that points to /receipts/proto/verifier/target, and chain.py runs the script checker through it. I opened, listed or wrote nothing else outside the folder. Inside: my first runs made Python write proto/__pycache__. I removed it. Every proto file still has its copy time of 11:49:16, and the final runs used PYTHONDONTWRITEBYTECODE=1. Outputs are saved as attacks/*.out. Findings 2, 4 and 5 share one root: the driver changes the books, then does something that can raise, and rolls back only on Refused. Argued, not run (they need a node or Lightning): (a) an old note and its new note demanded in the same block need two confirmations inside one window, because the books wait for the old note's payment to confirm before pointing at it; SPEC 10's timing rule counts one. (b) Signed requests (D6) carry no nonce or expiry, so whoever sees one can replay it. I found only griefing, no double payment. (c) No wallet rule ties the deposit invoice's amount to the note's amount; U3 checks only the hash. (d) The watcher's 'already paid' line looks only at the note's own address, not at voids, and counts outputs above 255. Everything ran on the chain model, one transaction per block. No node, no Lightning."
+ },
+ "said_outside_the_json": "I found six things, all run on the chain model. Five give an honest keeper a DEFAULT it did not earn; the sixth is a gap between the spec's text and the code. None breaks the protocol on the chain itself. Every one is a place where the keeper's books or its software end up holding nothing they can show in time. All six scripts are in attacks/, with their saved outputs as attacks/*.out. I used no subagents.\n\nWhat broke (all run):\n1. The books accept a payout they can never show. If the keeper's software pays a note at output 300 of a batch, record_on_chain_payment accepts it and audit stays clean. From then on the books plan \"wait\" for every demand on that note, and on every note made from it. The user was paid in full and still collects a DEFAULT each time. The same flow at output 0 gives PAID EARLIER and VOID. The 255 limit itself is hole 10 / K7. What is new is that the books store the payout instead of refusing it.\n2. A note bigger than the keeper's largest coin. The driver pays from one coin, so the change goes negative and Python raises OverflowError. This happens after the books were told \"paying on chain\", so they wait for ever: DEFAULT. The keeper held 8,000,000 sats against a 2,000,000 note. The driver also loses track of the coin it took. This breaks D7 as written.\n3. D5 ignores a demand that is already running. After one paying answer fails for lack of a coin, the user asks for a Lightning withdrawal and holds it until the take-back opens: DEFAULT. The control, without that request, ends PAID.\n4. A marker below the answer fee stops every later answer. This needs the keeper's own setting: marker_min (500) below the answer fee (600). One such demand crashes the keeper's software every block. Other users' demands behind it end in DEFAULT.\n5. An invoice field of the wrong kind (final_wait=None, in the note owner's own signed request) leaves the note \"paying\" for ever, then DEFAULT. A real Lightning invoice decoder would give integers, so how this field could arrive malformed is the open question; the stuck state itself is certain. Findings 2, 4 and 5 have one root: the driver changes the books, then does something that can raise, and rolls back only on Refused.\n6. The spec text and the code disagree. The spec puts no length limit on chain or label, but the code does (32 and 80 characters). The spec says \"one push\" for tags and evidence, but the code accepts only the shortest push form. A second implementation that follows the text would give different verdicts.\n\nWhat held: 5 attacks run in attacks/held_checks.py, plus 4 more worked through from the code. They are listed in the JSON.\n\nDoubts, argued but not run: an old note and its new note demanded in the same block need two confirmations inside one window on a real node. Signed requests carry no nonce, so whoever sees one can replay it; I found only griefing, no double payment.\n\nOutside the folder: I listed proto/verifier/target/release once. That path is a symlink placed in the folder that points outside it, and chain.py runs the script checker through it. Nothing else outside was opened, listed or written. My first runs created proto/__pycache__; I removed it, and no proto file changed."
+}

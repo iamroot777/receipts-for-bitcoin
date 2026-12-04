@@ -1,0 +1,6 @@
+  keeper: marker_min 500, answer fee 600; A's note is 'dead', B's is 'live'
+  A's demand valid to the watcher: OPEN; B's: OPEN
+  the keeper's step raised 11 times over the window; first: OverflowError: can't convert negative int to unsigned
+  take-backs accepted: A True, B True
+  watcher: A DEFAULT (a note the keeper had ended), B DEFAULT (a note the keeper would have paid)
+  books: A 'dead', B 'live'; audit []

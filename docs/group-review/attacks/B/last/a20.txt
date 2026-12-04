@@ -1,0 +1,1 @@
+400 random attacks with a miner that leaves out what it likes, seed 77: 538 lists posted, 3472 reorgs, 0 markers taken back from a keeper that was made late. No note paid twice, and 48208 times a pointer in an answer was looked up and was true

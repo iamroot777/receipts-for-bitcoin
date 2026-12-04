@@ -1,0 +1,5 @@
+the proposal: for 90 blocks, 5 payments of one note held and let fail, every request of the honest user refused (180 tries); transactions the attacker paid for: 0
+    the honest user's demand, in block 130: could not pay a demand on note 'note-2': it would not leave ...
+    it is answered in block 151, PAID EARLIER, buried in time: True. It cost the honest user a marker of 1500 sats and a fee
+    eight notes of 1,000 sats held the same way keep nobody out: the honest user is paid on the chain on request
+today's software: eight notes of 1,000 sats, each payment held and let fail: for 66 blocks every request of the honest user refused (132 tries, rule D12); transactions the attacker paid for: 0

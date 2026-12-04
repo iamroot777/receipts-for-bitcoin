@@ -1,0 +1,1 @@
+the project's reorgs, manycoins-projectreorgs: 1500 runs, seed 52: 0 failed; 7966 demands judged; 2532 reorgs, 334 invoices paid inside

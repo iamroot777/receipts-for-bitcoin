@@ -1,0 +1,17 @@
+  held  the_five_steps
+  held  alice_pays_her_old_address_and_takes_the_coin_back
+  held  the_keeper_never_opens_k_and_alice_demands
+  held  not_the_same_amount
+  held  k_is_not_opened_while_the_pay_note_is_not_live
+  held  somebody_outside_pays_the_same_invoice
+  held  two_pay_notes_name_one_invoice
+  held  the_keepers_node_does_not_pay_the_invoice_to_itself_over_lightning
+  held  bob_opens_his_own_release_secret_before_he_is_paid
+  held  alice_demands_her_old_note_where_she_should_open_its_secret
+  held  a_stranger_names_bobs_invoice_and_never_goes_on
+  held  rule_k5_is_opened_for_a_payout_and_for_nothing_else
+  held  alice_and_the_keeper_together_cannot_undo_bobs_note
+  held  a_keeper_that_goes_silent_is_in_default_and_the_proof_file_checks
+  held  an_inside_payment_while_a_demand_on_the_pay_note_waits
+
+15 rows hold on the chain model, with the build in proposal.py: the proposal's own flow and table, rule K5, two checks with the watcher and the proof file, and one question the text leaves open

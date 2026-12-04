@@ -1,0 +1,6 @@
+40 live notes: demand in block 34, paid in 35, answered in 39 with 192 vbytes, all PAID EARLIER
+ended, live, the split note, its two children: ['SETTLED', 'SETTLED', 'SETTLED', 'PAID EARLIER', 'PAID EARLIER', 'PAID EARLIER', 'SETTLED', 'PAID EARLIER', 'PAID EARLIER'] | answered a group's demand: 4 secrets and 1 payments shown, for 9 of 9 notes, 325 vbytes
+the old note was paid on the chain, its children demanded: ['VOID', 'VOID'] | a judge that looks for the note's address alone: ['DEFAULT (BAD ANSWER)', 'DEFAULT (BAD ANSWER)']
+ten honest notes and one that the keeper cannot pay: answered 16 blocks after the demand, the window is 20: ['PAID EARLIER'] ['DEFAULT (BAD ANSWER)']
+a poster's key that is no key, and outputs that pay two of the notes: answered 6 blocks after the demand, ['PAID EARLIER']
+the same list twice and a demand for one of its notes: {'PAID EARLIER'} {'PAID EARLIER'} PAID EARLIER and each note is paid {1} time

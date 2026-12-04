@@ -1,0 +1,1 @@
+60,000 changed proofs and 60,000 changed notes: 0 crashes; 0 changed proofs checked and said something else; 898 checked with the same transactions and the same verdict (only a witness or the case of hex differed); 0 changed notes kept their hash

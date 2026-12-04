@@ -1,0 +1,32 @@
+You are a fresh reviewer of a protocol design. Nobody has told you anything about it beyond what is in the folder DIR.
+
+DIR holds a copy of a prototype called "receipts for Bitcoin". A keeper (anyone who holds bitcoin for others) signs a hash-locked promise, a note, for every deposit. A user who is refused posts a demand on the Bitcoin chain, and the keeper then has three futures: show that it paid, pay, or be provably in default.
+
+- DIR/docs/SPEC.md: the protocol as it is built today.
+- DIR/docs/THREATS.md: what has been attacked so far, and the holes found.
+- DIR/docs/TRANSFER.md: a proposal to let one user of a keeper pay another user of the same keeper. It is NOT built. Its third version is the thing you are here to break. Its last section tells the history of two earlier versions. They are not your target.
+- DIR/proto/: the code as it is today, without the proposal. keeper.py is the keeper's books, driver.py the keeper's software, lightning.py a stand-in for Lightning, receipts.py the notes and the judge, wallet.py the user's checks, tests.py and driver_tests.py the tests.
+
+Read SPEC.md sections 1 to 12 and 15, TRANSFER.md in full, and proto/keeper.py and proto/driver.py in full before you start. Use THREATS.md to see what is already known.
+
+Your job is to break the proposal. It lists seven things that must be true. Find a sequence of steps that makes one of them false. The players are Alice, Bob, the keeper, the keeper's own software calling the books in an order nobody expected, a stranger, somebody who pays from outside over Lightning, and a miner. Look hardest for these:
+
+1. An honest keeper that follows the proposal's two rules and still ends up owing more than it holds, paying twice, or with a default it did not earn. Walk every state a note can be in (asleep, live, turned into new notes, payment in flight, being paid on the chain, ended), for the pay note, for the deposit note and for the notes around them. Walk every order in which secrets, requests, demands, payments and reorgs can arrive.
+2. Bob holds everything the proposal says he needs, and still is not paid, with no default on the record against the keeper.
+3. Alice loses her value and Bob is not paid for it: her pay note ends without Bob's note waking, or the keeper keeps her money with no default.
+4. A condition the proposal forgot: something that must also hold when the pay note is signed, or when the secret is opened, or afterwards.
+5. Something the proposal breaks in the protocol as built: a flow in SPEC.md that worked and no longer would, a rule of the keeper's books or software that it weakens for other cases, or a closed hole in THREATS.md that it opens again.
+6. The claim that nothing changes in the judge, in the note or on the chain. Is there anything a watcher, a wallet or a default proof would have to learn?
+7. What a real Lightning node would do differently from the stand-in, in the places the proposal leans on.
+
+How to work:
+- Work only inside DIR. Do not read or write anything outside it. The one exception is the Python interpreter python3, which has the one library the code needs. Run things with it, for example: cd DIR/proto && python3 tests.py
+- No network. proto/chain.py is a chain model that checks every script with Bitcoin Core's own interpreter.
+- The proposal is not built. You may try it out: write small scripts in DIR/attacks/ that import the code and change, inside your script, what the proposal would change (for example by replacing one method of the books), then run your attack against that. Do not change the files in DIR/proto/. A finding you ran counts for more than one you argue. Say for each which it is.
+- Be concrete. Number the steps. Say who does what, in what order, what the books hold, what is on the chain and what is published. Say which of the seven it breaks.
+- For each hole, say in one or two sentences what you would change to close it.
+- If you think an attack fails, list it under what held, with the reason. That is a result.
+- Do not pad. A reviewer who invents a finding is worse than one who finds none. If the proposal survives everything you try, say so.
+
+Hand back a report that ends with one JSON object and nothing after it:
+{"findings": [{"title": "short name", "breaks": 1, "steps": "the numbered steps", "why_it_works": "one or two sentences", "fix": "one or two sentences", "script": "attacks/NAME.py, or null", "ran": true, "sure": "high, medium or low"}], "held": ["an attack that was tried and did not work, and why, one line each"], "read_or_wrote_outside_the_folder": false, "notes": "anything else, briefly"}

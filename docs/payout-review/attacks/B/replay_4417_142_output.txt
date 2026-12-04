@@ -1,0 +1,19 @@
+0 runs, seed 1, order deadline: 0 failed, 0 demands judged in the runs that ended
+FAIL: an honest keeper that was awake got: OVERDUE: the window has passed with no answer; the user can take the marker back. Note: 10667 sats had already been paid to this note's address in block 50, so the keeper failed to say so, not to pay
+window 13 R 3 longest wait 1 tip 52
+   h25: tx 923c2a84 in=['3260c09e:0'] out=[1500, 0, 97900]
+   h28: tx 1fe92c10 in=['f20e9a9a:0'] out=[1500, 0, 97900]
+   h32: tx e67fa113 in=['0ff5e9ff:0'] out=[1500, 0, 97900]
+   REORG: rewind from 32 to 30
+   h38: tx 96b4eea7 in=['58a59066:0'] out=[1500, 0, 97900]
+   h40: tx 9a910621 in=['e31d4b35:0'] out=[1500, 0, 97900]
+   h41: tx e3150d80 in=['36880dcf:0'] out=[10667, 988733]
+   REORG: rewind from 43 to 40
+   h45: tx e3150d80 in=['36880dcf:0'] out=[10667, 988733]
+   REORG: rewind from 46 to 43
+   h48: tx e3150d80 in=['36880dcf:0'] out=[10667, 988733]
+   REORG: rewind from 48 to 46
+   h50: tx e3150d80 in=['36880dcf:0'] out=[10667, 988733]
+   h52: tx 18702ba2 in=['4e4b31f8:0'] out=[1500, 0, 97900]
+driver log:
+   signed the payment of note 'd'

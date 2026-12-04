@@ -1,0 +1,26 @@
+You are a fresh reviewer of a protocol design. Nobody has told you anything about it beyond the three documents in the folder DIR/docs:
+
+- SPEC.md: a protocol called "receipts for Bitcoin", as it is built today. A keeper (anyone who holds bitcoin for others) signs a hash-locked promise, a note, for every deposit. A user who is refused posts a demand on the Bitcoin chain, and the keeper then has three futures: show that it paid, pay, or be provably in default.
+- THREATS.md: what has been attacked so far, and the holes found.
+- TRANSFER.md: a proposal to let a note pass from one user to another. It is NOT built. It is the thing you are here to break.
+
+Read SPEC.md sections 1 to 12 and TRANSFER.md in full before you start. Use THREATS.md to see what is already known.
+
+Your job is to break the proposal. It lists six things that must be true. Find a sequence of steps, by any mix of Alice, Bob, the keeper, a stranger and a miner, that makes one of them false. Look hardest for these:
+
+1. Bob holds everything the proposal says he needs, and still is not paid, with no default on the record against the keeper.
+2. An honest keeper pays twice, or gets a default it did not earn.
+3. The judge cannot decide from the chain and what was published, or two honest watchers reach different verdicts.
+4. A way to make the evidence the proposal relies on (a transaction that spends a marker of the old note through the keeper's branch and pays the old note's address) without the keeper truly paying the old holder in full. Or a way for the keeper to make it without paying.
+5. Something the proposal breaks in the protocol as built: a flow in SPEC.md that worked and no longer would, or a closed hole in THREATS.md that it opens again.
+6. Bitcoin's own rules: what a transaction's id covers and what it does not, what a signature covers, relative waits, what a checker with only block headers can know, reorgs, what a miner can do.
+
+How to work:
+- Work only inside DIR. Do not read or write anything outside it. Run nothing: this is a review of a design on paper.
+- Be concrete. Number the steps. Say who does what, in what order, what is on the chain and what is published. Say which of the six it breaks.
+- For each hole, say in one or two sentences what you would change to close it.
+- If you think an attack fails, list it under what held, with the reason. That is a result.
+- Do not pad. A reviewer who invents a finding is worse than one who finds none. If the proposal survives everything you try, say so.
+
+Hand back a report that ends with one JSON object and nothing after it:
+{"findings": [{"title": "short name", "breaks": 1, "steps": "the numbered steps", "why_it_works": "one or two sentences", "fix": "one or two sentences", "sure": "high, medium or low"}], "held": ["an attack that was tried and did not work, and why, one line each"], "read_or_wrote_outside_the_folder": false, "notes": "anything else, briefly"}

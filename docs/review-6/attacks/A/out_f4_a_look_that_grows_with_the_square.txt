@@ -1,0 +1,6 @@
+demands waiting | answered in the look | times _demanded ran | markers gone over | seconds
+            250 |                   32 |                 250 |             55028 |    0.24
+            500 |                   32 |                 500 |            234528 |    0.46
+           1000 |                   32 |                1000 |            968528 |    1.60
+           2000 |                   32 |                2000 |           3936528 |    4.90
+RESULT: 8 times the demands cost 72 times the work of one look, and the look answered 32 of them
