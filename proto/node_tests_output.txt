@@ -23,11 +23,11 @@ node /Satoshi:32.1.0/ on regtest, relay fee floor 0.1 sat per vbyte
   [ok] user spends the unconfirmed payment into 2,200 outputs: 94,758 vbytes, fee 96,000 sats
   [ok] user spends 86 of those outputs again: 5,933 vbytes more, which leaves 56 of the 101,000 vbytes a node keeps connected
   [no] fees rise; keeper tries to replace its answer with one that pays 5,060 sats
-         rejected: node: insufficient fee, rejecting replacement 674620788c6ca1859971ecd38d8e2005dd37cc753b715120678f037a44f5a01c, less fees than conflicting txs; 0.0000506 < 0.0010276
+         rejected: node: insufficient fee, rejecting replacement 6835808b370edbadde67dc64c8a781112e902e8a01667028f0381b72e05f2a87, less fees than conflicting txs; 0.0000506 < 0.0010276
   [no] keeper tries to pay for its answer through a child of its own change instead
          rejected: node: too-large-cluster
   [no] keeper offers 102,759 sats, one sat less than all it would throw out
-         rejected: node: insufficient fee, rejecting replacement 3cf0ff9d6a9b022d15ac3ffa28cead026e1477ecab29964593750a344db3251d, less fees than conflicting txs; 0.00102759 < 0.0010276
+         rejected: node: insufficient fee, rejecting replacement c3214866b0355262af8fbf6017e57c96e14fb2b4e6e880416ebd5cb00ffe1b5e, less fees than conflicting txs; 0.00102759 < 0.0010276
   [ok] keeper pays 103,760 sats: only now is its answer replaced
        The user's transactions were thrown out with the old answer, so the pin cost the user nothing.
        The keeper could not raise its fee for less than 102,760 sats, where 5,060 would have done,
@@ -48,7 +48,7 @@ node /Satoshi:32.1.0/ on regtest, relay fee floor 0.1 sat per vbyte
 -------------------------------------------------
   [ok] the keeper's answer arrives only now, paying 260 sats
   [no] user's take-back paying 200 sats, less than the answer already waiting
-         rejected: node: insufficient fee, rejecting replacement 6fb6717906826a90c61c58b259bca8655a059aa7a056e73fb6a0786cc9c1cf5b, less fees than conflicting txs; 0.000002 < 0.0000026
+         rejected: node: insufficient fee, rejecting replacement 1fd299167fb98c5f76fdb74e138a0e83f3571cf900a62ce431f53a79ba0fc276, less fees than conflicting txs; 0.000002 < 0.0000026
   [ok] user's take-back paying 600 sats: it replaces the keeper's answer in the mempool
   [ok] keeper's answer paying 2,000 sats: it replaces the take-back
        Before the window ends only the keeper can spend the marker. After it, the marker goes to
@@ -174,8 +174,8 @@ node /Satoshi:32.1.0/ on regtest, relay fee floor 0.1 sat per vbyte
   [ok] a payment of one note that spends 1,461 coins
   [no] the same with one coin more
          rejected: node: tx-size
-  [ok] the largest payment the keeper's software makes, 256 notes from 1,200 coins: 93,116 vbytes
-  [no] another that spends its change, of 27,518 vbytes, before a block
+  [ok] the largest payment the keeper's software makes, 256 notes from 1,200 coins: 93,112 vbytes
+  [no] another that spends its change, of 27,519 vbytes, before a block
          rejected: node: too-large-cluster
   [ok] the same after a block
 
@@ -191,7 +191,7 @@ WHAT THE NODE SHOWED
   - A node takes a row of the keeper's own transactions into one block, a small coin and the answer that spends it among them, and takes them back after a reorg. The chain model once took a block for each. The node took a row of 64 that were in no block yet and refused one more.
   - A payment of 600 sats for any number of notes is refused from 137 notes on, and at 1 sat per vbyte from 12 on. The keeper's software paid like that until it was run on a node.
   - A node passes on one demand for 88 people with the list in its witness, an answer in two steps, and the take-back that needs no signature, and none before its time. Its block headers are enough to refute a pointer at a payment that does not exist. It is a proposal: no keeper's software answers such a demand.
-  - A payment that spends more than 1,461 coins is refused as too large, at every block. The keeper's software spends 1,200 at most: with 256 notes in it as well that is 93,116 vbytes. It had no such limit until somebody asked.
+  - A payment that spends more than 1,461 coins is refused as too large, at every block. The keeper's software spends 1,200 at most: with 256 notes in it as well that is 93,112 vbytes. It had no such limit until somebody asked.
 
 SUMMARY
 -------

@@ -1,8 +1,8 @@
   ok  lnd_node.py reads LND's replies as LND's API files describe them (no node was used)
-  ok  three LND nodes on regtest, at block 19351: keeper 0.21.8-beta, alice 0.21.8-beta, bob 0.21.8-beta
+  ok  three LND nodes on regtest, at block 20877: keeper 0.21.8-beta, alice 0.21.8-beta, bob 0.21.8-beta
   ok  channel alice -> keeper: was there
   ok  channel bob -> keeper: was there
-  ok  money on both sides of each channel: keeper paid alice 360001 sats; bob paid keeper 128000 sats
+  ok  money on both sides of each channel: keeper paid alice 360001 sats
   ok  a_deposit_is_paid_over_lightning
   ok  a_withdrawal_over_lightning_ends_the_note
   ok  an_invoice_whose_text_says_otherwise_is_not_paid
@@ -19,13 +19,13 @@
 
 What was measured:
   - the keeper's deposit invoice, made with LND's own default, asks for 80 blocks at the last hop
-  - a payment for an invoice that asks for 40 blocks was locked until block 19688: 43 blocks after the height it was sent at
-  - a payment held by a payee nobody hears from: sent at block 20250, locked until 20293; the payee's node gave it up by block 20275, 18 blocks before; the keeper paid on the chain in block 20277 and answered in block 20281, 29 blocks into a window of 144
+  - a payment for an invoice that asks for 40 blocks was locked until block 21214: 43 blocks after the height it was sent at
+  - a payment held by a payee nobody hears from: sent at block 21776, locked until 21819; the payee's node gave it up by block 21802, 17 blocks before; the keeper paid on the chain in block 21802 and answered in block 21806, 28 blocks into a window of 144
   - a payment from outside for an invoice the keeper had dropped: failed
   - an LND invoice whose maker states no wait asks for 80 blocks at the last hop
   - LND refuses an invoice that asks for 18 blocks: the wait must be greater than 24
-  - with 40 deposits asked for and not paid, one look at them took 1 request to LND and 0.02 seconds
+  - with 40 deposits asked for and not paid, one look at them took 1 request to LND and 0.01 seconds
   - a payment of 20000 sats through one hop: no way that costs nothing, and 1020 thousandths of a sat with a fee allowed
   - with rule D11 taken out, the keeper's node paid 20000 sats to a stranger's invoice put under the fields that a note's owner had signed for her own (hole 27)
 
-12 tests passed against LND on regtest, in 433 seconds
+12 tests passed against LND on regtest, in 436 seconds

@@ -9,10 +9,10 @@ custodial Lightning wallet, an ecash mint. Today, when a keeper refuses a
 withdrawal, the user has nothing that would show it to anyone else. This is a
 small protocol that changes that, using Bitcoin exactly as it is.
 
-It is a prototype, and has run on test chains only. An AI agent wrote the code
-and these documents in a few days, and nobody who works on Bitcoin for a living
-has looked at it yet ("Who made this" says more). Read "What has been tested"
-before believing anything else here.
+It is a prototype, and has run on test chains only. It was made in a few days
+with AI agents, which wrote the code and these documents, and nobody who works
+on Bitcoin for a living has looked at it yet ("Who made this" says more). Read
+"What has been tested" before believing anything else here.
 
 ## Start here
 
@@ -191,13 +191,12 @@ python3 proto/driver_tests.py --node
 
 ## Who made this
 
-Gary Gullo, a software developer, set the problem and the method, and decides
-what happens with it. An AI agent (Claude, by Anthropic) wrote the code and
-these documents, in a few days. The reviews so far were made by AI models that
-had no part in writing it (`docs/READERS.md` has what they knew of it). Nobody
-who works on Bitcoin for a living has looked at it yet, and nobody who runs a
-keeper has been asked whether they would sign such a note. That is what it
-lacks most.
+Gary Gullo, a software developer, made it with AI agents (Claude, by
+Anthropic), which wrote the code and these documents in a few days. The reviews
+so far were made by AI models that had no part in writing it (`docs/READERS.md`
+has what they knew of it). Nobody who works on Bitcoin for a living has looked
+at it yet, and nobody who runs a keeper has been asked whether they would sign
+such a note. That is what it lacks most.
 
 ## Not in this copy
 

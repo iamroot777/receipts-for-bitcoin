@@ -27,7 +27,7 @@ and a broken promise proves itself on the chain.
   [ok] note-2: keeper collects, which opens the hash: the note is live  (block 164)
   [ok] keeper pays note-2 with a plain payment to the note's own address  (block 165)
   [no] a stranger tries to move that coin
-         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of 6b439730d5ed64fa63b9a16b2e8c1e003bdc173cb111ad661fd9331931f0701b (wtxid c5957e18e4e37f49f64f3e3ee8343b43eebacd7b755ecdbdf1d78558714d9868), spending 4418cbc38ef4c326b2590abcc2295c338c1dc51c5bfe9d1a84ea70ae4f704ba7:0
+         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of 27689338263e851b60a7777a85fa8d6d335946945f175096435bd4705b6e76f8 (wtxid 71eabf68c669030dfef857df9d1aa7c1f65abba385701fa53b1145e27b592276), spending b8c92ce5637914e70464132be02ce1af010e77648b2d8c3cc70d5f9b4690adec:0
   [ok] Alice moves it: the note's address is hers alone  (block 166)
   [ok] Alice posts a demand on note-2 anyway  (block 167)
   [ok] answer: keeper points at a payment already on the chain  (block 168)
@@ -51,11 +51,11 @@ and a broken promise proves itself on the chain.
   [no] take the marker back before the window has passed
          rejected: node: non-BIP68-final
   [no] the same, claiming no wait is needed
-         rejected: node: mempool-script-verify-flag-failed (Locktime requirement not satisfied), input 0 of ebf1b64a3d519fd147c5d1e5b1779ddab9248825f84881a6fa653c3db891e5ab (wtxid 4056dcf671a84c02471975aca28608ae5c0df997ed5ee472b2d4466e10c66a6e), spending 8676075653563bdcf6cfda23e8c5fb73ea2b0a090d25d7e3c958fd964c8ca944:0
+         rejected: node: mempool-script-verify-flag-failed (Locktime requirement not satisfied), input 0 of 6cc729a7ea0bcc7e9c7a08b346ccc726142268f82fc123f7b61ac147d4a4982e (wtxid a1023a43bf0696f498408e59b6755f6c6cfd1d2f055cc6b357eaa455988d7861), spending f8a642390ec71c17ab1858dfad3b2dc54d46045b2d0b9cff0ea9c7070a35ce62:0
   [no] a stranger takes the marker after the window
-         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of 84a3ffeac67c7bd654c7d0fcc3c09c71818b96d2980cdb3a90de279ddc02a595 (wtxid 9c2f593c69ab4554fd1c5d6d6a47a5dd393098b93bdb3d5b476d207d9286c399), spending 8676075653563bdcf6cfda23e8c5fb73ea2b0a090d25d7e3c958fd964c8ca944:0
+         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of 1da26de76160646368dae4b5cb53eb182605919ff8be13d53dd69430f2cc0af2 (wtxid e1be82bd68fff9c7822494613cf34f316534b144b4285fadcaa12d8d706592d1), spending f8a642390ec71c17ab1858dfad3b2dc54d46045b2d0b9cff0ea9c7070a35ce62:0
   [no] the keeper's key on the user's path
-         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of 9f1b7b9f6673a73366567c9be6514b919e23f39339211a970a8717350048361f (wtxid a93869a0bc3959b04d91f5ac4d758bf9df3e0f57958deef498bad707084c86f5), spending 8676075653563bdcf6cfda23e8c5fb73ea2b0a090d25d7e3c958fd964c8ca944:0
+         rejected: node: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation), input 0 of ef84703ed9a7e53f5a128ad5fddf2d02890abadccf17a69152c13362bdff3421 (wtxid ecad145ad00b78f161f093261da01e0d12d72ed757f38997ea465a8ec150f2c6), spending f8a642390ec71c17ab1858dfad3b2dc54d46045b2d0b9cff0ea9c7070a35ce62:0
   [ok] after 6 blocks of silence Alice takes the marker back  (block 183)
        A 2521-byte file now proves this default to anyone who has block headers.
 
